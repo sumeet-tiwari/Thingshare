@@ -1,19 +1,60 @@
 # Secrets — never commit these
 oAuth Client ID/
+oauth client id/
+oAuth*/
 *.json.secret
 *client_secret*
+*client-secret*
 .env
 .env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Node / build output — never commit these
+node_modules/
+**/node_modules/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Work / local-only folders
+work/
+**/work/
+tools/node_modules/
+**/tools/node_modules/
+dist/
+build/
+.cache/
+.next/
+.nuxt/
+.turbo/
+
+# Local tool output folders (brag.ai, etc.) — not meant for the live site
+brag-output/
+brag-output-*/
+Pages/brag-output/
+Pages/brag-output-*/
+**/brag-output/
+**/brag-output-*/
 
 # OS cruft
 Thumbs.db
 .DS_Store
 desktop.ini
+$RECYCLE.BIN/
 
 # Editor
 .vscode/
 .idea/
 *.swp
+*.swo
+.history/
 
-# Logs
-*.log
+# Python bytecode (just in case)
+__pycache__/
+*.pyc
+*.pyo
