@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>List Your Item — Earn From What You Already Own | ThingShare</title>
+<meta name="description" content="Turn your camera, tools, kayak, or gear into income. Create a free ThingShare listing in under 2 minutes. $0 to list — keep 92% of every rental.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thingshare.ca/thingshare-list-item.html">
+
+<meta property="og:site_name" content="ThingShare">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="List Your Item — Earn From What You Already Own | ThingShare">
+<meta property="og:description" content="Turn your idle stuff into income. Create a free listing in under 2 minutes and keep 92% of every rental.">
+<meta property="og:url" content="https://thingshare.ca/thingshare-list-item.html">
+<meta property="og:image" content="https://thingshare.ca/og-image.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="List Your Item — ThingShare">
+<meta name="twitter:description" content="Turn your idle stuff into income. Free to list, live in 2 minutes.">
+<meta name="twitter:image" content="https://thingshare.ca/og-image.png">
+
+<meta name="theme-color" content="#4a7c59">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thingshare.ca/" },
+    { "@type": "ListItem", "position": 2, "name": "List your item", "item": "https://thingshare.ca/thingshare-list-item.html" }
+  ]
+}
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --paper: #f7f5f0;
+    --cream: #ede9e0;
+    --sage: #4a7c59;
+    --sage-light: #d4e8da;
+    --sage-dark: #2f5239;
+    --warm-gray: #8a8780;
+    --accent: #e8611a;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(247,245,240,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(26,26,24,0.08);
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; color: var(--ink);
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+  }
+  .logo-dot { width: 8px; height: 8px; background: var(--sage); border-radius: 50%; }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-right a { font-size: 0.875rem; color: var(--warm-gray); text-decoration: none; }
+  .nav-right a:hover { color: var(--ink); }
+
+  /* LAYOUT */
+  .page-wrap {
+    max-width: 1100px; margin: 0 auto;
+    padding: 7rem 2rem 4rem;
+    display: grid; grid-template-columns: 1fr 380px;
+    gap: 3rem; align-items: start;
+  }
+
+  /* PROGRESS */
+  .progress-header { margin-bottom: 2.5rem; }
+  .progress-label { font-size: 0.8rem; color: var(--warm-gray); margin-bottom: 8px; }
+  .steps-row { display: flex; align-items: center; gap: 0; margin-bottom: 0.75rem; }
+  .step-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; border: 1.5px solid transparent;
+  }
+  .step-pill.done { background: var(--sage-light); color: var(--sage-dark); border-color: rgba(74,124,89,0.2); }
+  .step-pill.active { background: var(--ink); color: var(--white); }
+  .step-pill.pending { background: transparent; color: var(--warm-gray); border-color: rgba(26,26,24,0.12); }
+  .step-connector { width: 24px; height: 1px; background: rgba(26,26,24,0.12); flex-shrink: 0; }
+  .step-pill .step-check { font-size: 0.7rem; }
+
+  /* FORM PANELS */
+  .form-panel { display: none; animation: fadeUp 0.4s ease both; }
+  .form-panel.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.9rem; color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .panel-sub { font-size: 0.95rem; color: var(--warm-gray); margin-bottom: 2rem; line-height: 1.6; }
+
+  /* FORM ELEMENTS */
+  .field { margin-bottom: 1.5rem; }
+  .field label {
+    display: block; font-size: 0.875rem; font-weight: 500;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .field label span { color: var(--warm-gray); font-weight: 400; margin-left: 4px; font-size: 0.8rem; }
+
+  .field input[type="text"],
+  .field input[type="number"],
+  .field input[type="email"],
+  .field textarea,
+  .field select {
+    width: 100%;
+    border: 1.5px solid rgba(26,26,24,0.12);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(74,124,89,0.1);
+  }
+  .field textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+  .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8780' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 2.5rem; cursor: pointer; }
+
+  .field-hint { font-size: 0.78rem; color: var(--warm-gray); margin-top: 5px; }
+  .field-error { font-size: 0.78rem; color: #c0392b; margin-top: 5px; display: none; }
+  .field.has-error input, .field.has-error textarea, .field.has-error select { border-color: #e74c3c; }
+  .field.has-error .field-error { display: block; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* CATEGORY PICKER */
+  .cat-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cat-opt {
+    border: 1.5px solid rgba(26,26,24,0.1);
+    border-radius: 12px; padding: 0.75rem 0.5rem;
+    text-align: center; cursor: pointer;
+    transition: all 0.2s; background: var(--white);
+  }
+  .cat-opt:hover { border-color: var(--sage); }
+  .cat-opt.selected { border-color: var(--sage); background: var(--sage-light); }
+  .cat-opt-icon { font-size: 1.4rem; margin-bottom: 4px; }
+  .cat-opt-label { font-size: 0.75rem; font-weight: 500; color: var(--ink); }
+  .cat-opt.selected .cat-opt-label { color: var(--sage-dark); }
+
+  /* PHOTO UPLOAD */
+  .photo-upload-area {
+    border: 2px dashed rgba(26,26,24,0.15);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--white);
+    position: relative;
+  }
+  .photo-upload-area:hover { border-color: var(--sage); background: var(--sage-light); }
+  .photo-upload-area.dragover { border-color: var(--sage); background: var(--sage-light); }
+  .upload-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .upload-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
+  .upload-sub { font-size: 0.8rem; color: var(--warm-gray); }
+  .upload-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .photo-previews { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .photo-thumb {
+    aspect-ratio: 1; border-radius: 10px;
+    background: var(--cream); border: 1px solid rgba(26,26,24,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; position: relative; overflow: hidden;
+  }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-thumb .remove-btn {
+    position: absolute; top: 4px; right: 4px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(26,26,24,0.7); color: white;
+    border: none; cursor: pointer; font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .photo-add {
+    aspect-ratio: 1; border-radius: 10px;
+    border: 1.5px dashed rgba(26,26,24,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; cursor: pointer; color: var(--warm-gray);
+    transition: all 0.2s; background: var(--white); position: relative;
+  }
+  .photo-add:hover { border-color: var(--sage); color: var(--sage); }
+  .photo-add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  /* MOBILE PHOTO BUTTONS */
+  .mobile-photo-btns {
+    display: none;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .mobile-photo-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 0.875rem 1rem;
+    border-radius: 14px;
+    font-size: 0.95rem; font-weight: 500; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; border: none; transition: all 0.2s;
+  }
+  .camera-btn {
+    background: var(--ink); color: var(--white);
+  }
+  .camera-btn:hover { background: var(--sage-dark); }
+  .library-btn {
+    background: var(--white); color: var(--ink);
+    border: 1.5px solid rgba(26,26,24,0.15);
+  }
+  .library-btn:hover { border-color: var(--sage); color: var(--sage-dark); }
+  @media (max-width: 860px) {
+    .mobile-photo-btns { display: flex; }
+    .photo-upload-area .upload-title { font-size: 0.875rem; }
+  }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+  .price-card {
+    background: var(--white); border-radius: 14px;
+    border: 1.5px solid rgba(26,26,24,0.1); padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .price-card:focus-within { border-color: var(--sage); }
+  .price-card-label { font-size: 0.78rem; font-weight: 500; color: var(--warm-gray); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .price-input-wrap { display: flex; align-items: center; gap: 4px; }
+  .price-symbol { font-size: 1.1rem; font-weight: 500; color: var(--warm-gray); }
+  .price-input {
+    flex: 1; border: none; outline: none;
+    font-size: 1.5rem; font-weight: 500; font-family: 'DM Sans', sans-serif;
+    color: var(--ink); background: transparent; width: 100%;
+  }
+  .price-unit { font-size: 0.78rem; color: var(--warm-gray); margin-top: 4px; }
+  .price-suggestion { font-size: 0.75rem; color: var(--sage-dark); background: var(--sage-light); padding: 2px 8px; border-radius: 100px; display: inline-block; margin-top: 6px; }
+
+  /* AVAILABILITY */
+  .avail-toggle-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .day-toggle {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid rgba(26,26,24,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; background: var(--white); color: var(--warm-gray);
+  }
+  .day-toggle:hover { border-color: var(--sage); color: var(--sage); }
+  .day-toggle.on { background: var(--sage); border-color: var(--sage); color: var(--white); }
+
+  .notice-options { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
+  .notice-opt {
+    padding: 0.45rem 1rem; border-radius: 100px;
+    border: 1.5px solid rgba(26,26,24,0.12);
+    font-size: 0.82rem; cursor: pointer; background: var(--white);
+    transition: all 0.2s; color: var(--ink);
+  }
+  .notice-opt:hover { border-color: var(--sage); }
+  .notice-opt.selected { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+  /* RULES */
+  .rules-list { display: flex; flex-direction: column; gap: 10px; }
+  .rule-item {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--white); border-radius: 12px;
+    padding: 0.9rem 1rem; border: 1px solid rgba(26,26,24,0.08);
+  }
+  .rule-label { font-size: 0.9rem; }
+  .toggle-switch {
+    width: 44px; height: 24px; border-radius: 100px;
+    background: rgba(26,26,24,0.12); position: relative;
+    cursor: pointer; transition: background 0.2s; flex-shrink: 0;
+  }
+  .toggle-switch.on { background: var(--sage); }
+  .toggle-knob {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: white; position: absolute; top: 3px; left: 3px;
+    transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .toggle-switch.on .toggle-knob { transform: translateX(20px); }
+
+  /* NAV BUTTONS */
+  .form-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(26,26,24,0.08); }
+  .btn-back {
+    background: transparent; color: var(--warm-gray);
+    border: 1.5px solid rgba(26,26,24,0.12); border-radius: 100px;
+    padding: 0.65rem 1.5rem; font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--ink); color: var(--ink); }
+  .btn-next {
+    background: var(--ink); color: var(--white);
+    border: none; border-radius: 100px;
+    padding: 0.65rem 2rem; font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-next:hover { background: var(--sage-dark); transform: translateY(-1px); }
+  .btn-next:disabled { background: rgba(26,26,24,0.2); cursor: not-allowed; transform: none; }
+
+  /* PREVIEW CARD (sidebar) */
+  .preview-wrap { position: sticky; top: 6rem; }
+  .preview-label { font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--warm-gray); margin-bottom: 1rem; }
+  .preview-card {
+    background: var(--white); border-radius: 20px;
+    border: 1px solid rgba(26,26,24,0.08);
+    overflow: hidden; box-shadow: 0 4px 24px rgba(26,26,24,0.06);
+  }
+  .preview-img {
+    height: 200px; background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative;
+  }
+  .preview-img img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .preview-img-placeholder { opacity: 0.4; }
+  .preview-body { padding: 1.25rem; }
+  .preview-cat-badge { display: inline-block; background: var(--sage-light); color: var(--sage-dark); font-size: 0.75rem; font-weight: 500; padding: 3px 10px; border-radius: 100px; margin-bottom: 0.6rem; }
+  .preview-title { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--ink); min-height: 1.5rem; }
+  .preview-title.empty { color: var(--warm-gray); font-weight: 400; font-style: italic; }
+  .preview-desc { font-size: 0.82rem; color: var(--warm-gray); line-height: 1.5; margin-bottom: 1rem; min-height: 2rem; }
+  .preview-pricing { display: flex; gap: 8px; flex-wrap: wrap; }
+  .preview-price { background: var(--paper); border-radius: 8px; padding: 6px 10px; }
+  .preview-price-num { font-size: 1rem; font-weight: 500; color: var(--ink); }
+  .preview-price-unit { font-size: 0.72rem; color: var(--warm-gray); }
+  .preview-meta { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.25rem; border-top: 1px solid rgba(26,26,24,0.06); background: var(--paper); }
+  .preview-owner { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--warm-gray); }
+  .owner-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--sage); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 500; }
+  .preview-location { font-size: 0.8rem; color: var(--warm-gray); }
+
+  /* TIPS */
+  .tip-box { background: var(--sage-light); border-radius: 14px; padding: 1rem 1.25rem; margin-top: 1.25rem; border: 1px solid rgba(74,124,89,0.15); }
+  .tip-box p { font-size: 0.82rem; color: var(--sage-dark); line-height: 1.6; }
+  .tip-box strong { font-weight: 500; }
+
+  /* SUCCESS */
+  .success-screen {
+    text-align: center; padding: 4rem 2rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .success-icon { font-size: 4rem; margin-bottom: 1rem; }
+  .success-title { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 0.75rem; }
+  .success-sub { font-size: 1rem; color: var(--warm-gray); max-width: 420px; margin: 0 auto 2rem; line-height: 1.7; }
+  .success-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--ink); color: var(--white);
+    padding: 0.7rem 1.75rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; display: inline-block; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--sage-dark); transform: translateY(-1px); }
+  .btn-outline-sm {
+    background: transparent; color: var(--ink);
+    padding: 0.7rem 1.75rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    border: 1.5px solid rgba(26,26,24,0.2); display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-outline-sm:hover { border-color: var(--ink); }
+
+  @media (max-width: 860px) {
+    nav { padding: 1rem 1.5rem; }
+    .page-wrap { grid-template-columns: 1fr; padding: 6rem 1.25rem 3rem; }
+    .preview-wrap { display: none; }
+    .cat-picker { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pricing-grid { grid-template-columns: 1fr 1fr; }
+    .field-row { grid-template-columns: 1fr; }
+    .form-nav { flex-wrap: wrap; gap: 10px; }
+  }
+  @media (max-width: 480px) {
+    nav { padding: 1rem; }
+    .page-wrap { padding: 5.5rem 0.875rem 2rem; }
+    .form-panel { padding: 1.5rem 1.25rem; }
+    .panel-title { font-size: 1.5rem; }
+    .cat-picker { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .cat-btn { font-size: 0.75rem; padding: 0.6rem 0.25rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .photo-grid { grid-template-columns: repeat(3, 1fr); }
+    .steps-row { gap: 0; }
+    .step-item { font-size: 0.72rem; }
+    .step-item-label { display: none; }
+    .day-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .day-toggle { width: 38px; height: 38px; font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo"><span class="logo-dot"></span>ThingShare</a>
+  <div class="nav-right">
+    <a href="thingshare-dashboard.html" id="nav-dashboard-link" style="display:none;">My Dashboard</a>
+    <span id="nav-user-name" style="font-size:0.875rem; color:var(--ink); font-weight:500; display:none;"></span>
+    <a href="/" id="nav-back-home">Back to home</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- MAIN FORM AREA -->
+  <div>
+
+    <!-- PROGRESS STEPS -->
+    <div class="progress-header">
+      <p class="progress-label">Step <span id="current-step-num">1</span> of 4</p>
+      <div class="steps-row">
+        <div class="step-pill active" id="pill-1">1. Details</div>
+        <div class="step-connector"></div>
+        <div class="step-pill pending" id="pill-2">2. Photos</div>
+        <div class="step-connector"></div>
+        <div class="step-pill pending" id="pill-3">3. Pricing</div>
+        <div class="step-connector"></div>
+        <div class="step-pill pending" id="pill-4">4. Rules</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: DETAILS -->
+    <div class="form-panel active" id="panel-1">
+      <h1 class="panel-title">Tell us about your item</h1>
+      <p class="panel-sub">Give renters the details they need to fall in love with what you're offering.</p>
+
+      <div class="field" id="field-title">
+        <label>Item name <span>*</span></label>
+        <input type="text" id="item-title" placeholder="e.g. Sony A7 III Mirrorless Camera" maxlength="60" oninput="updatePreview()" />
+        <div class="field-hint">Be specific — include brand and model if applicable.</div>
+        <div class="field-error">Please enter a name for your item.</div>
+      </div>
+
+      <div class="field" id="field-category">
+        <label>Category <span>*</span></label>
+        <div class="cat-picker">
+          <div class="cat-opt selected" data-cat="Photography" onclick="selectCat(this)"><div class="cat-opt-icon">📷</div><div class="cat-opt-label">Photography</div></div>
+          <div class="cat-opt" data-cat="Outdoors" onclick="selectCat(this)"><div class="cat-opt-icon">🏕️</div><div class="cat-opt-label">Outdoors</div></div>
+          <div class="cat-opt" data-cat="Tools" onclick="selectCat(this)"><div class="cat-opt-icon">🔨</div><div class="cat-opt-label">Tools</div></div>
+          <div class="cat-opt" data-cat="Music" onclick="selectCat(this)"><div class="cat-opt-icon">🎵</div><div class="cat-opt-label">Music</div></div>
+          <div class="cat-opt" data-cat="Sports" onclick="selectCat(this)"><div class="cat-opt-icon">🚲</div><div class="cat-opt-label">Sports</div></div>
+          <div class="cat-opt" data-cat="Gaming" onclick="selectCat(this)"><div class="cat-opt-icon">🎮</div><div class="cat-opt-label">Gaming</div></div>
+          <div class="cat-opt" data-cat="Events" onclick="selectCat(this)"><div class="cat-opt-icon">🎪</div><div class="cat-opt-label">Events</div></div>
+          <div class="cat-opt" data-cat="Other" onclick="selectCat(this)"><div class="cat-opt-icon">📦</div><div class="cat-opt-label">Other</div></div>
+        </div>
+      </div>
+
+      <div class="field" id="field-desc">
+        <label>Description <span>*</span></label>
+        <textarea id="item-desc" placeholder="Describe your item — condition, what's included, any quirks to know about..." maxlength="500" oninput="updatePreview()"></textarea>
+        <div class="field-hint" id="desc-count">0 / 500 characters</div>
+        <div class="field-error">Please add a short description.</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Condition</label>
+          <select id="item-condition">
+            <option value="">Select condition</option>
+            <option value="Like new">Like new</option>
+            <option value="Excellent">Excellent</option>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Location <span>*</span></label>
+          <input type="text" id="item-location" placeholder="e.g. Downtown Toronto" oninput="updatePreview()" />
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <span></span>
+        <button class="btn-next" onclick="goNext(1)">Continue to photos →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: PHOTOS -->
+    <div class="form-panel" id="panel-2">
+      <h1 class="panel-title">Add some photos</h1>
+      <p class="panel-sub">Items with great photos rent faster. Show all angles and any accessories included.</p>
+
+      <div class="field">
+        <label>Photos <span>(up to 8)</span></label>
+        <div class="photo-upload-area" id="upload-area" ondragover="handleDrag(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+          <input class="upload-input" id="file-browse" type="file" accept="image/*" multiple onchange="handleFiles(this.files)" />
+          <div class="upload-icon">📸</div>
+          <div class="upload-title">Drag photos here or tap to add</div>
+          <div class="upload-sub">JPG, PNG up to 10MB each</div>
+        </div>
+
+        <!-- Mobile camera / library buttons — shown only on touch devices -->
+        <div class="mobile-photo-btns" id="mobile-photo-btns">
+          <button type="button" class="mobile-photo-btn camera-btn" onclick="document.getElementById('camera-input').click()">
+            📷 Take a photo
+          </button>
+          <button type="button" class="mobile-photo-btn library-btn" onclick="document.getElementById('library-input').click()">
+            🖼️ Choose from library
+          </button>
+          <!-- hidden inputs -->
+          <input id="camera-input" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFiles(this.files)" />
+          <input id="library-input" type="file" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)" />
+        </div>
+        <div class="photo-previews" id="photo-grid"></div>
+      </div>
+
+      <div class="tip-box">
+        <p><strong>Tips for great photos:</strong> Natural light works best. Show the item from the front, back, and sides. Include accessories. Be honest about any wear or marks.</p>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="goBack(2)">← Back</button>
+        <button class="btn-next" onclick="goNext(2)">Continue to pricing →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: PRICING -->
+    <div class="form-panel" id="panel-3">
+      <h1 class="panel-title">Set your rental price</h1>
+      <p class="panel-sub">You're in full control. Offer daily, weekly, or monthly rates — or all three.</p>
+
+      <div class="field">
+        <label>Rental rates</label>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-card-label">Daily</div>
+            <div class="price-input-wrap">
+              <span class="price-symbol">$</span>
+              <input class="price-input" type="number" id="price-day" placeholder="0" min="1" oninput="updatePreview()" />
+            </div>
+            <div class="price-unit">CAD per day</div>
+            <div class="price-suggestion" id="suggest-day"></div>
+          </div>
+          <div class="price-card">
+            <div class="price-card-label">Weekly <span style="font-size:0.7rem; color:var(--warm-gray);">(optional)</span></div>
+            <div class="price-input-wrap">
+              <span class="price-symbol">$</span>
+              <input class="price-input" type="number" id="price-week" placeholder="0" min="1" oninput="updatePreview()" />
+            </div>
+            <div class="price-unit">CAD per week</div>
+          </div>
+          <div class="price-card">
+            <div class="price-card-label">Monthly <span style="font-size:0.7rem; color:var(--warm-gray);">(optional)</span></div>
+            <div class="price-input-wrap">
+              <span class="price-symbol">$</span>
+              <input class="price-input" type="number" id="price-month" placeholder="0" min="1" oninput="updatePreview()" />
+            </div>
+            <div class="price-unit">CAD per month</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEPOSIT SECTION -->
+      <div style="background:var(--white); border:1.5px solid rgba(26,26,24,0.1); border-radius:16px; padding:1.5rem; margin-bottom:1.5rem;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:0.35rem;">
+          <span style="font-size:1rem;">🛡️</span>
+          <span style="font-size:0.95rem; font-weight:500; color:var(--ink);">Security deposit</span>
+          <span style="font-size:0.78rem; color:var(--warm-gray); font-weight:400;">(recommended)</span>
+        </div>
+        <p style="font-size:0.82rem; color:var(--warm-gray); margin-bottom:1.25rem; line-height:1.6;">The deposit is collected from the renter at booking and held by ThingShare. It's automatically refunded within 48 hours of safe return. If damage occurs, you can claim all or part of it.</p>
+
+        <div class="field" style="margin-bottom:1rem;">
+          <label>Item replacement value <span>(what would it cost to replace?)</span></label>
+          <div style="display:flex; align-items:center; border:1.5px solid rgba(26,26,24,0.12); border-radius:12px; overflow:hidden; background:var(--paper); max-width:240px;">
+            <span style="padding:0.75rem 0.75rem 0.75rem 1rem; color:var(--warm-gray);">$</span>
+            <input type="number" id="item-value" placeholder="0" min="0" oninput="updateDepositSuggestion()"
+              style="border:none; outline:none; padding:0.75rem 1rem 0.75rem 0; font-size:0.95rem; font-family:'DM Sans',sans-serif; background:transparent; color:var(--ink); width:100%;" />
+          </div>
+          <div class="field-hint">Used to calculate a fair deposit. Not shown publicly.</div>
+        </div>
+
+        <div id="deposit-suggestion" style="display:none; background:var(--sage-light); border-radius:10px; padding:0.75rem 1rem; margin-bottom:1rem; font-size:0.82rem; color:var(--sage-dark);">
+          💡 Suggested deposit: <strong id="deposit-suggest-range">—</strong> (30–50% of item value, max $500 CAD)
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label>Deposit amount you want to charge</label>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; border:1.5px solid rgba(26,26,24,0.12); border-radius:12px; overflow:hidden; background:var(--white); max-width:200px;" id="deposit-input-wrap">
+              <span style="padding:0.75rem 0.75rem 0.75rem 1rem; color:var(--warm-gray);">$</span>
+              <input type="number" id="deposit" placeholder="0" min="0" max="500" oninput="checkDepositCap()"
+                style="border:none; outline:none; padding:0.75rem 1rem 0.75rem 0; font-size:0.95rem; font-family:'DM Sans',sans-serif; background:transparent; color:var(--ink); width:100%;" />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="deposit-presets"></div>
+          </div>
+          <div id="deposit-cap-warning" style="display:none; font-size:0.78rem; color:var(--accent); margin-top:6px;">⚠️ Maximum deposit is $500 CAD per our Terms of Service.</div>
+          <div class="field-hint" style="margin-top:6px;">Set to $0 if you don't want to collect a deposit.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Availability <span>— which days can people rent?</span></label>
+        <div class="avail-toggle-group">
+          <div class="day-toggle on" onclick="toggleDay(this)">Mon</div>
+          <div class="day-toggle on" onclick="toggleDay(this)">Tue</div>
+          <div class="day-toggle on" onclick="toggleDay(this)">Wed</div>
+          <div class="day-toggle on" onclick="toggleDay(this)">Thu</div>
+          <div class="day-toggle on" onclick="toggleDay(this)">Fri</div>
+          <div class="day-toggle on" onclick="toggleDay(this)">Sat</div>
+          <div class="day-toggle on" onclick="toggleDay(this)">Sun</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Minimum notice required</label>
+        <div class="notice-options">
+          <div class="notice-opt" onclick="selectNotice(this)">Same day</div>
+          <div class="notice-opt selected" onclick="selectNotice(this)">1 day ahead</div>
+          <div class="notice-opt" onclick="selectNotice(this)">2 days ahead</div>
+          <div class="notice-opt" onclick="selectNotice(this)">1 week ahead</div>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="goBack(3)">← Back</button>
+        <button class="btn-next" onclick="goNext(3)">Continue to rules →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: RULES -->
+    <div class="form-panel" id="panel-4">
+      <h1 class="panel-title">Set your rental rules</h1>
+      <p class="panel-sub">Let renters know how you'd like your item treated. Clear rules mean fewer disputes.</p>
+
+      <div class="field">
+        <label>Rental preferences</label>
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-label">Email-verified accounts only</span>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-label">Renter must pick up in person</span>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-label">Allow shipping / delivery</span>
+            <div class="toggle-switch" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-label">No smoking near item</span>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-label">Suitable for beginners</span>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-label">Auto-approve bookings (skip manual review)</span>
+            <div class="toggle-switch" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Custom rules or notes <span>(optional)</span></label>
+        <textarea id="custom-rules" placeholder="e.g. Please return with a full battery. Handle with care — the lens cap must stay on when not shooting." style="min-height:80px;"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Cancellation policy</label>
+        <select id="cancel-policy">
+          <option value="flexible">Flexible — full refund up to 24 hours before</option>
+          <option value="moderate" selected>Moderate — full refund up to 3 days before</option>
+          <option value="strict">Strict — 50% refund up to 7 days before</option>
+        </select>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="goBack(4)">← Back</button>
+        <button class="btn-next" onclick="submitListing()">Publish listing ✓</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="form-panel" id="panel-success">
+      <div class="success-screen">
+        <div class="success-icon">🎉</div>
+        <h2 class="success-title">Your item is live!</h2>
+        <p class="success-sub">Your listing is now visible to thousands of renters on ThingShare. You'll get a notification when someone books.</p>
+        <div class="success-actions">
+          <a href="/" class="btn-primary">Back to ThingShare</a>
+          <a href="#" class="btn-outline-sm" onclick="resetForm(); return false;">List another item</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR PREVIEW -->
+  <div class="preview-wrap">
+    <p class="preview-label">Live preview</p>
+    <div class="preview-card">
+      <div class="preview-img" id="preview-img">
+        <span class="preview-img-placeholder" id="preview-emoji">📦</span>
+      </div>
+      <div class="preview-body">
+        <div class="preview-cat-badge" id="preview-cat">Photography</div>
+        <div class="preview-title empty" id="preview-title">Your item name will appear here</div>
+        <div class="preview-desc" id="preview-desc">Your description will appear here...</div>
+        <div class="preview-pricing" id="preview-pricing">
+          <div class="preview-price"><div class="preview-price-num" id="prev-day">$—</div><div class="preview-price-unit">CAD / day</div></div>
+          <div class="preview-price" id="prev-week-wrap" style="display:none;"><div class="preview-price-num" id="prev-week">$—</div><div class="preview-price-unit">CAD / week</div></div>
+        </div>
+      </div>
+      <div class="preview-meta">
+        <div class="preview-owner"><div class="owner-avatar">You</div><span>Listed by you</span></div>
+        <div class="preview-location" id="preview-loc">📍 —</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <p id="sidebar-tip"><strong>Tip:</strong> Items with multiple clear photos tend to rent faster. Add your best shot as the first photo.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentStep = 1;
+  let selectedCat = 'Photography';
+  let uploadedPhotos = [];
+
+  const catEmojis = { Photography:'📷', Outdoors:'🏕️', Tools:'🔨', Music:'🎵', Sports:'🚲', Gaming:'🎮', Events:'🎪', Other:'📦' };
+  const suggestedRates = { Photography:35, Outdoors:25, Tools:15, Music:20, Sports:22, Gaming:18, Events:30, Other:10 };
+  const tips = [
+    '<strong>Tip:</strong> Items with multiple clear photos tend to rent faster. Add your best shot first.',
+    '<strong>Tip:</strong> Popular item types include cameras, tools, camping gear, and sports equipment.',
+    '<strong>Tip:</strong> Offering a weekly rate (vs daily × 7) attracts longer bookings.',
+    '<strong>Tip:</strong> Requiring email-verified accounts helps ensure renters are genuine community members.'
+  ];
+
+  function updatePills(step) {
+    for (let i = 1; i <= 4; i++) {
+      const p = document.getElementById('pill-' + i);
+      if (i < step) { p.className = 'step-pill done'; }
+      else if (i === step) { p.className = 'step-pill active'; }
+      else { p.className = 'step-pill pending'; }
+    }
+    document.getElementById('current-step-num').textContent = step;
+  }
+
+  function showPanel(n) {
+    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + n).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('sidebar-tip').innerHTML = tips[n - 1] || tips[0];
+  }
+
+  function goNext(from) {
+    if (from === 1) {
+      let valid = true;
+      const title = document.getElementById('item-title').value.trim();
+      const desc = document.getElementById('item-desc').value.trim();
+      const loc = document.getElementById('item-location').value.trim();
+      if (!title) { document.getElementById('field-title').classList.add('has-error'); valid = false; } else { document.getElementById('field-title').classList.remove('has-error'); }
+      if (!desc) { document.getElementById('field-desc').classList.add('has-error'); valid = false; } else { document.getElementById('field-desc').classList.remove('has-error'); }
+      if (!valid) return;
+    }
+    if (from === 3) {
+      const d = document.getElementById('price-day').value;
+      if (!d || d <= 0) { alert('Please enter at least a daily rate.'); return; }
+    }
+    currentStep = from + 1;
+    updatePills(currentStep);
+    showPanel(currentStep);
+  }
+
+  function goBack(from) {
+    currentStep = from - 1;
+    updatePills(currentStep);
+    showPanel(currentStep);
+  }
+
+  function submitListing() {
+    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-success').classList.add('active');
+    document.querySelector('.progress-header').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.querySelector('.progress-header').style.display = 'block';
+    currentStep = 1;
+    updatePills(1);
+    showPanel(1);
+    document.getElementById('item-title').value = '';
+    document.getElementById('item-desc').value = '';
+    document.getElementById('item-location').value = '';
+    document.getElementById('price-day').value = '';
+    document.getElementById('price-week').value = '';
+    document.getElementById('price-month').value = '';
+    uploadedPhotos = [];
+    document.getElementById('photo-grid').innerHTML = '';
+    updatePreview();
+  }
+
+  function selectCat(el) {
+    document.querySelectorAll('.cat-opt').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedCat = el.dataset.cat;
+    document.getElementById('preview-cat').textContent = selectedCat;
+    document.getElementById('preview-emoji').textContent = catEmojis[selectedCat] || '📦';
+    const rate = suggestedRates[selectedCat];
+    document.getElementById('suggest-day').textContent = rate ? 'Suggested: $' + rate + '/day' : '';
+    updatePreview();
+  }
+
+  function updatePreview() {
+    const title = document.getElementById('item-title').value.trim();
+    const desc = document.getElementById('item-desc').value.trim();
+    const loc = document.getElementById('item-location').value.trim();
+    const dayPrice = document.getElementById('price-day') ? document.getElementById('price-day').value : '';
+    const weekPrice = document.getElementById('price-week') ? document.getElementById('price-week').value : '';
+
+    const titleEl = document.getElementById('preview-title');
+    if (title) { titleEl.textContent = title; titleEl.classList.remove('empty'); }
+    else { titleEl.textContent = 'Your item name will appear here'; titleEl.classList.add('empty'); }
+
+    document.getElementById('preview-desc').textContent = desc || 'Your description will appear here...';
+    document.getElementById('preview-loc').textContent = loc ? '📍 ' + loc : '📍 —';
+    document.getElementById('prev-day').textContent = dayPrice ? '$' + dayPrice : '$—';
+
+    const descEl = document.getElementById('item-desc');
+    document.getElementById('desc-count').textContent = descEl.value.length + ' / 500 characters';
+
+    if (weekPrice) {
+      document.getElementById('prev-week-wrap').style.display = 'block';
+      document.getElementById('prev-week').textContent = '$' + weekPrice;
+    } else {
+      document.getElementById('prev-week-wrap').style.display = 'none';
+    }
+  }
+
+  function handleFiles(files) {
+    Array.from(files).slice(0, 8 - uploadedPhotos.length).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        uploadedPhotos.push(e.target.result);
+        renderPhotos();
+        if (uploadedPhotos.length > 0) {
+          const img = document.createElement('img');
+          img.src = uploadedPhotos[0];
+          img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+          const pImg = document.getElementById('preview-img');
+          pImg.innerHTML = '';
+          pImg.appendChild(img);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderPhotos() {
+    const grid = document.getElementById('photo-grid');
+    grid.innerHTML = '';
+    uploadedPhotos.forEach((src, i) => {
+      const thumb = document.createElement('div');
+      thumb.className = 'photo-thumb';
+      thumb.innerHTML = '<img src="' + src + '" /><button class="remove-btn" onclick="removePhoto(' + i + ')">✕</button>';
+      grid.appendChild(thumb);
+    });
+    if (uploadedPhotos.length < 8) {
+      const add = document.createElement('div');
+      add.className = 'photo-add';
+      add.title = 'Add more photos';
+      add.innerHTML = '+ <input type="file" accept="image/*" multiple onchange="handleFiles(this.files)" />';
+      grid.appendChild(add);
+    }
+  }
+
+  function removePhoto(i) {
+    uploadedPhotos.splice(i, 1);
+    renderPhotos();
+    if (uploadedPhotos.length === 0) {
+      document.getElementById('preview-img').innerHTML = '<span class="preview-img-placeholder" id="preview-emoji">' + (catEmojis[selectedCat] || '📦') + '</span>';
+    } else {
+      const img = document.createElement('img');
+      img.src = uploadedPhotos[0];
+      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+      const pImg = document.getElementById('preview-img');
+      pImg.innerHTML = '';
+      pImg.appendChild(img);
+    }
+  }
+
+  function handleDrag(e) { e.preventDefault(); document.getElementById('upload-area').classList.add('dragover'); }
+  function handleDragLeave() { document.getElementById('upload-area').classList.remove('dragover'); }
+  function handleDrop(e) { e.preventDefault(); document.getElementById('upload-area').classList.remove('dragover'); handleFiles(e.dataTransfer.files); }
+
+  function toggleDay(el) { el.classList.toggle('on'); }
+  function toggleSwitch(el) { el.classList.toggle('on'); }
+  function selectNotice(el) { document.querySelectorAll('.notice-opt').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
+
+  function updateDepositSuggestion() {
+    const val = parseFloat(document.getElementById('item-value').value) || 0;
+    const suggestionBox = document.getElementById('deposit-suggestion');
+    const presetsBox = document.getElementById('deposit-presets');
+
+    if (val <= 0) {
+      suggestionBox.style.display = 'none';
+      presetsBox.innerHTML = '';
+      return;
+    }
+
+    const low = Math.min(Math.round(val * 0.30), 500);
+    const high = Math.min(Math.round(val * 0.50), 500);
+
+    document.getElementById('deposit-suggest-range').textContent =
+      low === high ? '$' + low : '$' + low + ' – $' + high;
+    suggestionBox.style.display = 'block';
+
+    // Render preset buttons
+    const presets = [...new Set([low, high, Math.min(500, Math.round(val * 0.40))])].sort((a,b) => a - b);
+    presetsBox.innerHTML = presets.map(p =>
+      `<button type="button" onclick="setDeposit(${p})"
+        style="padding:0.4rem 0.9rem; border-radius:100px; border:1.5px solid rgba(26,26,24,0.15);
+        background:var(--paper); font-size:0.82rem; cursor:pointer; font-family:'DM Sans',sans-serif;
+        transition:all 0.2s;" onmouseover="this.style.borderColor='var(--sage)'"
+        onmouseout="this.style.borderColor='rgba(26,26,24,0.15)'">$${p}</button>`
+    ).join('');
+  }
+
+  function setDeposit(amount) {
+    document.getElementById('deposit').value = amount;
+    checkDepositCap();
+  }
+
+  function checkDepositCap() {
+    const val = parseFloat(document.getElementById('deposit').value) || 0;
+    const warning = document.getElementById('deposit-cap-warning');
+    const wrap = document.getElementById('deposit-input-wrap');
+    if (val > 500) {
+      warning.style.display = 'block';
+      wrap.style.borderColor = 'var(--accent)';
+    } else {
+      warning.style.display = 'none';
+      wrap.style.borderColor = 'rgba(26,26,24,0.12)';
+    }
+  }
+</script>
+
+<!-- ===== SUPABASE INTEGRATION ===== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // -------------------------------------------------------
+  // PASTE YOUR SUPABASE CREDENTIALS HERE
+  const SUPABASE_URL  = 'https://bhwvuukvnnolpenachjv.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJod3Z1dWt2bm5vbHBlbmFjaGp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxOTc2MTMsImV4cCI6MjA5MTc3MzYxM30.9veooJ0318mjomqOiMqPFOLsBAfD2ezJXFU49GattZI';
+  // -------------------------------------------------------
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+  async function uploadPhotos(listingId) {
+    const urls = [];
+    const errors = [];
+    console.log('[ThingShare] Starting photo upload for listing:', listingId, '— photos to upload:', uploadedPhotos.length);
+    for (let i = 0; i < uploadedPhotos.length; i++) {
+      const dataUrl = uploadedPhotos[i];
+      const res = await fetch(dataUrl);
+      const blob = await res.blob();
+      const ext = blob.type.split('/')[1] || 'jpg';
+      const path = listingId + '/' + i + '.' + ext;
+      console.log('[ThingShare] Uploading photo', i, '→ path:', path, '— size:', blob.size, 'bytes');
+      const { error } = await db.storage.from('listing-photos').upload(path, blob, { upsert: true });
+      if (error) {
+        console.error('[ThingShare] ❌ Photo upload failed for photo ' + i + ':', error.message, error);
+        errors.push(error.message);
+      } else {
+        const { data } = db.storage.from('listing-photos').getPublicUrl(path);
+        console.log('[ThingShare] ✅ Photo', i, 'uploaded. Public URL:', data.publicUrl);
+        urls.push(data.publicUrl);
+      }
+    }
+    console.log('[ThingShare] Upload complete. URLs saved:', urls, '| Errors:', errors);
+    return { urls, errors };
+  }
+
+  async function submitListing() {
+    const btn = document.querySelector('#panel-4 .btn-next');
+    btn.disabled = true;
+    btn.textContent = 'Publishing...';
+
+    try {
+      // 1. Check the user is signed in
+      const { data: { user }, error: authError } = await db.auth.getUser();
+      if (authError || !user) {
+        // Save form progress to sessionStorage so we can restore after login
+        sessionStorage.setItem('ts_pending_listing', JSON.stringify({
+          title:    document.getElementById('item-title').value.trim(),
+          category: selectedCat,
+          location: document.getElementById('item-location').value.trim(),
+        }));
+        btn.disabled = false;
+        btn.textContent = 'Publish listing ✓';
+        showError('You need to be signed in to publish a listing. <a href="thingshare-login.html?next=thingshare-list-item.html" style="color:#c0392b;font-weight:500;">Sign in or create a free account →</a>');
+        return;
+      }
+
+      // Build the listing payload (shared between insert and update)
+      const payload = {
+        title:         document.getElementById('item-title').value.trim(),
+        category:      selectedCat,
+        description:   document.getElementById('item-desc').value.trim(),
+        condition:     document.getElementById('item-condition').value,
+        location:      document.getElementById('item-location').value.trim(),
+        price_day:     parseFloat(document.getElementById('price-day').value)   || 0,
+        price_week:    parseFloat(document.getElementById('price-week').value)  || 0,
+        price_month:   parseFloat(document.getElementById('price-month').value) || 0,
+        item_value:    parseFloat(document.getElementById('item-value').value)  || 0,
+        deposit:       Math.min(parseFloat(document.getElementById('deposit').value) || 0, 500),
+        rules:         document.getElementById('custom-rules').value.trim(),
+        cancel_policy: document.getElementById('cancel-policy').value,
+      };
+
+      let data;
+      if (editListingId) {
+        // 2a. UPDATE existing listing
+        const { data: updated, error: updateError } = await db
+          .from('listings')
+          .update(payload)
+          .eq('id', editListingId)
+          .eq('user_id', user.id)   // safety: only owner can update
+          .select()
+          .single();
+        if (updateError) throw updateError;
+        data = updated;
+      } else {
+        // 2b. INSERT new listing
+        const { data: inserted, error: insertError } = await db
+          .from('listings')
+          .insert([{ ...payload, user_id: user.id, photos: [] }])
+          .select()
+          .single();
+        if (insertError) throw insertError;
+        data = inserted;
+      }
+
+      // 3. Upload photos and update the row with their URLs
+      if (uploadedPhotos.length > 0) {
+        const { urls: photoUrls, errors: photoErrors } = await uploadPhotos(data.id);
+        if (photoUrls.length > 0) {
+          const { error: updateErr } = await db.from('listings').update({ photos: photoUrls }).eq('id', data.id);
+          if (updateErr) {
+            console.error('[ThingShare] ❌ Failed to save photo URLs to listing:', updateErr.message, updateErr);
+          } else {
+            console.log('[ThingShare] ✅ Photo URLs saved to listing row:', photoUrls);
+          }
+        }
+        if (photoErrors.length > 0) {
+          // Listing saved successfully but photos failed — show a non-blocking warning
+          const photoWarning = photoErrors[0].includes('Bucket not found') || photoErrors[0].includes('bucket')
+            ? 'Your listing was saved but photos could not be uploaded — the <strong>listing-photos</strong> storage bucket doesn\'t exist in Supabase yet. Go to your Supabase dashboard → Storage → New bucket → name it <strong>listing-photos</strong> → set it to <strong>Public</strong>. Then re-list your item with photos.'
+            : 'Your listing was saved but photos failed to upload: ' + photoErrors[0];
+          showPhotoWarning(photoWarning);
+        }
+      }
+
+      // 4. Show success — adjust message for edit vs new
+      if (editListingId) {
+        document.querySelector('.success-icon').textContent = '✅';
+        document.querySelector('.success-title').textContent = 'Listing updated!';
+        document.querySelector('.success-sub').textContent = 'Your changes have been saved and are live on ThingShare.';
+      }
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-success').classList.add('active');
+      document.querySelector('.progress-header').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (err) {
+      console.error('Submission error:', err);
+      btn.disabled = false;
+      btn.textContent = 'Publish listing ✓';
+
+      // Surface a specific, actionable error
+      let msg = 'Something went wrong saving your listing. Please try again.';
+      if (err && err.message) {
+        if (err.message.includes('relation') || err.message.includes('does not exist')) {
+          msg = 'The listings table hasn\'t been created in Supabase yet. Set up your database schema first.';
+        } else if (err.message.includes('violates row-level security') || err.message.includes('new row violates')) {
+          msg = 'Permission denied — make sure your Supabase RLS policy allows authenticated users to insert listings.';
+        } else if (err.message.includes('JWT') || err.message.includes('token')) {
+          msg = 'Your session expired. Please <a href="thingshare-login.html?next=thingshare-list-item.html" style="color:#c0392b;font-weight:500;">sign in again</a> and try publishing.';
+        } else {
+          msg = 'Error: ' + err.message;
+        }
+      }
+      showError(msg);
+    }
+  }
+
+  function showError(msg) {
+    let box = document.getElementById('submit-error');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'submit-error';
+      box.style.cssText = 'background:#fce4e4;border:1px solid #e74c3c;border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;font-size:0.875rem;color:#c0392b;line-height:1.6;';
+      document.querySelector('#panel-4 .form-nav').before(box);
+    }
+    box.innerHTML = msg;
+  }
+
+  function showPhotoWarning(msg) {
+    setTimeout(() => {
+      let box = document.getElementById('photo-warning');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'photo-warning';
+        box.style.cssText = 'background:#fff8e6;border:1px solid #f0c040;border-radius:12px;padding:1rem 1.25rem;margin-top:1.25rem;font-size:0.875rem;color:#7a5c00;line-height:1.6;max-width:480px;margin-left:auto;margin-right:auto;';
+        document.querySelector('.success-actions').after(box);
+      }
+      box.innerHTML = '⚠️ ' + msg;
+    }, 300);
+  }
+
+  // ===== EDIT MODE =====
+  let editListingId = null;
+
+  async function loadEditListing(id) {
+    editListingId = id;
+
+    // Update UI labels to reflect edit mode
+    const panel1Title = document.querySelector('#panel-1 .panel-title');
+    if (panel1Title) panel1Title.textContent = 'Edit your listing';
+    const publishBtn = document.querySelector('#panel-4 .btn-next');
+    if (publishBtn) publishBtn.textContent = 'Save changes ✓';
+
+    try {
+      const { data, error } = await db.from('listings').select('*').eq('id', id).single();
+      if (error) throw error;
+
+      // Step 1: Details
+      document.getElementById('item-title').value    = data.title       || '';
+      document.getElementById('item-desc').value     = data.description || '';
+      document.getElementById('item-location').value = data.location    || '';
+      if (data.condition) document.getElementById('item-condition').value = data.condition;
+
+      // Category
+      if (data.category) {
+        document.querySelectorAll('.cat-opt').forEach(opt => {
+          opt.classList.toggle('selected', opt.dataset.cat === data.category);
+        });
+        selectedCat = data.category;
+      }
+
+      // Step 3: Pricing
+      if (data.price_day)   document.getElementById('price-day').value   = data.price_day;
+      if (data.price_week)  document.getElementById('price-week').value  = data.price_week;
+      if (data.price_month) document.getElementById('price-month').value = data.price_month;
+      if (data.item_value)  document.getElementById('item-value').value  = data.item_value;
+      if (data.deposit)     document.getElementById('deposit').value     = data.deposit;
+
+      // Step 4: Rules
+      if (data.rules)          document.getElementById('custom-rules').value   = data.rules;
+      if (data.cancel_policy)  document.getElementById('cancel-policy').value  = data.cancel_policy;
+
+      // Show existing first photo in sidebar preview
+      if (data.photos && data.photos.length > 0) {
+        const pImg = document.getElementById('preview-img');
+        pImg.innerHTML = '<img src="' + data.photos[0] + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />';
+      }
+
+      updatePreview();
+      updateDepositSuggestion();
+
+    } catch (err) {
+      console.error('[ThingShare] Failed to load listing for edit:', err);
+      showError('Could not load listing details. Please go back and try again.');
+    }
+  }
+
+  // On page load — check for ?edit= param
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const editId = params.get('edit');
+    if (editId) loadEditListing(editId);
+  })();
+</script>
+
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); width:calc(100% - 3rem); max-width:720px; z-index:9999; background:#1a1a18; color:#ffffff; border-radius:16px; padding:1.25rem 1.5rem; align-items:center; justify-content:space-between; gap:1.5rem; box-shadow:0 8px 40px rgba(26,26,24,0.25); flex-wrap:wrap; animation:slideUp 0.4s ease both;">
+  <div style="flex:1; min-width:220px;">
+    <p style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.85); margin:0;">
+      🍪 We use cookies to keep you signed in and understand how ThingShare is used.
+      See our <a href="thingshare-privacy.html" style="color:#ffffff; text-decoration:underline;">Privacy Policy</a> for details.
+    </p>
+  </div>
+  <div style="display:flex; gap:0.75rem; flex-shrink:0;">
+    <button onclick="declineCookies()" style="background:transparent; color:rgba(255,255,255,0.6); border:1.5px solid rgba(255,255,255,0.2); border-radius:100px; padding:0.5rem 1.1rem; font-size:0.82rem; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s;">Essential only</button>
+    <button onclick="acceptCookies()" style="background:#4a7c59; color:#ffffff; border:none; border-radius:100px; padding:0.5rem 1.25rem; font-size:0.82rem; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:opacity 0.2s;">Accept all</button>
+  </div>
+</div>
+<style>
+  @keyframes slideUp { from { opacity:0; transform:translateX(-50%) translateY(20px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+</style>
+<script>
+  (function() {
+    if (!localStorage.getItem("ts_cookie_consent")) {
+      document.getElementById("cookie-banner").style.display = "flex";
+    }
+  })();
+  function acceptCookies() { localStorage.setItem("ts_cookie_consent","all"); hideBanner(); }
+  function declineCookies() { localStorage.setItem("ts_cookie_consent","essential"); hideBanner(); }
+  function hideBanner() {
+    var b = document.getElementById("cookie-banner");
+    b.style.opacity = "0"; b.style.transition = "opacity 0.3s";
+    setTimeout(function(){ b.style.display = "none"; }, 300);
+  }
+</script>
+
+<!-- AUTH-AWARE NAV -->
+<script>
+(async function() {
+  try {
+    const { data: { user } } = await db.auth.getUser();
+    if (user) {
+      const fullName = user.user_metadata?.full_name || user.user_metadata?.name || '';
+      const firstName = user.user_metadata?.first_name
+                     || (fullName ? fullName.split(' ')[0] : '')
+                     || user.email.split('@')[0];
+
+      // Show name + dashboard link, hide "Back to home"
+      const nameEl      = document.getElementById('nav-user-name');
+      const dashEl      = document.getElementById('nav-dashboard-link');
+      const backHomeEl  = document.getElementById('nav-back-home');
+
+      if (nameEl)     { nameEl.textContent = 'Hi, ' + firstName; nameEl.style.display = 'inline'; }
+      if (dashEl)     { dashEl.style.display = 'inline'; }
+      if (backHomeEl) { backHomeEl.style.display = 'none'; }
+    }
+  } catch(e) {
+    // Silently ignore — nav stays as default
+  }
+})();
+</script>
+
+</body>
+</html>

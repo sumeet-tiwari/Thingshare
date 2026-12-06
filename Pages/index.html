@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThingShare — Make Money From Things You Already Own | Peer-to-Peer Rentals in Toronto</title>
+<meta name="description" content="Turn your idle stuff into income. List cameras, tools, kayaks, or gear on ThingShare and rent to neighbours across Toronto. Free to list, live in 2 minutes, covered by our protection guarantee.">
+<meta name="keywords" content="peer to peer rental Toronto, rent your stuff Toronto, make money renting items, P2P marketplace Toronto, lend tools Toronto, rent camera Toronto, earn passive income Toronto, GTA rentals">
+<meta name="author" content="ThingShare">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://thingshare.ca/">
+
+<!-- Open Graph / Facebook / LinkedIn -->
+<meta property="og:site_name" content="ThingShare">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="Make Money From Things You Already Own — ThingShare">
+<meta property="og:description" content="Turn your idle stuff into income. Rent out cameras, tools, kayaks, or gear to neighbours across Toronto. Free to list, live in 2 minutes.">
+<meta property="og:url" content="https://thingshare.ca/">
+<meta property="og:image" content="https://thingshare.ca/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ThingShare — peer-to-peer rentals in Toronto">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Make Money From Things You Already Own — ThingShare">
+<meta name="twitter:description" content="Turn idle stuff into income. List items and rent to neighbours across Toronto. Free to list, live in 2 minutes.">
+<meta name="twitter:image" content="https://thingshare.ca/og-image.png">
+
+<!-- Theme + favicon -->
+<meta name="theme-color" content="#4a7c59">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<!-- Preconnect for faster font loading (performance helps SEO) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Structured data: Organization (site-wide identity) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ThingShare",
+  "url": "https://thingshare.ca",
+  "logo": "https://thingshare.ca/logo.png",
+  "description": "Peer-to-peer item-sharing and rental marketplace for Toronto. Turn your idle stuff into income.",
+  "email": "hello@thingshare.ca",
+  "areaServed": {
+    "@type": "City",
+    "name": "Toronto",
+    "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "Ontario, Canada"
+    }
+  },
+  "contactPoint": [{
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "hello@thingshare.ca",
+    "areaServed": "CA",
+    "availableLanguage": ["en"]
+  }]
+}
+</script>
+
+<!-- Structured data: WebSite (enables the sitelinks search box) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ThingShare",
+  "alternateName": "ThingShare Toronto",
+  "url": "https://thingshare.ca",
+  "inLanguage": "en-CA",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://thingshare.ca/thingshare-browse.html?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --paper: #f7f5f0;
+    --cream: #ede9e0;
+    --sage: #4a7c59;
+    --sage-light: #d4e8da;
+    --sage-dark: #2f5239;
+    --warm-gray: #8a8780;
+    --accent: #e8611a;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(26,26,24,0.08);
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .logo-dot { width: 8px; height: 8px; background: var(--sage); border-radius: 50%; display: inline-block; }
+
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 0.9rem; font-weight: 400; color: var(--warm-gray); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  .btn-primary {
+    background: var(--ink); color: var(--white);
+    padding: 0.6rem 1.4rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    padding: 0.6rem 1.4rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; border: 1.5px solid var(--ink); cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 5rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--sage-light) 0%, transparent 70%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .hero-text { animation: fadeUp 0.8s 0.2s ease both; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--sage-light); color: var(--sage-dark);
+    font-size: 0.8rem; font-weight: 500; padding: 0.35rem 0.9rem;
+    border-radius: 100px; margin-bottom: 1.5rem;
+  }
+
+  .hero-badge span { width: 6px; height: 6px; background: var(--sage); border-radius: 50%; }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--warm-gray);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .hero-note { font-size: 0.8rem; color: var(--warm-gray); margin-top: 1rem; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    animation: fadeUp 0.8s 0.4s ease both;
+    position: relative;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 4px 4px 36px;
+  }
+
+  .product-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(26,26,24,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,26,24,0.1); }
+  .product-card:nth-child(2),
+  .product-card:nth-child(4) { transform: translateY(28px); }
+  .product-card:nth-child(2):hover,
+  .product-card:nth-child(4):hover { transform: translateY(24px); }
+
+  .card-img {
+    height: 140px;
+    overflow: hidden;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-body { padding: 12px 14px 14px; }
+  .card-name { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  .card-price { font-size: 0.8rem; color: var(--sage-dark); font-weight: 500; }
+  .card-rating { font-size: 0.75rem; color: var(--warm-gray); }
+
+  /* STATS BAR */
+  .stats {
+    background: var(--ink);
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-around; align-items: center;
+    gap: 2rem; flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; animation: fadeUp 0.6s ease both; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; color: var(--white); display: block;
+  }
+  .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* HOW IT WORKS */
+  .section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.2; color: var(--ink);
+    max-width: 520px; margin-bottom: 3.5rem;
+  }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+  .step {
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(26,26,24,0.08);
+    background: var(--white);
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .step:hover { border-color: var(--sage); box-shadow: 0 8px 24px rgba(74,124,89,0.1); }
+
+  .step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem; color: var(--cream);
+    line-height: 1; margin-bottom: 1rem;
+  }
+
+  .step-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .step h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.9rem; color: var(--warm-gray); line-height: 1.6; }
+
+  /* CATEGORIES */
+  .categories-section { padding: 4rem 4rem 6rem; background: var(--cream); }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-top: 2rem;
+  }
+
+  .cat-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(26,26,24,0.06);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .cat-card:hover { background: var(--sage); color: var(--white); transform: translateY(-2px); }
+  .cat-card:hover .cat-label { color: var(--white); }
+  .cat-card:hover .cat-count { color: rgba(255,255,255,0.7); }
+
+  .cat-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .cat-label { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+  .cat-count { font-size: 0.78rem; color: var(--warm-gray); margin-top: 2px; }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 6rem 4rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+
+  .testi-card {
+    background: var(--white); border-radius: 20px;
+    padding: 1.75rem;
+    border: 1px solid rgba(26,26,24,0.07);
+  }
+
+  .testi-stars { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.75rem; letter-spacing: 2px; }
+  .testi-text { font-size: 0.95rem; line-height: 1.65; color: var(--ink); margin-bottom: 1.25rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 500; color: var(--white);
+  }
+  .av1 { background: var(--sage); }
+  .av2 { background: var(--accent); }
+  .av3 { background: #7c5cbf; }
+  .testi-name { font-size: 0.875rem; font-weight: 500; }
+  .testi-role { font-size: 0.78rem; color: var(--warm-gray); }
+
+  /* CTA */
+  .cta-section {
+    margin: 0 4rem 5rem;
+    background: var(--ink);
+    border-radius: 28px;
+    padding: 5rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center;
+    overflow: hidden; position: relative;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute; bottom: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(74,124,89,0.3) 0%, transparent 70%);
+  }
+
+  .cta-label { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.75rem; }
+  .cta-title { font-family: 'DM Serif Display', serif; font-size: 2.4rem; color: var(--white); line-height: 1.2; margin-bottom: 0.5rem; }
+  .cta-sub { font-size: 1rem; color: rgba(255,255,255,0.5); margin-bottom: 2rem; }
+  .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-sage {
+    background: var(--sage); color: var(--white);
+    padding: 0.75rem 1.75rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-sage:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.08); color: var(--white);
+    padding: 0.75rem 1.75rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; display: inline-block;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: background 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+
+  .cta-visual { position: relative; z-index: 1; }
+  .cta-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cta-num-card {
+    background: rgba(255,255,255,0.06); border-radius: 16px;
+    padding: 1.25rem; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cta-n { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--white); }
+  .cta-nl { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(26,26,24,0.08);
+    padding: 2.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.85rem; color: var(--warm-gray); text-decoration: none; }
+  .footer-links a:hover { color: var(--ink); }
+  .footer-copy { font-size: 0.8rem; color: var(--warm-gray); }
+
+  /* SEARCH BAR */
+  .search-bar {
+    display: flex; align-items: center;
+    background: var(--white); border: 1.5px solid rgba(26,26,24,0.12);
+    border-radius: 100px; padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    max-width: 420px; margin-bottom: 2rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-bar:focus-within { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(74,124,89,0.1); }
+  .search-bar input {
+    flex: 1; border: none; outline: none;
+    font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+    background: transparent; color: var(--ink);
+  }
+  .search-bar input::placeholder { color: var(--warm-gray); }
+  .search-btn {
+    background: var(--sage); color: var(--white);
+    border: none; border-radius: 100px;
+    padding: 0.55rem 1.1rem; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .search-btn:hover { background: var(--sage-dark); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .revealed { opacity: 1; transform: translateY(0); }
+
+  /* EARNINGS CALCULATOR */
+  .calc-section { padding: 6rem 4rem; background: var(--cream); }
+  .calc-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .calc-box { background: var(--white); border-radius: 24px; padding: 2.5rem; border: 1px solid rgba(26,26,24,0.08); }
+  .calc-item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+  .calc-item {
+    border: 1.5px solid rgba(26,26,24,0.1); border-radius: 12px;
+    padding: 0.75rem 1rem; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.875rem; font-weight: 400; background: var(--paper);
+  }
+  .calc-item:hover { border-color: var(--sage); }
+  .calc-item.active { border-color: var(--sage); background: var(--sage-light); color: var(--sage-dark); font-weight: 500; }
+  .calc-item-icon { font-size: 1.1rem; }
+  .calc-slider-row { margin-bottom: 1.25rem; }
+  .calc-slider-label { display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 6px; }
+  .calc-slider-label span:first-child { color: var(--warm-gray); }
+  .calc-slider-label span:last-child { font-weight: 500; color: var(--ink); }
+  .calc-result { background: var(--ink); border-radius: 16px; padding: 1.75rem; margin-top: 1.5rem; }
+  .calc-result-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .calc-result-num { font-family: 'DM Serif Display', serif; font-size: 2.8rem; color: var(--white); line-height: 1; }
+  .calc-result-sub { font-size: 0.82rem; color: rgba(255,255,255,0.4); margin-top: 6px; }
+  .calc-breakdown { margin-top: 1.5rem; }
+  .calc-breakdown-row { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid rgba(26,26,24,0.07); font-size: 0.875rem; }
+  .calc-breakdown-row:last-child { border-bottom: none; font-weight: 500; }
+  .calc-breakdown-row span:first-child { color: var(--warm-gray); }
+
+  /* BECOME A LENDER */
+  .lenders-section { padding: 6rem 4rem; }
+  .lender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
+  .lender-steps { display: flex; flex-direction: column; gap: 1.5rem; }
+  .lender-step { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .lender-step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--sage-light); color: var(--sage-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 500; flex-shrink: 0;
+  }
+  .lender-step-content h4 { font-size: 1rem; font-weight: 500; margin-bottom: 3px; }
+  .lender-step-content p { font-size: 0.875rem; color: var(--warm-gray); line-height: 1.6; }
+  .lender-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .perk-card { background: var(--cream); border-radius: 16px; padding: 1.25rem; border: 1px solid rgba(26,26,24,0.06); }
+  .perk-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .perk-title { font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; }
+  .perk-desc { font-size: 0.8rem; color: var(--warm-gray); line-height: 1.5; }
+
+  /* TRUST BADGES */
+  .trust-section { padding: 5rem 4rem; background: var(--ink); }
+  .trust-section .section-label { color: var(--sage); }
+  .trust-section .section-title { color: var(--white); }
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .trust-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 1.75rem; transition: background 0.2s; }
+  .trust-card:hover { background: rgba(255,255,255,0.09); }
+  .trust-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .trust-title { font-size: 1rem; font-weight: 500; color: var(--white); margin-bottom: 0.5rem; }
+  .trust-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+  .trust-badge { display: inline-block; background: rgba(74,124,89,0.25); color: #7fcf96; font-size: 0.75rem; font-weight: 500; padding: 3px 10px; border-radius: 100px; margin-top: 10px; }
+
+  /* FOUNDING LISTER */
+  .founding-section { padding: 6rem 4rem; }
+  .founding-inner {
+    background: linear-gradient(135deg, #fdf6ee 0%, #f0f7f3 100%);
+    border: 1.5px solid rgba(74,124,89,0.2);
+    border-radius: 28px; padding: 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .founding-inner::before {
+    content: '🌱';
+    position: absolute; right: -20px; bottom: -30px;
+    font-size: 10rem; opacity: 0.07; pointer-events: none;
+  }
+  .founding-badge-big {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: var(--white);
+    font-size: 0.8rem; font-weight: 500; padding: 0.4rem 1rem;
+    border-radius: 100px; margin-bottom: 1.25rem;
+  }
+  .founding-title { font-family: 'DM Serif Display', serif; font-size: 2.2rem; line-height: 1.2; margin-bottom: 1rem; }
+  .founding-desc { font-size: 0.95rem; color: var(--warm-gray); margin-bottom: 2rem; line-height: 1.7; }
+  .founding-perks-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+  .founding-perk { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+  .founding-perk-check { width: 20px; height: 20px; background: var(--sage-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--sage-dark); flex-shrink: 0; }
+  .founding-spots { background: var(--white); border-radius: 20px; padding: 2rem; border: 1px solid rgba(26,26,24,0.08); }
+  .spots-label { font-size: 0.8rem; color: var(--warm-gray); margin-bottom: 0.5rem; }
+  .spots-num { font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--accent); line-height: 1; }
+
+  /* VALUE PROP */
+  .value-section { padding: 5rem 4rem; background: var(--white); }
+  .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .value-card { background: var(--paper); border-radius: 24px; padding: 2rem; border: 1px solid rgba(26,26,24,0.07); transition: transform 0.2s, box-shadow 0.2s; }
+  .value-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(26,26,24,0.08); }
+  .value-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .value-title { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--ink); }
+  .value-desc { font-size: 0.9rem; color: var(--warm-gray); line-height: 1.75; }
+  @media (max-width: 900px) { .value-section { padding: 3.5rem 1.5rem; } .value-grid { grid-template-columns: 1fr; gap: 1rem; } }
+  @media (max-width: 480px) { .value-section { padding: 2.5rem 1rem; } }
+
+  /* SAVINGS CALCULATOR */
+  .savings-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 1.25rem; color: var(--ink); }
+  .savings-slider-group { margin-bottom: 1.25rem; }
+  .savings-slider-label { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--warm-gray); margin-bottom: 0.4rem; }
+  .savings-slider-label span:last-child { font-weight: 500; color: var(--ink); }
+  .savings-slider { width: 100%; accent-color: var(--sage); cursor: pointer; }
+  .savings-comparison { background: var(--paper); border-radius: 14px; padding: 1.1rem 1.25rem; margin: 1.25rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .savings-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
+  .savings-row .label { color: var(--warm-gray); }
+  .savings-row .value { font-weight: 500; }
+  .savings-row .value.later { color: var(--accent); text-decoration: line-through; opacity: 0.7; }
+  .savings-row .value.you { color: var(--sage-dark); }
+  .savings-divider { border: none; border-top: 1px solid rgba(26,26,24,0.08); margin: 0.2rem 0; }
+  .savings-annual { display: flex; justify-content: space-between; align-items: center; background: var(--sage-light); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; }
+  .savings-annual .label { font-size: 0.82rem; color: var(--sage-dark); font-weight: 500; }
+  .savings-annual .value { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--sage-dark); }
+  .spots-sub { font-size: 0.85rem; color: var(--warm-gray); margin-bottom: 1.5rem; }
+  .progress-bar { background: var(--cream); border-radius: 100px; height: 8px; margin-bottom: 1.5rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--sage); border-radius: 100px; width: 73%; transition: width 0.8s ease; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--warm-gray); margin-top: 6px; }
+  .email-form { display: flex; gap: 8px; }
+  .email-input {
+    flex: 1; border: 1.5px solid rgba(26,26,24,0.12); border-radius: 100px;
+    padding: 0.6rem 1rem; font-size: 0.875rem; font-family: 'DM Sans', sans-serif;
+    background: var(--paper); color: var(--ink); outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-input:focus { border-color: var(--sage); }
+  .email-input::placeholder { color: var(--warm-gray); }
+
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 40px; height: 40px;
+    background: transparent; border: none; cursor: pointer; padding: 4px;
+    border-radius: 8px; transition: background 0.2s;
+  }
+  .nav-hamburger:hover { background: rgba(26,26,24,0.06); }
+  .nav-hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--ink); border-radius: 2px;
+    transition: all 0.25s ease;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* TABLET — 900px */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-hamburger { display: flex; }
+    .nav-links {
+      display: none;
+      position: fixed; top: 60px; left: 0; right: 0;
+      background: rgba(247,245,240,0.98);
+      backdrop-filter: blur(16px);
+      flex-direction: column; align-items: stretch;
+      padding: 1.25rem 1.5rem 1.75rem;
+      border-bottom: 1px solid rgba(26,26,24,0.1);
+      gap: 0; z-index: 99;
+      box-shadow: 0 8px 24px rgba(26,26,24,0.1);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a {
+      padding: 0.75rem 0; border-bottom: 1px solid rgba(26,26,24,0.06);
+      font-size: 1rem;
+    }
+    .nav-links a:last-child { border-bottom: none; }
+    .nav-links .btn-outline,
+    .nav-links .btn-primary {
+      margin-top: 0.75rem; text-align: center;
+      padding: 0.75rem 1.4rem; border-radius: 100px;
+    }
+
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 2.5rem; }
+    .hero-visual {
+      display: block;
+      max-width: 400px; margin: 0 auto;
+    }
+    .product-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .product-card:nth-child(2),
+    .product-card:nth-child(4) { transform: translateY(20px); }
+    .product-card:nth-child(2):hover,
+    .product-card:nth-child(4):hover { transform: translateY(16px); }
+
+    .stats { padding: 2rem 1.5rem; gap: 1rem; }
+    .stat-num { font-size: 1.8rem; }
+
+    .section { padding: 4rem 1.5rem; }
+    .steps { grid-template-columns: 1fr; gap: 1rem; }
+    .step { padding: 1.5rem; }
+
+    .categories-section { padding: 3rem 1.5rem 4rem; }
+    .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .cta-section { margin: 0 1.5rem 3rem; grid-template-columns: 1fr; padding: 2.5rem 2rem; gap: 2rem; }
+    .cta-title { font-size: 1.9rem; }
+    .cta-numbers { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cta-n { font-size: 1.3rem; }
+    .cta-nl { font-size: 0.7rem; }
+
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; gap: 1.25rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+
+    .testimonials { padding: 4rem 1.5rem; }
+    .testi-grid { grid-template-columns: 1fr; }
+
+    .calc-section { padding: 4rem 1.5rem; }
+    .calc-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .calc-item-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .lenders-section { padding: 4rem 1.5rem; }
+    .lender-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .lender-perks { grid-template-columns: 1fr 1fr; }
+
+    .trust-section { padding: 4rem 1.5rem; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+    .founding-section { padding: 4rem 1.5rem; }
+    .founding-inner { grid-template-columns: 1fr; padding: 2rem; gap: 2rem; }
+    .founding-title { font-size: 1.8rem; }
+    .email-form { flex-direction: column; }
+    .email-input { border-radius: 12px; }
+    .email-form .btn-primary { border-radius: 12px; text-align: center; padding: 0.75rem; }
+  }
+
+  /* MOBILE — 480px */
+  @media (max-width: 480px) {
+    nav { padding: 1rem; }
+
+    h1 { font-size: 2.4rem; }
+    .hero { padding: 5.5rem 1rem 2.5rem; }
+    .hero-sub { font-size: 1rem; }
+    .hero-visual { display: none; }
+    .search-bar { max-width: 100%; }
+
+    .stats { grid-template-columns: repeat(2, 1fr); display: grid; padding: 1.5rem 1rem; gap: 1rem; }
+    .stat { border-right: none; }
+
+    .section { padding: 3rem 1rem; }
+    .section-title { font-size: 1.6rem; margin-bottom: 2rem; }
+
+    .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .cat-card { padding: 1rem; }
+    .cat-icon { font-size: 1.6rem; }
+
+    .cta-section { margin: 0 1rem 2rem; padding: 2rem 1.25rem; border-radius: 20px; }
+    .cta-title { font-size: 1.6rem; }
+    .cta-numbers { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .cta-n { font-size: 1.4rem; }
+
+    .calc-box { padding: 1.5rem; }
+    .calc-item-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .calc-result-num { font-size: 2.2rem; }
+
+    .lender-perks { grid-template-columns: 1fr; }
+
+    .trust-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+    .trust-card { padding: 1.25rem; }
+
+    .founding-inner { padding: 1.5rem; border-radius: 20px; }
+    .founding-title { font-size: 1.5rem; }
+    .founding-section { padding: 2.5rem 1rem; }
+
+    footer { padding: 1.75rem 1rem; }
+    .footer-links { gap: 0.75rem; }
+    .footer-links a { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo"><span class="logo-dot"></span>ThingShare</a>
+  <div class="nav-links" id="nav-links">
+    <a href="#how" onclick="closeNav()">How it works</a>
+    <a href="thingshare-browse.html" onclick="closeNav()">Browse</a>
+    <a href="#lenders" onclick="closeNav()">List your things</a>
+    <a href="#founding" onclick="closeNav()">Early access</a>
+    <a href="/blog/" onclick="closeNav()">Blog</a>
+    <a href="thingshare-login.html" class="btn-outline" id="nav-signin">Sign in</a>
+    <a href="thingshare-list-item.html" class="btn-primary" id="nav-cta">Get started</a>
+  </div>
+  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleNav()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge"><span></span>🍁 Now accepting founding listers</div>
+    <h1>Make Money From Things You <em>Already Own</em></h1>
+    <p class="hero-sub">Your camera, drill, kayak, or tent is sitting idle right now. List it on ThingShare in 2 minutes and start earning on your own schedule — you set the price, you approve every booking.</p>
+    <div class="hero-actions">
+      <a href="thingshare-list-item.html" class="btn-primary">List Your Item — It's Free</a>
+      <a href="#calculator" class="btn-outline">See what you could earn</a>
+    </div>
+    <p class="hero-note">No listing fee · You set the price · 500 founding spots · All prices in CAD</p>
+  </div>
+
+  <div class="hero-visual">
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=280&fit=crop" alt="Sony A7 III mirrorless camera for rent" width="400" height="280" fetchpriority="high" loading="eager"></div>
+        <div class="card-body">
+          <div class="card-name">Sony A7 III Camera</div>
+          <div class="card-meta">
+            <span class="card-price">$35 CAD / day</span>
+            <span class="card-rating">★ 4.9</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=280&fit=crop" alt="Kayak and paddle set for rent" width="400" height="280" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-name">Kayak & Paddle Set</div>
+          <div class="card-meta">
+            <span class="card-price">$45 CAD / day</span>
+            <span class="card-rating">★ 4.8</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400&h=280&fit=crop" alt="4-person camping tent for rent" width="400" height="280" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-name">4-Person Tent</div>
+          <div class="card-meta">
+            <span class="card-price">$20 CAD / day</span>
+            <span class="card-rating">★ 5.0</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=280&fit=crop" alt="Power drill kit for rent" width="400" height="280" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-name">Power Drill Kit</div>
+          <div class="card-meta">
+            <span class="card-price">$12 CAD / day</span>
+            <span class="card-rating">★ 4.7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="stat-num">$0</span><span class="stat-label">To list your first item</span></div>
+  <div class="stat"><span class="stat-num">2 min</span><span class="stat-label">Average time to go live</span></div>
+  <div class="stat"><span class="stat-num">8%</span><span class="stat-label">Fee for founding listers</span></div>
+  <div class="stat"><span class="stat-num">🏙️</span><span class="stat-label">Built for Toronto</span></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <p class="section-label">How it works</p>
+  <h2 class="section-title">Three steps to start earning</h2>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">📸</div>
+      <h3>List your item</h3>
+      <p>Snap a few photos of what you own, write a short description, and set your daily price. You can add availability, a security deposit amount, and any rental rules. Done in under 2 minutes.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon">📬</div>
+      <h3>Get rental requests</h3>
+      <p>Renters discover your listing and send booking requests. Review their profile, read their reviews from other owners, and approve or decline. You're never obligated to say yes.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon">💸</div>
+      <h3>Get paid</h3>
+      <p>Hand off your item and the payment is released to you. Payouts hit your account within 24 hours of return. The renter's deposit is held the entire time — returned only once you confirm everything's intact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <p class="section-label">What you can list</p>
+  <h2 class="section-title">If you own it, you can list it.</h2>
+  <div class="cat-grid">
+    <div class="cat-card reveal">
+      <div class="cat-icon">📷</div>
+      <div class="cat-label">Photography</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon">🏕️</div>
+      <div class="cat-label">Camping & Outdoors</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon">🔨</div>
+      <div class="cat-label">Tools & DIY</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon">🎵</div>
+      <div class="cat-label">Music & Audio</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon">🚲</div>
+      <div class="cat-label">Sports & Fitness</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon">🎮</div>
+      <div class="cat-label">Gaming & Tech</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon">🎪</div>
+      <div class="cat-label">Party & Events</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon">👗</div>
+      <div class="cat-label">Fashion & Costume</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon">📦</div>
+      <div class="cat-label">Miscellaneous</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- EARNINGS CALCULATOR -->
+<section class="calc-section" id="calculator">
+  <p class="section-label">Earnings estimator</p>
+  <h2 class="section-title">See how much your stuff could earn</h2>
+  <div class="calc-inner">
+    <div>
+      <p style="color:var(--warm-gray); font-size:0.95rem; margin-bottom:2rem; line-height:1.7;">Pick an item type, set how many days per month you'd rent it out, and see your estimated earnings instantly.</p>
+      <div class="calc-box">
+        <p style="font-size:0.85rem; font-weight:500; margin-bottom:0.75rem; color:var(--warm-gray);">What would you list?</p>
+        <div class="calc-item-grid">
+          <div class="calc-item active" data-rate="35" onclick="selectItem(this)"><span class="calc-item-icon">📷</span>Camera</div>
+          <div class="calc-item" data-rate="45" onclick="selectItem(this)"><span class="calc-item-icon">🛶</span>Kayak</div>
+          <div class="calc-item" data-rate="12" onclick="selectItem(this)"><span class="calc-item-icon">🔧</span>Power Tools</div>
+          <div class="calc-item" data-rate="20" onclick="selectItem(this)"><span class="calc-item-icon">⛺</span>Tent</div>
+          <div class="calc-item" data-rate="25" onclick="selectItem(this)"><span class="calc-item-icon">🚲</span>Bicycle</div>
+          <div class="calc-item" data-rate="30" onclick="selectItem(this)"><span class="calc-item-icon">🎸</span>Instrument</div>
+        </div>
+        <div class="calc-slider-row">
+          <div class="calc-slider-label">
+            <span>Days rented per month</span>
+            <span id="days-out">8 days</span>
+          </div>
+          <input type="range" id="days-slider" min="1" max="28" step="1" value="8" style="width:100%;" oninput="updateCalc()" aria-label="Days rented per month">
+        </div>
+        <div class="calc-result">
+          <div class="calc-result-label">Estimated monthly earnings</div>
+          <div class="calc-result-num" id="calc-total">$238</div>
+          <div class="calc-result-sub">After ThingShare's 15% service fee</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="calc-breakdown" style="background:var(--white); border-radius:20px; padding:2rem; border:1px solid rgba(26,26,24,0.08);">
+        <p style="font-size:0.9rem; font-weight:500; margin-bottom:1rem;">Earnings breakdown</p>
+        <div class="calc-breakdown-row"><span>Daily rate</span><span id="bd-rate">$35 / day</span></div>
+        <div class="calc-breakdown-row"><span>Days rented</span><span id="bd-days">8 days</span></div>
+        <div class="calc-breakdown-row"><span>Gross earnings</span><span id="bd-gross">$280</span></div>
+        <div class="calc-breakdown-row"><span>ThingShare fee (15%)</span><span id="bd-fee" style="color:var(--warm-gray);">-$42</span></div>
+        <div class="calc-breakdown-row"><span>Your take-home</span><span id="bd-net" style="color:var(--sage-dark);">$238</span></div>
+      </div>
+      <div style="background:var(--sage-light); border-radius:16px; padding:1.25rem; margin-top:1rem; border:1px solid rgba(74,124,89,0.2);">
+        <p style="font-size:0.875rem; color:var(--sage-dark); line-height:1.6;">💡 <strong>Founding listers</strong> pay only <strong>8% fee</strong> forever — that's almost double the take-home compared to joining later.</p>
+      </div>
+      <a href="thingshare-list-item.html" class="btn-primary" style="display:inline-block; margin-top:1.25rem;">Claim founding lister spot</a>
+    </div>
+  </div>
+</section>
+
+<!-- YOU'RE IN CONTROL -->
+<section class="testimonials" id="control">
+  <p class="section-label">Your listing, your rules</p>
+  <h2 class="section-title">You're always in control</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal" style="text-align:left;">
+      <div style="font-size:2.2rem; margin-bottom:1rem;">🔍</div>
+      <div style="font-size:1.1rem; font-weight:500; margin-bottom:0.6rem; color:var(--ink);">You approve every renter</div>
+      <p style="font-size:0.9rem; color:var(--warm-gray); line-height:1.7;">Every booking request shows you the renter's profile and review history. You decide who gets your item — no automatic acceptances, no surprises. Just say yes or no.</p>
+    </div>
+    <div class="testi-card reveal" style="text-align:left;">
+      <div style="font-size:2.2rem; margin-bottom:1rem;">📅</div>
+      <div style="font-size:1.1rem; font-weight:500; margin-bottom:0.6rem; color:var(--ink);">You set your availability</div>
+      <p style="font-size:0.9rem; color:var(--warm-gray); line-height:1.7;">Block off any dates you need your item back. Going camping? Block the weekend. Changed your mind? Pause your listing anytime with one tap — no explanation needed.</p>
+    </div>
+    <div class="testi-card reveal" style="text-align:left;">
+      <div style="font-size:2.2rem; margin-bottom:1rem;">🔒</div>
+      <div style="font-size:1.1rem; font-weight:500; margin-bottom:0.6rem; color:var(--ink);">You set the deposit amount</div>
+      <p style="font-size:0.9rem; color:var(--warm-gray); line-height:1.7;">You know your item's value better than anyone. Set your own security deposit — renters pay it upfront and get it back once your item is safely returned. No guesswork, no disputes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROP -->
+<section class="value-section" id="lenders">
+  <p class="section-label">Why list on ThingShare</p>
+  <h2 class="section-title">Most of your stuff sits unused.<br>Let it pay you.</h2>
+  <div class="value-grid">
+    <div class="value-card reveal">
+      <div class="value-icon">💰</div>
+      <div class="value-title">Earn real income</div>
+      <div class="value-desc">Your camera, power tools, kayak, tent — they're just sitting there. Renting your gear even a few days a month can cover your bills, pay off the original purchase, or just put extra cash in your pocket. You set the daily rate and keep the majority of every booking.</div>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">⚡</div>
+      <div class="value-title">Stupidly easy to start</div>
+      <div class="value-desc">Snap a few photos, write a line or two, set your price. Your listing goes live in under 2 minutes. No contracts, no complicated setup — just your item, your price, and your schedule. Change or pause your listing anytime, no questions asked.</div>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">🛡️</div>
+      <div class="value-title">Your stuff is protected</div>
+      <div class="value-desc">Every renter pays a security deposit before they touch your item. Payments are held securely and released only after the rental completes. Two-way reviews hold renters accountable — you can see their history before approving any booking.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST & PROTECTION -->
+<div class="trust-section">
+  <p class="section-label">Built for trust</p>
+  <h2 class="section-title" style="color:var(--white);">Your item. Your rules. Our protection.</h2>
+  <div class="trust-grid">
+    <div class="trust-card reveal">
+      <div class="trust-icon">🛡️</div>
+      <div class="trust-title">Security deposit</div>
+      <div class="trust-desc">Renters pay a refundable deposit at booking, held until the item is returned in good condition. Owners are protected, renters get it back.</div>
+      <span class="trust-badge">Auto-refunded</span>
+    </div>
+    <div class="trust-card reveal">
+      <div class="trust-icon">🔐</div>
+      <div class="trust-title">Secure payments</div>
+      <div class="trust-desc">All payments are held in escrow and only released once the rental starts. Powered by Stripe.</div>
+      <span class="trust-badge">256-bit encrypted</span>
+    </div>
+    <div class="trust-card reveal">
+      <div class="trust-icon">⭐</div>
+      <div class="trust-title">Two-way reviews</div>
+      <div class="trust-desc">Every completed rental ends with a public review — for both the owner and renter. Accountability goes both ways.</div>
+      <span class="trust-badge">After every rental</span>
+    </div>
+    <div class="trust-card reveal">
+      <div class="trust-icon">💬</div>
+      <div class="trust-title">Email support</div>
+      <div class="trust-desc">Something goes wrong? Reach us at hello@thingshare.ca and we'll help resolve any issue as quickly as we can.</div>
+      <span class="trust-badge">hello@thingshare.ca</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDING LISTER CAMPAIGN -->
+<section class="founding-section" id="founding">
+  <div class="founding-inner">
+    <div>
+      <div class="founding-badge-big">🌱 Founding Lister Program</div>
+      <h2 class="founding-title">Limited spots. Perks that never expire.</h2>
+      <p class="founding-desc">We're opening ThingShare to our first 500 listers. Founding members lock in exclusive benefits for life — including the lowest fee we'll ever charge. Once these spots are gone, they're gone for good.</p>
+      <div class="founding-perks-list">
+        <div class="founding-perk"><div class="founding-perk-check">✓</div><span>Permanent 8% fee (vs 15% for later members)</span></div>
+        <div class="founding-perk"><div class="founding-perk-check">✓</div><span>Exclusive "Founding Lister" badge on your profile</span></div>
+        <div class="founding-perk"><div class="founding-perk-check">✓</div><span>Priority listing placement in search results</span></div>
+        <div class="founding-perk"><div class="founding-perk-check">✓</div><span>Direct input into features and roadmap decisions</span></div>
+        <div class="founding-perk"><div class="founding-perk-check">✓</div><span>Early access to new features before public launch</span></div>
+      </div>
+    </div>
+    <div class="founding-spots">
+      <p class="savings-title">How much does joining early save you?</p>
+
+      <div class="savings-slider-group">
+        <div class="savings-slider-label">
+          <span>Daily rate</span>
+          <span id="sc-rate-out">$35 / day</span>
+        </div>
+        <input class="savings-slider" type="range" id="sc-rate" min="5" max="150" value="35" step="5" oninput="updateSavings()" aria-label="Daily rental rate in dollars">
+      </div>
+
+      <div class="savings-slider-group">
+        <div class="savings-slider-label">
+          <span>Days rented per month</span>
+          <span id="sc-days-out">10 days</span>
+        </div>
+        <input class="savings-slider" type="range" id="sc-days" min="1" max="30" value="10" oninput="updateSavings()" aria-label="Days rented per month">
+      </div>
+
+      <div class="savings-comparison">
+        <div class="savings-row">
+          <span class="label">Later members pay in fees</span>
+          <span class="value later" id="sc-later">$52.50 / mo</span>
+        </div>
+        <hr class="savings-divider">
+        <div class="savings-row">
+          <span class="label">You pay as a founder</span>
+          <span class="value you" id="sc-you">$28.00 / mo</span>
+        </div>
+      </div>
+
+      <div class="savings-annual">
+        <span class="label">💰 You save annually</span>
+        <span class="value" id="sc-annual">$294 / yr</span>
+      </div>
+
+      <div class="email-form">
+        <input class="email-input" id="waitlist-email" type="email" placeholder="your@email.com" onkeydown="if(event.key==='Enter') joinWaitlist()" aria-label="Your email address to reserve a founding lister spot" />
+        <button class="btn-primary" id="waitlist-btn" onclick="joinWaitlist()" style="white-space:nowrap; padding: 0.6rem 1.1rem;">Reserve spot</button>
+      </div>
+      <p id="waitlist-msg" style="font-size:0.75rem; color:var(--warm-gray); margin-top:0.75rem;">No credit card needed. We'll email you when it's time to list.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="list">
+  <div>
+    <p class="cta-label">Start earning today</p>
+    <h2 class="cta-title">Your items are sitting idle.<br>Start earning today.</h2>
+    <p class="cta-sub">Join 500 founding listers at the lowest fee ThingShare will ever offer. List for free — it takes 2 minutes.</p>
+    <div class="cta-actions">
+      <a href="thingshare-list-item.html" class="btn-sage">List My First Item</a>
+      <a href="#calculator" class="btn-ghost">Calculate my earnings</a>
+    </div>
+  </div>
+  <div class="cta-visual">
+    <div class="cta-numbers">
+      <div class="cta-num-card">
+        <div class="cta-n">$0</div>
+        <div class="cta-nl">To list your item</div>
+      </div>
+      <div class="cta-num-card">
+        <div class="cta-n">2 min</div>
+        <div class="cta-nl">To go live</div>
+      </div>
+      <div class="cta-num-card">
+        <div class="cta-n">8%</div>
+        <div class="cta-nl">Founding fee, forever</div>
+      </div>
+      <div class="cta-num-card">
+        <div class="cta-n">You</div>
+        <div class="cta-nl">Set every price</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ThingShare</div>
+  <div class="footer-links">
+    <a href="#how">How it works</a>
+    <a href="thingshare-browse.html">Browse items</a>
+    <a href="thingshare-list-item.html">List an item</a>
+    <a href="/blog/">Blog</a>
+    <a href="thingshare-support.html">Contact us</a>
+    <a href="thingshare-privacy.html">Privacy Policy</a>
+    <a href="thingshare-terms.html">Terms of Service</a>
+  </div>
+  <div class="footer-copy">© 2026 ThingShare. All rights reserved.</div>
+</footer>
+
+<script>
+  let currentRate = 35;
+
+  function selectItem(el) {
+    document.querySelectorAll('.calc-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    currentRate = parseInt(el.dataset.rate);
+    updateCalc();
+  }
+
+  function updateCalc() {
+    const days = parseInt(document.getElementById('days-slider').value);
+    const gross = currentRate * days;
+    const fee = Math.round(gross * 0.15);
+    const net = gross - fee;
+    document.getElementById('days-out').textContent = days + ' days';
+    document.getElementById('calc-total').textContent = '$' + net + ' CAD';
+    document.getElementById('bd-rate').textContent = '$' + currentRate + ' CAD / day';
+    document.getElementById('bd-days').textContent = days + ' days';
+    document.getElementById('bd-gross').textContent = '$' + gross + ' CAD';
+    document.getElementById('bd-fee').textContent = '-$' + fee + ' CAD';
+    document.getElementById('bd-net').textContent = '$' + net + ' CAD';
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('revealed'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // SAVINGS CALCULATOR
+  function updateSavings() {
+    const rate = parseInt(document.getElementById('sc-rate').value);
+    const days = parseInt(document.getElementById('sc-days').value);
+    const gross = rate * days;
+    const laterFee = gross * 0.15;
+    const youFee = gross * 0.08;
+    const monthlySaving = laterFee - youFee;
+    const annualSaving = monthlySaving * 12;
+
+    document.getElementById('sc-rate-out').textContent = '$' + rate + ' CAD / day';
+    document.getElementById('sc-days-out').textContent = days + ' day' + (days === 1 ? '' : 's');
+    document.getElementById('sc-later').textContent = '$' + laterFee.toFixed(2) + ' CAD / mo';
+    document.getElementById('sc-you').textContent = '$' + youFee.toFixed(2) + ' CAD / mo';
+    document.getElementById('sc-annual').textContent = '$' + Math.round(annualSaving) + ' CAD / yr';
+  }
+  updateSavings();
+
+  // SEARCH
+  function doSearch() {
+    const q = document.getElementById('hero-search').value.trim();
+    window.location.href = 'thingshare-browse.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+  }
+
+  // WAITLIST SIGNUP
+  async function joinWaitlist() {
+    const emailEl = document.getElementById('waitlist-email');
+    const btn = document.getElementById('waitlist-btn');
+    const msg = document.getElementById('waitlist-msg');
+    const email = emailEl.value.trim();
+    if (!email || !email.includes('@')) {
+      msg.textContent = 'Please enter a valid email address.';
+      msg.style.color = 'var(--accent)';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Reserving...';
+    try {
+      const SUPABASE_URL = 'https://bhwvuukvnnolpenachjv.supabase.co';
+      const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJod3Z1dWt2bm5vbHBlbmFjaGp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxOTc2MTMsImV4cCI6MjA5MTc3MzYxM30.9veooJ0318mjomqOiMqPFOLsBAfD2ezJXFU49GattZI';
+      const res = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON, 'Authorization': 'Bearer ' + SUPABASE_ANON },
+        body: JSON.stringify({ email, source: 'founding_lister' })
+      });
+      if (res.ok || res.status === 409) {
+        emailEl.value = '';
+        btn.textContent = '✓ You\'re on the list!';
+        btn.style.background = 'var(--sage)';
+        msg.textContent = 'We\'ll email you when ThingShare is ready. Spread the word!';
+        msg.style.color = 'var(--sage-dark)';
+      } else {
+        throw new Error();
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Reserve spot';
+      msg.textContent = 'Something went wrong — email us at hello@thingshare.ca to reserve your spot.';
+      msg.style.color = 'var(--accent)';
+    }
+  }
+
+  // MOBILE NAV
+  function toggleNav() {
+    const links = document.getElementById('nav-links');
+    const btn = document.getElementById('nav-hamburger');
+    links.classList.toggle('open');
+    btn.classList.toggle('open');
+  }
+  function closeNav() {
+    document.getElementById('nav-links').classList.remove('open');
+    document.getElementById('nav-hamburger').classList.remove('open');
+  }
+  // Close nav on outside click
+  document.addEventListener('click', function(e) {
+    const nav = document.querySelector('nav');
+    if (!nav.contains(e.target)) closeNav();
+  });
+</script>
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" style="
+  display:none; position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%);
+  width:calc(100% - 3rem); max-width:720px; z-index:9999;
+  background:var(--ink); color:var(--white);
+  border-radius:16px; padding:1.25rem 1.5rem;
+  align-items:center; justify-content:space-between; gap:1.5rem;
+  box-shadow: 0 8px 40px rgba(26,26,24,0.25);
+  flex-wrap:wrap;
+  animation: slideUp 0.4s ease both;
+">
+  <div style="flex:1; min-width:220px;">
+    <p style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.85); margin:0;">
+      🍪 We use cookies to keep you signed in and understand how ThingShare is used.
+      See our <a href="thingshare-privacy.html" style="color:var(--white); text-decoration:underline;">Privacy Policy</a> for details.
+    </p>
+  </div>
+  <div style="display:flex; gap:0.75rem; flex-shrink:0;">
+    <button onclick="declineCookies()" style="
+      background:transparent; color:rgba(255,255,255,0.6);
+      border:1.5px solid rgba(255,255,255,0.2); border-radius:100px;
+      padding:0.5rem 1.1rem; font-size:0.82rem; cursor:pointer;
+      font-family:'DM Sans',sans-serif; transition:all 0.2s;
+    " onmouseover="this.style.borderColor='rgba(255,255,255,0.5)'"
+       onmouseout="this.style.borderColor='rgba(255,255,255,0.2)'">
+      Essential only
+    </button>
+    <button onclick="acceptCookies()" style="
+      background:var(--sage); color:var(--white);
+      border:none; border-radius:100px;
+      padding:0.5rem 1.25rem; font-size:0.82rem; font-weight:500; cursor:pointer;
+      font-family:'DM Sans',sans-serif; transition:opacity 0.2s;
+    " onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+      Accept all
+    </button>
+  </div>
+</div>
+
+<style>
+  @keyframes slideUp {
+    from { opacity:0; transform:translateX(-50%) translateY(20px); }
+    to   { opacity:1; transform:translateX(-50%) translateY(0); }
+  }
+</style>
+
+<script>
+  (function() {
+    try {
+      const consent = localStorage.getItem('ts_cookie_consent');
+      if (!consent) {
+        const banner = document.getElementById('cookie-banner');
+        banner.style.display = 'flex';
+      }
+    } catch(e) { /* localStorage blocked — leave banner hidden */ }
+  })();
+
+  function acceptCookies() {
+    localStorage.setItem('ts_cookie_consent', 'all');
+    hideBanner();
+  }
+
+  function declineCookies() {
+    localStorage.setItem('ts_cookie_consent', 'essential');
+    hideBanner();
+  }
+
+  function hideBanner() {
+    const banner = document.getElementById('cookie-banner');
+    banner.style.opacity = '0';
+    banner.style.transition = 'opacity 0.3s';
+    setTimeout(() => banner.style.display = 'none', 300);
+  }
+</script>
+
+<!-- AUTH-AWARE NAV -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async function() {
+  const SUPABASE_URL  = 'https://bhwvuukvnnolpenachjv.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJod3Z1dWt2bm5vbHBlbmFjaGp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxOTc2MTMsImV4cCI6MjA5MTc3MzYxM30.9veooJ0318mjomqOiMqPFOLsBAfD2ezJXFU49GattZI';
+
+  try {
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+    const { data: { user } } = await db.auth.getUser();
+
+    if (user) {
+      // Get first name from OAuth metadata or email prefix
+      const fullName = user.user_metadata?.full_name || user.user_metadata?.name || '';
+      const firstName = user.user_metadata?.first_name
+                     || (fullName ? fullName.split(' ')[0] : '')
+                     || user.email.split('@')[0];
+
+      // Swap Sign in → Hi, [Name]  and  Get started → My Dashboard
+      const signinEl = document.getElementById('nav-signin');
+      const ctaEl    = document.getElementById('nav-cta');
+
+      if (signinEl) {
+        signinEl.textContent = 'Hi, ' + firstName;
+        signinEl.href = 'thingshare-dashboard.html';
+        signinEl.className = 'nav-user-link';
+        signinEl.style.cssText = 'font-size:0.9rem; color:var(--ink); font-weight:500; text-decoration:none;';
+      }
+      if (ctaEl) {
+        ctaEl.textContent = '+ List item';
+        ctaEl.href = 'thingshare-list-item.html';
+      }
+    }
+  } catch(e) {
+    // Silently ignore — nav stays as default (not logged in)
+  }
+})();
+</script>
+
+</body>
+</html>

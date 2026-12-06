@@ -1,0 +1,19 @@
+# Secrets — never commit these
+oAuth Client ID/
+*.json.secret
+*client_secret*
+.env
+.env.*
+
+# OS cruft
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log

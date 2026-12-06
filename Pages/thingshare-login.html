@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — ThingShare</title>
+<meta name="description" content="Sign in to your ThingShare account to manage listings, rentals, and earnings.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://thingshare.ca/thingshare-login.html">
+<meta name="theme-color" content="#4a7c59">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1a18; --paper: #f7f5f0; --cream: #ede9e0;
+    --sage: #4a7c59; --sage-light: #d4e8da; --sage-dark: #2f5239;
+    --warm-gray: #8a8780; --accent: #e8611a; --white: #ffffff;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+
+  /* LEFT PANEL */
+  .left-panel {
+    background: var(--ink); padding: 3rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .left-panel::before {
+    content: ''; position: absolute; bottom: -150px; left: -150px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(74,124,89,0.35) 0%, transparent 70%);
+  }
+  .left-logo { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .left-logo-dot { width: 8px; height: 8px; background: var(--sage); border-radius: 50%; }
+  .left-content { position: relative; z-index: 1; }
+  .left-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 3vw, 2.8rem); color: var(--white); line-height: 1.2; margin-bottom: 1.25rem; }
+  .left-title em { font-style: italic; color: #7fcf96; }
+  .left-sub { font-size: 1rem; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 340px; margin-bottom: 2.5rem; }
+  .left-stats { display: flex; gap: 2rem; }
+  .left-stat-num { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--white); display: block; }
+  .left-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .left-testimonial { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.25rem 1.5rem; position: relative; z-index: 1; }
+  .testi-quote { font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.6; font-style: italic; margin-bottom: 0.75rem; }
+  .testi-person { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+  /* RIGHT PANEL */
+  .right-panel { display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+  .auth-box { width: 100%; max-width: 400px; }
+  .auth-title { font-family: 'DM Serif Display', serif; font-size: 1.9rem; margin-bottom: 0.4rem; }
+  .auth-sub { font-size: 0.9rem; color: var(--warm-gray); margin-bottom: 2rem; }
+  .auth-sub a { color: var(--sage-dark); text-decoration: none; font-weight: 500; }
+
+  /* TABS */
+  .auth-tabs { display: flex; background: var(--cream); border-radius: 100px; padding: 4px; margin-bottom: 1.75rem; }
+  .auth-tab { flex: 1; text-align: center; padding: 0.5rem; border-radius: 100px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; color: var(--warm-gray); }
+  .auth-tab.active { background: var(--white); color: var(--ink); box-shadow: 0 1px 4px rgba(26,26,24,0.1); }
+
+  /* GOOGLE BTN */
+  .btn-google {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 0.75rem; border-radius: 12px;
+    border: 1.5px solid rgba(26,26,24,0.12); background: var(--white);
+    font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s; margin-bottom: 1.25rem;
+  }
+  .btn-google:hover { border-color: rgba(26,26,24,0.25); box-shadow: 0 2px 8px rgba(26,26,24,0.06); }
+  .google-icon { width: 18px; height: 18px; }
+
+  /* DIVIDER */
+  .divider { display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; }
+  .divider-line { flex: 1; height: 1px; background: rgba(26,26,24,0.1); }
+  .divider-text { font-size: 0.78rem; color: var(--warm-gray); }
+
+  /* FORM */
+  .field { margin-bottom: 1.1rem; }
+  .field label { display: block; font-size: 0.8rem; font-weight: 500; margin-bottom: 5px; color: var(--ink); }
+  .field input {
+    width: 100%; border: 1.5px solid rgba(26,26,24,0.12); border-radius: 12px;
+    padding: 0.7rem 1rem; font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+    background: var(--white); color: var(--ink); outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(74,124,89,0.1); }
+  .field input.error { border-color: #e74c3c; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .forgot-link { display: block; text-align: right; font-size: 0.78rem; color: var(--sage-dark); text-decoration: none; margin-top: -0.5rem; margin-bottom: 1rem; }
+  .forgot-link:hover { text-decoration: underline; }
+
+  .btn-submit {
+    width: 100%; background: var(--ink); color: var(--white);
+    border: none; border-radius: 12px; padding: 0.8rem;
+    font-size: 0.95rem; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s, transform 0.15s;
+    margin-bottom: 1rem;
+  }
+  .btn-submit:hover { background: var(--sage-dark); transform: translateY(-1px); }
+  .btn-submit:disabled { background: rgba(26,26,24,0.2); cursor: not-allowed; transform: none; }
+
+  .terms { font-size: 0.75rem; color: var(--warm-gray); text-align: center; line-height: 1.6; }
+  .terms a { color: var(--sage-dark); text-decoration: none; }
+
+  .alert { border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5; display: none; }
+  .alert.error { background: #fce4e4; color: #c0392b; border: 1px solid #f5c6c6; display: block; }
+  .alert.success { background: var(--sage-light); color: var(--sage-dark); border: 1px solid rgba(74,124,89,0.2); display: block; }
+
+  /* CHECK EMAIL SCREEN */
+  .check-email { text-align: center; display: none; }
+  .check-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .check-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .check-sub { font-size: 0.9rem; color: var(--warm-gray); line-height: 1.7; margin-bottom: 1.5rem; }
+
+  @media (max-width: 768px) {
+    body { grid-template-columns: 1fr; min-height: 100vh; }
+    .left-panel { display: none; }
+    .right-panel { padding: 2.5rem 1.5rem; align-items: flex-start; padding-top: 3rem; min-height: 100vh; }
+    .auth-box { max-width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .right-panel { padding: 2rem 1rem; padding-top: 2.5rem; }
+    .auth-title { font-size: 1.6rem; }
+    .input-field { font-size: 0.95rem; padding: 0.7rem 0.875rem; }
+    .btn-submit { padding: 0.85rem; font-size: 0.95rem; }
+    .divider { margin: 1.25rem 0; }
+    .auth-footer { font-size: 0.75rem; flex-direction: column; gap: 4px; text-align: center; }
+  .mobile-logo-bar { display: flex; }
+  }
+  .mobile-logo-bar {
+    display: none;
+    padding: 1.25rem 1.5rem 0;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    text-decoration: none;
+    align-items: center;
+    gap: 6px;
+  }
+  .mobile-logo-bar span { width: 7px; height: 7px; background: #4a7c59; border-radius: 50%; display: inline-block; }
+  @media (max-width: 768px) { .mobile-logo-bar { display: flex; } }
+</style>
+</head>
+<body>
+<a href="/" class="mobile-logo-bar"><span></span>ThingShare</a>
+
+<!-- LEFT BRANDING PANEL -->
+<div class="left-panel">
+  <a href="/" class="left-logo"><span class="left-logo-dot"></span>ThingShare</a>
+  <div class="left-content">
+    <h1 class="left-title">Rent <em>anything</em>,<br>from anyone.</h1>
+    <p class="left-sub">Join thousands of people already earning from their idle items or saving money by renting instead of buying.</p>
+    <div class="left-stats">
+      <div><span class="left-stat-num">500</span><div class="left-stat-label">Founding spots</div></div>
+      <div><span class="left-stat-num">8%</span><div class="left-stat-label">Founding lister fee</div></div>
+      <div><span class="left-stat-num">0%</span><div class="left-stat-label">Listing fee, always</div></div>
+    </div>
+  </div>
+  <div class="left-testimonial">
+    <p class="testi-quote">"Why buy when you can borrow? ThingShare connects people who have things with people who need them — saving money, reducing waste, and building community."</p>
+    <p class="testi-person">The ThingShare mission</p>
+  </div>
+</div>
+
+<!-- RIGHT AUTH PANEL -->
+<div class="right-panel">
+  <div class="auth-box">
+
+    <!-- TABS -->
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign in</div>
+      <div class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Create account</div>
+    </div>
+
+    <!-- ALERT -->
+    <div class="alert" id="alert"></div>
+
+    <!-- CHECK EMAIL SCREEN -->
+    <div class="check-email" id="check-email">
+      <div class="check-icon">📬</div>
+      <h2 class="check-title">Check your email</h2>
+      <p class="check-sub">We sent a confirmation link to <strong id="check-email-addr"></strong>. Click it to activate your account, then come back to sign in.</p>
+      <button class="btn-submit" onclick="switchTab('login')">Back to sign in</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="login-form">
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-sub">New to ThingShare? <a href="#" onclick="switchTab('signup'); return false;">Create a free account</a></p>
+
+      <button class="btn-google" onclick="signInWithGoogle()">
+        <svg class="google-icon" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+          <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+          <path d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z" fill="#FBBC05"/>
+          <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.962L3.964 7.294C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="divider"><div class="divider-line"></div><span class="divider-text">or sign in with email</span><div class="divider-line"></div></div>
+
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="login-email" placeholder="you@example.com" onkeydown="if(event.key==='Enter') signIn()" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Your password" onkeydown="if(event.key==='Enter') signIn()" />
+      </div>
+      <a href="#" class="forgot-link" onclick="forgotPassword(); return false;">Forgot password?</a>
+      <button class="btn-submit" id="login-btn" onclick="signIn()">Sign in</button>
+      <p class="terms">Protected by Supabase Auth · <a href="thingshare-privacy.html">Privacy policy</a></p>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signup-form" style="display:none;">
+      <h1 class="auth-title">Create account</h1>
+      <p class="auth-sub">Already have an account? <a href="#" onclick="switchTab('login'); return false;">Sign in</a></p>
+
+      <button class="btn-google" onclick="signInWithGoogle()">
+        <svg class="google-icon" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+          <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+          <path d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z" fill="#FBBC05"/>
+          <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.962L3.964 7.294C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="divider"><div class="divider-line"></div><span class="divider-text">or sign up with email</span><div class="divider-line"></div></div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>First name</label>
+          <input type="text" id="signup-firstname" placeholder="Jane" />
+        </div>
+        <div class="field">
+          <label>Last name</label>
+          <input type="text" id="signup-lastname" placeholder="Smith" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="signup-email" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="signup-password" placeholder="At least 8 characters" onkeydown="if(event.key==='Enter') signUp()" />
+      </div>
+      <button class="btn-submit" id="signup-btn" onclick="signUp()">Create account</button>
+      <p class="terms">By signing up you agree to our <a href="thingshare-terms.html">Terms of Service</a> and <a href="thingshare-privacy.html">Privacy Policy</a></p>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // -------------------------------------------------------
+  const SUPABASE_URL  = 'https://bhwvuukvnnolpenachjv.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJod3Z1dWt2bm5vbHBlbmFjaGp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxOTc2MTMsImV4cCI6MjA5MTc3MzYxM30.9veooJ0318mjomqOiMqPFOLsBAfD2ezJXFU49GattZI';
+  // -------------------------------------------------------
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+  // Redirect if already logged in
+  db.auth.getSession().then(({ data: { session } }) => {
+    if (session) window.location.href = 'thingshare-dashboard.html';
+  });
+
+  function switchTab(tab) {
+    clearAlert();
+    document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+    document.getElementById('check-email').style.display = 'none';
+    document.getElementById('tab-login').className = 'auth-tab' + (tab === 'login' ? ' active' : '');
+    document.getElementById('tab-signup').className = 'auth-tab' + (tab === 'signup' ? ' active' : '');
+  }
+
+  function showAlert(msg, type) {
+    const el = document.getElementById('alert');
+    el.textContent = msg; el.className = 'alert ' + type;
+  }
+  function clearAlert() {
+    const el = document.getElementById('alert');
+    el.className = 'alert'; el.textContent = '';
+  }
+
+  async function signIn() {
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    if (!email || !password) { showAlert('Please enter your email and password.', 'error'); return; }
+    const btn = document.getElementById('login-btn');
+    btn.disabled = true; btn.textContent = 'Signing in...';
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) {
+      showAlert(error.message === 'Invalid login credentials' ? 'Incorrect email or password.' : error.message, 'error');
+      btn.disabled = false; btn.textContent = 'Sign in';
+    } else {
+      window.location.href = 'thingshare-dashboard.html';
+    }
+  }
+
+  async function signUp() {
+    const first = document.getElementById('signup-firstname').value.trim();
+    const last = document.getElementById('signup-lastname').value.trim();
+    const email = document.getElementById('signup-email').value.trim();
+    const password = document.getElementById('signup-password').value;
+    if (!first || !email || !password) { showAlert('Please fill in all required fields.', 'error'); return; }
+    if (password.length < 8) { showAlert('Password must be at least 8 characters.', 'error'); return; }
+    const btn = document.getElementById('signup-btn');
+    btn.disabled = true; btn.textContent = 'Creating account...';
+    const { error } = await db.auth.signUp({
+      email, password,
+      options: { data: { full_name: first + ' ' + last, first_name: first, last_name: last } }
+    });
+    if (error) {
+      showAlert(error.message, 'error');
+      btn.disabled = false; btn.textContent = 'Create account';
+    } else {
+      document.getElementById('signup-form').style.display = 'none';
+      document.getElementById('check-email-addr').textContent = email;
+      document.getElementById('check-email').style.display = 'block';
+    }
+  }
+
+  async function signInWithGoogle() {
+    const { error } = await db.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin + '/thingshare-dashboard.html' }
+    });
+    if (error) showAlert(error.message, 'error');
+  }
+
+  async function forgotPassword() {
+    const email = document.getElementById('login-email').value.trim();
+    if (!email) { showAlert('Enter your email address above first.', 'error'); return; }
+    const { error } = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + '/thingshare-dashboard.html'
+    });
+    if (error) showAlert(error.message, 'error');
+    else showAlert('Password reset link sent! Check your inbox.', 'success');
+  }
+</script>
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); width:calc(100% - 3rem); max-width:720px; z-index:9999; background:#1a1a18; color:#ffffff; border-radius:16px; padding:1.25rem 1.5rem; align-items:center; justify-content:space-between; gap:1.5rem; box-shadow:0 8px 40px rgba(26,26,24,0.25); flex-wrap:wrap; animation:slideUp 0.4s ease both;">
+  <div style="flex:1; min-width:220px;">
+    <p style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.85); margin:0;">
+      🍪 We use cookies to keep you signed in and understand how ThingShare is used.
+      See our <a href="thingshare-privacy.html" style="color:#ffffff; text-decoration:underline;">Privacy Policy</a> for details.
+    </p>
+  </div>
+  <div style="display:flex; gap:0.75rem; flex-shrink:0;">
+    <button onclick="declineCookies()" style="background:transparent; color:rgba(255,255,255,0.6); border:1.5px solid rgba(255,255,255,0.2); border-radius:100px; padding:0.5rem 1.1rem; font-size:0.82rem; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s;">Essential only</button>
+    <button onclick="acceptCookies()" style="background:#4a7c59; color:#ffffff; border:none; border-radius:100px; padding:0.5rem 1.25rem; font-size:0.82rem; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:opacity 0.2s;">Accept all</button>
+  </div>
+</div>
+<style>
+  @keyframes slideUp { from { opacity:0; transform:translateX(-50%) translateY(20px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+</style>
+<script>
+  (function() {
+    if (!localStorage.getItem("ts_cookie_consent")) {
+      document.getElementById("cookie-banner").style.display = "flex";
+    }
+  })();
+  function acceptCookies() { localStorage.setItem("ts_cookie_consent","all"); hideBanner(); }
+  function declineCookies() { localStorage.setItem("ts_cookie_consent","essential"); hideBanner(); }
+  function hideBanner() {
+    var b = document.getElementById("cookie-banner");
+    b.style.opacity = "0"; b.style.transition = "opacity 0.3s";
+    setTimeout(function(){ b.style.display = "none"; }, 300);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "TAPSMART — High-Level Architecture",
+    "output": ".archify/architecture-tapsmart-20260929-143159/tapsmart-architecture.html",
+    "locale": "en",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User",
+      "sublabel": "phone or browser",
+      "pos": [
+        40,
+        250
+      ],
+      "size": [
+        120,
+        64
+      ]
+    },
+    {
+      "id": "shell",
+      "type": "frontend",
+      "label": "Capacitor Shell",
+      "sublabel": "native WebView",
+      "tag": "Android · iOS",
+      "pos": [
+        230,
+        250
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "webapp",
+      "type": "frontend",
+      "label": "Next.js Client",
+      "sublabel": "React pages + AuthGate",
+      "tag": "reward engine (lib/)",
+      "pos": [
+        490,
+        240
+      ],
+      "size": [
+        190,
+        84
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Next.js API Routes",
+      "sublabel": "/api/assistant · /api/deals",
+      "tag": "holds ANTHROPIC_API_KEY",
+      "pos": [
+        490,
+        440
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Supabase Auth",
+      "sublabel": "email · Google OAuth",
+      "pos": [
+        1000,
+        250
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Supabase Postgres",
+      "sublabel": "cards · rules · txns",
+      "tag": "row-level security",
+      "pos": [
+        800,
+        440
+      ],
+      "size": [
+        170,
+        72
+      ]
+    },
+    {
+      "id": "anthropic",
+      "type": "external",
+      "label": "Anthropic API",
+      "sublabel": "Claude Haiku 4.5",
+      "tag": "+ web_search",
+      "pos": [
+        200,
+        444
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "overpass",
+      "type": "external",
+      "label": "Overpass API",
+      "sublabel": "nearby shops",
+      "pos": [
+        380,
+        80
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "osm",
+      "type": "external",
+      "label": "OSM Tiles",
+      "sublabel": "Leaflet base map",
+      "pos": [
+        640,
+        80
+      ],
+      "size": [
+        150,
+        60
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Next.js 16 app · tapsmart.netlify.app",
+      "wraps": [
+        "webapp",
+        "api"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Supabase project",
+      "wraps": [
+        "auth",
+        "db"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-opens-app",
+      "from": "user",
+      "to": "shell",
+      "label": "opens",
+      "variant": "emphasis"
+    },
+    {
+      "id": "shell-loads-web",
+      "from": "shell",
+      "to": "webapp",
+      "label": "loads URL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "web-auth",
+      "from": "webapp",
+      "to": "auth",
+      "label": "session / sign-in",
+      "variant": "security"
+    },
+    {
+      "id": "web-db",
+      "from": "webapp",
+      "to": "db",
+      "label": "supabase-js CRUD",
+      "variant": "emphasis"
+    },
+    {
+      "id": "web-api",
+      "from": "webapp",
+      "to": "api",
+      "label": "POST /api/*"
+    },
+    {
+      "id": "api-llm",
+      "from": "api",
+      "to": "anthropic",
+      "label": "Messages API"
+    },
+    {
+      "id": "api-cache",
+      "from": "api",
+      "to": "db",
+      "label": "24h deal cache",
+      "variant": "dashed"
+    },
+    {
+      "id": "web-overpass",
+      "from": "webapp",
+      "to": "overpass",
+      "label": "POI query"
+    },
+    {
+      "id": "web-tiles",
+      "from": "webapp",
+      "to": "osm",
+      "label": "map tiles",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Clients",
+      "items": [
+        "Capacitor loads the hosted app via server.url (live: Netlify, local: dev server)",
+        "Web users hit the same Next.js pages in a browser",
+        "AuthGate redirects to /login without a session"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Primary data path",
+      "items": [
+        "Pages read cards and reward rules directly with supabase-js (anon key)",
+        "Reward math runs client-side in lib/recommend + assistantHelpers",
+        "Logging spend inserts a transaction, then updates card balance"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "AI assistant",
+      "items": [
+        "/api/assistant classifies query → category, amount, timing",
+        "Falls back to a local keyword matcher if the route fails",
+        "/api/deals uses web_search, cached per category for 24h"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Offline tooling",
+      "items": [
+        "scripts/ fetch card data → generated SQL, applied manually",
+        "Codemagic builds the signed iOS app → TestFlight",
+        "Native geolocation via @capacitor/geolocation on /nearby"
+      ]
+    }
+  ]
+}

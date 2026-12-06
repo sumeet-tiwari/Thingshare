@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Rentals — Cameras, Tools, Outdoor Gear & More | ThingShare</title>
+<meta name="description" content="Browse items you can rent from neighbours in Toronto. Cameras, drills, kayaks, party gear and more — by the day, week, or weekend.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thingshare.ca/thingshare-browse.html">
+
+<meta property="og:site_name" content="ThingShare">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="Browse Rentals — ThingShare">
+<meta property="og:description" content="Browse items you can rent from neighbours in Toronto. Cameras, drills, kayaks, party gear and more.">
+<meta property="og:url" content="https://thingshare.ca/thingshare-browse.html">
+<meta property="og:image" content="https://thingshare.ca/og-image.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Browse Rentals — ThingShare">
+<meta name="twitter:description" content="Browse items to rent from neighbours in Toronto. Cameras, tools, outdoor gear and more.">
+<meta name="twitter:image" content="https://thingshare.ca/og-image.png">
+
+<meta name="theme-color" content="#4a7c59">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thingshare.ca/" },
+    { "@type": "ListItem", "position": 2, "name": "Browse", "item": "https://thingshare.ca/thingshare-browse.html" }
+  ]
+}
+</script>
+
+<!-- CollectionPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Browse rentals on ThingShare",
+  "description": "Items available to rent from neighbours in Toronto.",
+  "url": "https://thingshare.ca/thingshare-browse.html",
+  "isPartOf": { "@type": "WebSite", "name": "ThingShare", "url": "https://thingshare.ca" }
+}
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1a18; --paper: #f7f5f0; --cream: #ede9e0;
+    --sage: #4a7c59; --sage-light: #d4e8da; --sage-dark: #2f5239;
+    --warm-gray: #8a8780; --accent: #e8611a; --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.6; overflow-x: hidden; min-height: 100vh; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 4rem; background: rgba(247,245,240,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(26,26,24,0.08); }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo-dot { width: 8px; height: 8px; background: var(--sage); border-radius: 50%; }
+  .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-links a { font-size: 0.875rem; color: var(--warm-gray); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }  .btn-primary { background: var(--ink); color: var(--white); padding: 0.6rem 1.4rem; border-radius: 100px; font-size: 0.875rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-primary:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+  /* HERO SEARCH BAR */
+  .search-hero { padding: 7rem 4rem 2rem; }
+  .search-hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 1.25rem; }
+  .search-hero h1 em { font-style: italic; color: var(--sage); }
+  .search-bar { display: flex; align-items: center; background: var(--white); border: 1.5px solid rgba(26,26,24,0.12); border-radius: 100px; padding: 0.5rem 0.5rem 0.5rem 1.25rem; max-width: 560px; transition: border-color 0.2s, box-shadow 0.2s; }
+  .search-bar:focus-within { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(74,124,89,0.1); }
+  .search-bar input { flex: 1; border: none; outline: none; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; background: transparent; color: var(--ink); }
+  .search-bar input::placeholder { color: var(--warm-gray); }
+  .search-btn { background: var(--sage); color: var(--white); border: none; border-radius: 100px; padding: 0.6rem 1.25rem; font-size: 0.875rem; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; white-space: nowrap; }
+  .search-btn:hover { background: var(--sage-dark); }
+
+  /* FILTERS ROW */
+  .filters-row { padding: 1rem 4rem 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .filter-btn { padding: 0.45rem 1.1rem; border-radius: 100px; border: 1.5px solid rgba(26,26,24,0.12); font-size: 0.82rem; font-weight: 500; cursor: pointer; background: var(--white); color: var(--ink); transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .filter-btn:hover { border-color: var(--sage); color: var(--sage); }
+  .filter-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .filter-divider { width: 1px; height: 24px; background: rgba(26,26,24,0.12); margin: 0 4px; }
+  .sort-select { padding: 0.45rem 2rem 0.45rem 0.9rem; border-radius: 100px; border: 1.5px solid rgba(26,26,24,0.12); font-size: 0.82rem; font-weight: 500; cursor: pointer; background: var(--white); color: var(--ink); font-family: 'DM Sans', sans-serif; outline: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a8780' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; transition: border-color 0.2s; }
+  .sort-select:focus { border-color: var(--sage); }
+
+  /* RESULTS AREA */
+  .results-wrap { padding: 1.5rem 4rem 4rem; }
+  .results-meta { font-size: 0.85rem; color: var(--warm-gray); margin-bottom: 1.25rem; }
+  .results-meta strong { color: var(--ink); }
+
+  /* LISTING GRID */
+  .listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+
+  /* LISTING CARD */
+  .listing-card { background: var(--white); border-radius: 18px; border: 1px solid rgba(26,26,24,0.07); overflow: hidden; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; text-decoration: none; color: inherit; display: block; animation: fadeUp 0.4s ease both; }
+  .listing-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,26,24,0.1); }
+  .card-img { height: 180px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; position: relative; overflow: hidden; }
+  .card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card-cat-badge { position: absolute; top: 10px; left: 10px; background: rgba(247,245,240,0.92); backdrop-filter: blur(6px); color: var(--ink); font-size: 0.72rem; font-weight: 500; padding: 3px 9px; border-radius: 100px; }
+  .card-body { padding: 1rem 1.1rem 1.1rem; }
+  .card-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; color: var(--ink); line-height: 1.3; }
+  .card-location { font-size: 0.78rem; color: var(--warm-gray); margin-bottom: 0.75rem; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .card-price { font-size: 1rem; font-weight: 500; color: var(--ink); }
+  .card-price span { font-size: 0.75rem; font-weight: 400; color: var(--warm-gray); }
+  .card-rating { font-size: 0.78rem; color: var(--warm-gray); }
+  .card-rating strong { color: var(--ink); }
+
+  /* SKELETON LOADER */
+  .skeleton { background: linear-gradient(90deg, var(--cream) 25%, var(--paper) 50%, var(--cream) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 18px; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .skel-card { height: 280px; }
+
+  /* EMPTY STATE */
+  .empty-state { text-align: center; padding: 5rem 2rem; grid-column: 1/-1; }
+  .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .empty-title { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .empty-sub { font-size: 0.95rem; color: var(--warm-gray); margin-bottom: 1.5rem; }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(26,26,24,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--white); border-radius: 24px; max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; transform: translateY(16px); transition: transform 0.25s; }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-img { height: 280px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 5rem; border-radius: 24px 24px 0 0; overflow: hidden; position: relative; }
+  .modal-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; background: rgba(26,26,24,0.6); color: white; border: none; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; z-index: 10; }
+  .modal-body { padding: 1.75rem 2rem 2rem; }
+  .modal-cat { display: inline-block; background: var(--sage-light); color: var(--sage-dark); font-size: 0.75rem; font-weight: 500; padding: 3px 10px; border-radius: 100px; margin-bottom: 0.75rem; }
+  .modal-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .modal-location { font-size: 0.875rem; color: var(--warm-gray); margin-bottom: 1rem; }
+  .modal-desc { font-size: 0.95rem; color: var(--ink); line-height: 1.7; margin-bottom: 1.5rem; }
+  .modal-pricing { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .modal-price-card { background: var(--paper); border-radius: 12px; padding: 0.75rem 1rem; text-align: center; }
+  .modal-price-num { font-size: 1.3rem; font-weight: 500; }
+  .modal-price-label { font-size: 0.75rem; color: var(--warm-gray); margin-top: 2px; }
+  .modal-meta-row { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; font-size: 0.875rem; color: var(--warm-gray); }
+  .modal-meta-row span strong { color: var(--ink); }
+  .modal-actions { display: flex; gap: 10px; }
+  .btn-rent { background: var(--sage); color: var(--white); border: none; border-radius: 100px; padding: 0.75rem 2rem; font-size: 0.95rem; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; }
+  .btn-rent:hover { background: var(--sage-dark); }
+  .btn-msg { background: transparent; color: var(--ink); border: 1.5px solid rgba(26,26,24,0.15); border-radius: 100px; padding: 0.75rem 1.5rem; font-size: 0.95rem; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .btn-msg:hover { border-color: var(--ink); }
+
+  /* LOAD MORE */
+  .load-more-wrap { text-align: center; margin-top: 2.5rem; }
+  .btn-load { background: transparent; color: var(--ink); border: 1.5px solid rgba(26,26,24,0.15); border-radius: 100px; padding: 0.7rem 2rem; font-size: 0.875rem; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .btn-load:hover { border-color: var(--ink); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HAMBURGER */
+  .nav-hamburger { display:none; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:40px; height:40px; background:transparent; border:none; cursor:pointer; padding:4px; border-radius:8px; }
+  .nav-hamburger span { display:block; width:22px; height:2px; background:var(--ink); border-radius:2px; transition:all 0.25s ease; }
+  .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 860px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-hamburger { display: flex; }
+    .nav-links { display:none; position:fixed; top:60px; left:0; right:0; background:rgba(247,245,240,0.98); backdrop-filter:blur(16px); flex-direction:column; align-items:stretch; padding:1.25rem 1.5rem 1.75rem; border-bottom:1px solid rgba(26,26,24,0.1); gap:0; z-index:99; box-shadow:0 8px 24px rgba(26,26,24,0.1); }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding:0.75rem 0; border-bottom:1px solid rgba(26,26,24,0.06); font-size:1rem; }
+    .nav-links a:last-child { border-bottom:none; }
+    .nav-links .btn-primary { margin-top:0.75rem; text-align:center; padding:0.75rem 1.4rem; border-radius:100px; }
+    .search-hero { padding: 5rem 1rem 1.5rem; }
+    .search-hero h1 { font-size: 1.8rem; }
+    .filters-row { padding: 1rem 1rem 0; flex-wrap: wrap; gap: 8px; }
+    .results-wrap { padding: 1.25rem 1rem 3rem; }
+    .listing-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .modal { border-radius: 20px; max-width: calc(100vw - 2rem); }
+    .modal-img { height: 220px; }
+    .modal-body { padding: 1.25rem 1.25rem 1.5rem; }
+    .modal-title { font-size: 1.3rem; }
+    .modal-actions { flex-direction: column; }
+    .modal-actions .btn-rent { text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .listing-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .search-bar { border-radius: 14px; padding: 0.5rem 0.75rem; }
+    .search-bar input { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="logo"><span class="logo-dot"></span>ThingShare</a>
+  <div class="nav-links" id="nav-links">
+    <a href="/" onclick="closeNav()">Home</a>
+    <a href="thingshare-browse.html" style="color:var(--ink); font-weight:500;" onclick="closeNav()">Browse</a>
+    <a href="/blog/" onclick="closeNav()">Blog</a>
+    <a href="thingshare-login.html" style="color:var(--warm-gray);" onclick="closeNav()">Sign in</a>
+    <a href="thingshare-list-item.html" class="btn-primary">List your item</a>
+  </div>
+  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleNav()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- SEARCH HERO -->
+<div class="search-hero">
+  <h1>Find something to <em>rent</em></h1>
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Search cameras, tents, drills..." oninput="debounceSearch()" onkeydown="if(event.key==='Enter') loadListings()" />
+    <button class="search-btn" onclick="loadListings()">Search</button>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-row">
+  <button class="filter-btn active" data-cat="" onclick="setFilter(this)">All</button>
+  <button class="filter-btn" data-cat="Photography" onclick="setFilter(this)">📷 Photography</button>
+  <button class="filter-btn" data-cat="Outdoors" onclick="setFilter(this)">🏕️ Outdoors</button>
+  <button class="filter-btn" data-cat="Tools" onclick="setFilter(this)">🔨 Tools</button>
+  <button class="filter-btn" data-cat="Music" onclick="setFilter(this)">🎵 Music</button>
+  <button class="filter-btn" data-cat="Sports" onclick="setFilter(this)">🚲 Sports</button>
+  <button class="filter-btn" data-cat="Gaming" onclick="setFilter(this)">🎮 Gaming</button>
+  <button class="filter-btn" data-cat="Events" onclick="setFilter(this)">🎪 Events</button>
+  <div class="filter-divider"></div>
+  <select class="sort-select" id="sort-select" onchange="loadListings()">
+    <option value="created_at">Newest first</option>
+    <option value="price_day">Price: low to high</option>
+    <option value="price_day_desc">Price: high to low</option>
+  </select>
+</div>
+
+<!-- RESULTS -->
+<div class="results-wrap">
+  <p class="results-meta" id="results-meta">Loading listings...</p>
+  <div class="listing-grid" id="listing-grid">
+    <!-- skeletons -->
+    <div class="skeleton skel-card"></div>
+    <div class="skeleton skel-card"></div>
+    <div class="skeleton skel-card"></div>
+    <div class="skeleton skel-card"></div>
+    <div class="skeleton skel-card"></div>
+    <div class="skeleton skel-card"></div>
+  </div>
+  <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+    <button class="btn-load" onclick="loadMore()">Load more listings</button>
+  </div>
+</div>
+
+<!-- LISTING DETAIL MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-img" id="modal-img"><span id="modal-emoji">📦</span></div>
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-body">
+      <div class="modal-cat" id="modal-cat">Category</div>
+      <h2 class="modal-title" id="modal-title">Item title</h2>
+      <p class="modal-location" id="modal-location">📍 Location</p>
+      <p class="modal-desc" id="modal-desc">Description</p>
+      <div class="modal-pricing" id="modal-pricing"></div>
+      <div class="modal-meta-row" id="modal-meta"></div>
+      <div class="modal-actions">
+        <button class="btn-rent" id="modal-rent-btn">Request to rent</button>
+        <button class="btn-msg">Message owner</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // -------------------------------------------------------
+  // PASTE YOUR SUPABASE CREDENTIALS HERE
+  const SUPABASE_URL  = 'https://bhwvuukvnnolpenachjv.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJod3Z1dWt2bm5vbHBlbmFjaGp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxOTc2MTMsImV4cCI6MjA5MTc3MzYxM30.9veooJ0318mjomqOiMqPFOLsBAfD2ezJXFU49GattZI';
+  // -------------------------------------------------------
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+  const PAGE_SIZE = 12;
+  let currentPage = 0;
+  let activeCategory = '';
+  let totalCount = 0;
+  let allLoaded = false;
+  let debounceTimer;
+
+  // Pre-fill search from URL query param (e.g. ?q=camera from homepage search)
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    if (q) {
+      const input = document.getElementById('search-input');
+      if (input) input.value = q;
+    }
+  })();
+
+  const catEmojis = { Photography:'📷', Outdoors:'🏕️', Tools:'🔨', Music:'🎵', Sports:'🚲', Gaming:'🎮', Events:'🎪', Other:'📦' };
+
+  function debounceSearch() {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => loadListings(), 400);
+  }
+
+  function setFilter(el) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    activeCategory = el.dataset.cat;
+    loadListings();
+  }
+
+  async function loadListings(append = false) {
+    if (!append) {
+      currentPage = 0;
+      allLoaded = false;
+      document.getElementById('load-more-wrap').style.display = 'none';
+      document.getElementById('listing-grid').innerHTML = `
+        <div class="skeleton skel-card"></div>
+        <div class="skeleton skel-card"></div>
+        <div class="skeleton skel-card"></div>
+        <div class="skeleton skel-card"></div>
+        <div class="skeleton skel-card"></div>
+        <div class="skeleton skel-card"></div>`;
+      document.getElementById('results-meta').textContent = 'Loading...';
+    }
+
+    const searchTerm = document.getElementById('search-input').value.trim();
+    const sortVal = document.getElementById('sort-select').value;
+    const sortDesc = sortVal === 'price_day_desc';
+    const sortCol = sortVal === 'price_day_desc' ? 'price_day' : sortVal;
+
+    try {
+      let query = db.from('listings')
+        .select('*', { count: 'exact' })
+        .order(sortCol, { ascending: !sortDesc })
+        .range(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE - 1);
+
+      if (activeCategory) query = query.eq('category', activeCategory);
+      if (searchTerm) query = query.ilike('title', '%' + searchTerm + '%');
+
+      const { data, error, count } = await query;
+
+      if (error) throw error;
+
+      totalCount = count || 0;
+
+      const grid = document.getElementById('listing-grid');
+      if (!append) grid.innerHTML = '';
+
+      if (!data || data.length === 0) {
+        if (!append) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">🌱</div>
+              <h3 class="empty-title">We're just getting started</h3>
+              <p class="empty-sub">ThingShare is in early access in Toronto — listings are coming soon as our founding members join. Want to be first in your neighbourhood?</p>
+              <a href="thingshare-list-item.html" class="btn-primary">Become a founding lister</a>
+            </div>`;
+          document.getElementById('results-meta').textContent = 'Early access — listings coming soon';
+        }
+        return;
+      }
+
+      data.forEach((item, i) => {
+        console.log('[ThingShare] Listing:', item.title, '| photos field:', item.photos, '| type:', typeof item.photos);
+        const card = createCard(item, i);
+        grid.appendChild(card);
+      });
+
+      const shown = currentPage * PAGE_SIZE + data.length;
+      document.getElementById('results-meta').innerHTML = 'Showing <strong>' + shown + '</strong> of <strong>' + totalCount + '</strong> listings';
+
+      if (shown < totalCount) {
+        document.getElementById('load-more-wrap').style.display = 'block';
+      } else {
+        document.getElementById('load-more-wrap').style.display = 'none';
+      }
+
+    } catch (err) {
+      console.error(err);
+      const grid = document.getElementById('listing-grid');
+
+      if (SUPABASE_URL === 'YOUR_SUPABASE_URL') {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🔌</div>
+            <h3 class="empty-title">Not connected yet</h3>
+            <p class="empty-sub">Open this file and paste your Supabase URL and anon key into the two variables near the top of the script block.</p>
+            <div style="background:var(--cream);border-radius:12px;padding:1rem 1.25rem;text-align:left;font-size:0.82rem;font-family:monospace;margin-top:1rem;max-width:420px;">
+              const SUPABASE_URL = '<strong>your-url-here</strong>';<br>
+              const SUPABASE_ANON = '<strong>your-key-here</strong>';
+            </div>
+          </div>`;
+        document.getElementById('results-meta').textContent = 'Not connected';
+      } else {
+        grid.innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><h3 class="empty-title">Something went wrong</h3><p class="empty-sub">Could not load listings. Check your browser console for details.</p></div>`;
+        document.getElementById('results-meta').textContent = 'Error loading listings';
+      }
+    }
+  }
+
+  function loadMore() {
+    currentPage++;
+    loadListings(true);
+  }
+
+  function createCard(item, index) {
+    const card = document.createElement('a');
+    card.className = 'listing-card';
+    card.href = '#';
+    card.style.animationDelay = (index % PAGE_SIZE * 40) + 'ms';
+    card.onclick = (e) => { e.preventDefault(); openModal(item); };
+
+    const emoji = catEmojis[item.category] || '📦';
+    const hasPhoto = item.photos && item.photos.length > 0;
+
+    card.innerHTML = `
+      <div class="card-img">
+        ${hasPhoto ? '<img src="' + item.photos[0] + '" alt="' + escHtml(item.title) + '" loading="lazy" />' : emoji}
+        <div class="card-cat-badge">${escHtml(item.category || 'Other')}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${escHtml(item.title)}</div>
+        <div class="card-location">📍 ${escHtml(item.location || '—')}</div>
+        <div class="card-footer">
+          <div class="card-price">$${item.price_day || 0} <span>CAD / day</span></div>
+          <div class="card-rating">★ <strong>New</strong></div>
+        </div>
+      </div>`;
+    return card;
+  }
+
+  function openModal(item) {
+    const emoji = catEmojis[item.category] || '📦';
+    const hasPhoto = item.photos && item.photos.length > 0;
+
+    const modalImg = document.getElementById('modal-img');
+    modalImg.innerHTML = hasPhoto
+      ? '<img src="' + item.photos[0] + '" alt="' + escHtml(item.title) + '" />'
+      : '<span id="modal-emoji">' + emoji + '</span>';
+
+    document.getElementById('modal-cat').textContent = item.category || 'Other';
+    document.getElementById('modal-title').textContent = item.title;
+    document.getElementById('modal-location').textContent = '📍 ' + (item.location || 'Location not specified');
+    document.getElementById('modal-desc').textContent = item.description || 'No description provided.';
+
+    const pricing = document.getElementById('modal-pricing');
+    pricing.innerHTML = '';
+    if (item.price_day) pricing.innerHTML += `<div class="modal-price-card"><div class="modal-price-num">$${item.price_day} CAD</div><div class="modal-price-label">per day</div></div>`;
+    if (item.price_week) pricing.innerHTML += `<div class="modal-price-card"><div class="modal-price-num">$${item.price_week} CAD</div><div class="modal-price-label">per week</div></div>`;
+    if (item.price_month) pricing.innerHTML += `<div class="modal-price-card"><div class="modal-price-num">$${item.price_month} CAD</div><div class="modal-price-label">per month</div></div>`;
+    if (item.deposit) pricing.innerHTML += `<div class="modal-price-card"><div class="modal-price-num">$${item.deposit} CAD</div><div class="modal-price-label">deposit</div></div>`;
+
+    const meta = document.getElementById('modal-meta');
+    meta.innerHTML = '';
+    if (item.condition) meta.innerHTML += `<span>Condition: <strong>${escHtml(item.condition)}</strong></span>`;
+    if (item.cancel_policy) meta.innerHTML += `<span>Cancellation: <strong>${escHtml(item.cancel_policy)}</strong></span>`;
+
+    document.getElementById('modal-rent-btn').onclick = () => {
+      window.location.href = 'thingshare-booking.html?listing=' + item.id;
+    };
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+  }
+
+  function closeModalDirect() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+  function escHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Load on page ready
+  loadListings();
+
+  // MOBILE NAV
+  function toggleNav() {
+    document.getElementById('nav-links').classList.toggle('open');
+    document.getElementById('nav-hamburger').classList.toggle('open');
+  }
+  function closeNav() {
+    document.getElementById('nav-links').classList.remove('open');
+    document.getElementById('nav-hamburger').classList.remove('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!document.querySelector('nav').contains(e.target)) closeNav();
+  });
+</script>
+
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); width:calc(100% - 3rem); max-width:720px; z-index:9999; background:#1a1a18; color:#ffffff; border-radius:16px; padding:1.25rem 1.5rem; align-items:center; justify-content:space-between; gap:1.5rem; box-shadow:0 8px 40px rgba(26,26,24,0.25); flex-wrap:wrap; animation:slideUp 0.4s ease both;">
+  <div style="flex:1; min-width:220px;">
+    <p style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.85); margin:0;">
+      🍪 We use cookies to keep you signed in and understand how ThingShare is used.
+      See our <a href="thingshare-privacy.html" style="color:#ffffff; text-decoration:underline;">Privacy Policy</a> for details.
+    </p>
+  </div>
+  <div style="display:flex; gap:0.75rem; flex-shrink:0;">
+    <button onclick="declineCookies()" style="background:transparent; color:rgba(255,255,255,0.6); border:1.5px solid rgba(255,255,255,0.2); border-radius:100px; padding:0.5rem 1.1rem; font-size:0.82rem; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s;">Essential only</button>
+    <button onclick="acceptCookies()" style="background:#4a7c59; color:#ffffff; border:none; border-radius:100px; padding:0.5rem 1.25rem; font-size:0.82rem; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:opacity 0.2s;">Accept all</button>
+  </div>
+</div>
+<style>
+  @keyframes slideUp { from { opacity:0; transform:translateX(-50%) translateY(20px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+</style>
+<script>
+  (function() {
+    if (!localStorage.getItem("ts_cookie_consent")) {
+      document.getElementById("cookie-banner").style.display = "flex";
+    }
+  })();
+  function acceptCookies() { localStorage.setItem("ts_cookie_consent","all"); hideBanner(); }
+  function declineCookies() { localStorage.setItem("ts_cookie_consent","essential"); hideBanner(); }
+  function hideBanner() {
+    var b = document.getElementById("cookie-banner");
+    b.style.opacity = "0"; b.style.transition = "opacity 0.3s";
+    setTimeout(function(){ b.style.display = "none"; }, 300);
+  }
+</script>
+
+</body>
+</html>

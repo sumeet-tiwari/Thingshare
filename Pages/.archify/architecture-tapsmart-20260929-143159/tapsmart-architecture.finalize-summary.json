@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\16476\\OneDrive\\Documents\\ThingShare\\Pages\\.archify\\architecture-tapsmart-20260929-143159\\candidate.json",
+    "sha256": "d0535cf16dc6ed4542a3539bebc0628bc18811e9985d41997fdce40182830c41",
+    "bytes": 3841
+  },
+  "artifact": {
+    "path": "C:\\Users\\16476\\OneDrive\\Documents\\ThingShare\\Pages\\.archify\\architecture-tapsmart-20260929-143159\\tapsmart-architecture.html",
+    "sha256": "3e1896fc376a491f4d0e91db30c9092cd1a5e45bbd9bff0d8c00a1edba071b0b",
+    "bytes": 765156
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\16476\\OneDrive\\Documents\\ThingShare\\Pages\\.archify\\architecture-tapsmart-20260929-143159\\tapsmart-architecture.finalize.json",
+    "summaryReceipt": "C:\\Users\\16476\\OneDrive\\Documents\\ThingShare\\Pages\\.archify\\architecture-tapsmart-20260929-143159\\tapsmart-architecture.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\16476\\OneDrive\\Documents\\ThingShare\\Pages\\.archify\\architecture-tapsmart-20260929-143159\\tapsmart-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "check-failed"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 32300,
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "web-auth",
+            "from": "webapp",
+            "to": "auth",
+            "label": "session / sign-in",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "right": {
+            "id": "web-overpass",
+            "from": "webapp",
+            "to": "overpass",
+            "label": "POI query",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "point": [
+            578,
+            202
+          ],
+          "sharedNode": "webapp"
+        },
+        {
+          "left": {
+            "id": "web-auth",
+            "from": "webapp",
+            "to": "auth",
+            "label": "session / sign-in",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "right": {
+            "id": "web-tiles",
+            "from": "webapp",
+            "to": "osm",
+            "label": "map tiles",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            592,
+            202
+          ],
+          "sharedNode": "webapp"
+        }
+      ],
+      "detours": [],
+      "truncated": false
+    },
+    "hints": [
+      "webapp → auth and webapp → overpass cross next to webapp: move node auth or overpass so the two reach webapp from different sides (for example one level with it, one directly above or below it).",
+      "webapp → auth and webapp → osm cross next to webapp: move node auth or osm so the two reach webapp from different sides (for example one level with it, one directly above or below it)."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

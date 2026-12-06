@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — ThingShare</title>
+<meta name="description" content="Manage your ThingShare listings, rental requests, and earnings.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://thingshare.ca/thingshare-dashboard.html">
+<meta name="theme-color" content="#4a7c59">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1a18; --paper: #f7f5f0; --cream: #ede9e0;
+    --sage: #4a7c59; --sage-light: #d4e8da; --sage-dark: #2f5239;
+    --warm-gray: #8a8780; --accent: #e8611a; --white: #ffffff;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; }
+
+  /* SIDEBAR */
+  .layout { display: block; min-height: 100vh; }
+  .sidebar { background: var(--ink); padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 0; position: fixed; top: 0; left: 0; width: 240px; height: 100vh; overflow-y: auto; }
+  .sidebar-logo { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px; margin-bottom: 2.5rem; }
+  .sidebar-logo-dot { width: 7px; height: 7px; background: var(--sage); border-radius: 50%; }
+  .sidebar-section-label { font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.3); margin-bottom: 6px; margin-top: 1.5rem; padding-left: 10px; }
+  .sidebar-section-label:first-of-type { margin-top: 0; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 0.6rem 0.75rem; border-radius: 10px; font-size: 0.875rem; color: rgba(255,255,255,0.55); cursor: pointer; transition: all 0.2s; text-decoration: none; margin-bottom: 2px; }
+  .nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.85); }
+  .nav-item.active { background: rgba(255,255,255,0.1); color: var(--white); font-weight: 500; }
+  .nav-item-icon { font-size: 1rem; width: 20px; text-align: center; }
+  .sidebar-spacer { flex: 1; }
+  .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 0.75rem; background: rgba(255,255,255,0.06); border-radius: 12px; margin-top: 1rem; }
+  .user-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 500; color: white; flex-shrink: 0; }
+  .user-name { font-size: 0.82rem; font-weight: 500; color: var(--white); }
+  .user-role { font-size: 0.72rem; color: rgba(255,255,255,0.4); }
+  .sign-out-btn { background: none; border: none; color: rgba(255,255,255,0.3); font-size: 0.75rem; cursor: pointer; font-family: 'DM Sans', sans-serif; padding: 0; margin-top: 2px; text-align: left; }
+  .sign-out-btn:hover { color: rgba(255,255,255,0.6); }
+
+  /* MAIN */
+  .main { margin-left: 240px; padding: 2.5rem 3rem; }
+  .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
+  .page-greeting { font-family: 'DM Serif Display', serif; font-size: 1.8rem; margin-bottom: 3px; }
+  .page-date { font-size: 0.85rem; color: var(--warm-gray); }
+  .btn-primary { background: var(--ink); color: var(--white); padding: 0.65rem 1.4rem; border-radius: 100px; font-size: 0.875rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; display: inline-block; }
+  .btn-primary:hover { background: var(--sage-dark); }
+
+  /* STATS ROW */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 2rem; }
+  .stat-card { background: var(--white); border-radius: 16px; padding: 1.25rem; border: 1px solid rgba(26,26,24,0.07); }
+  .stat-label { font-size: 0.78rem; color: var(--warm-gray); margin-bottom: 6px; }
+  .stat-value { font-family: 'DM Serif Display', serif; font-size: 1.9rem; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+  .stat-change { font-size: 0.75rem; }
+  .stat-change.up { color: var(--sage); }
+  .stat-change.neutral { color: var(--warm-gray); }
+
+  /* SECTION */
+  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .section-title { font-size: 1rem; font-weight: 500; }
+  .section-link { font-size: 0.82rem; color: var(--sage-dark); text-decoration: none; }
+  .section-link:hover { text-decoration: underline; }
+
+  /* LISTINGS TABLE */
+  .table-wrap { background: var(--white); border-radius: 16px; border: 1px solid rgba(26,26,24,0.07); overflow: hidden; margin-bottom: 2rem; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--warm-gray); padding: 0.75rem 1.25rem; text-align: left; border-bottom: 1px solid rgba(26,26,24,0.07); background: var(--paper); }
+  tbody tr { transition: background 0.15s; cursor: pointer; }
+  tbody tr:hover { background: var(--paper); }
+  tbody td { padding: 1rem 1.25rem; font-size: 0.875rem; border-bottom: 1px solid rgba(26,26,24,0.05); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  .item-cell { display: flex; align-items: center; gap: 10px; }
+  .item-thumb { width: 40px; height: 40px; border-radius: 8px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; overflow: hidden; flex-shrink: 0; }
+  .item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .item-name { font-weight: 500; color: var(--ink); }
+  .item-cat { font-size: 0.75rem; color: var(--warm-gray); margin-top: 1px; }
+  .badge { display: inline-block; font-size: 0.72rem; font-weight: 500; padding: 3px 9px; border-radius: 100px; }
+  .badge-active { background: var(--sage-light); color: var(--sage-dark); }
+  .badge-pending { background: #fef3e8; color: #9a5c0a; }
+  .badge-paused { background: var(--cream); color: var(--warm-gray); }
+  .action-btns { display: flex; gap: 6px; }
+  .btn-sm { padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; border: 1.5px solid rgba(26,26,24,0.12); background: transparent; color: var(--ink); transition: all 0.15s; }
+  .btn-sm:hover { border-color: var(--ink); }
+  .btn-sm.danger:hover { border-color: #e74c3c; color: #e74c3c; }
+
+  /* BOOKINGS */
+  .bookings-list { background: var(--white); border-radius: 16px; border: 1px solid rgba(26,26,24,0.07); overflow: hidden; margin-bottom: 2rem; }
+  .booking-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid rgba(26,26,24,0.05); transition: background 0.15s; }
+  .booking-item:last-child { border-bottom: none; }
+  .booking-item:hover { background: var(--paper); }
+  .booking-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 500; color: white; flex-shrink: 0; }
+  .av-blue { background: #3266ad; }
+  .av-purple { background: #7c5cbf; }
+  .av-orange { background: var(--accent); }
+  .booking-info { flex: 1; }
+  .booking-renter { font-size: 0.875rem; font-weight: 500; }
+  .booking-detail { font-size: 0.78rem; color: var(--warm-gray); margin-top: 1px; }
+  .booking-right { text-align: right; }
+  .booking-amount { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+  .booking-dates { font-size: 0.75rem; color: var(--warm-gray); margin-top: 1px; }
+  .booking-actions { display: flex; gap: 6px; margin-top: 6px; justify-content: flex-end; }
+
+  /* TWO-COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+
+  /* EARNINGS CHART */
+  .chart-card { background: var(--white); border-radius: 16px; border: 1px solid rgba(26,26,24,0.07); padding: 1.5rem; }
+  .chart-total { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 0.25rem; }
+  .chart-sub { font-size: 0.8rem; color: var(--warm-gray); margin-bottom: 1.5rem; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 100px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .bar { width: 100%; border-radius: 4px 4px 0 0; background: var(--sage-light); transition: height 0.3s; min-height: 4px; }
+  .bar.current { background: var(--sage); }
+  .bar-label { font-size: 0.65rem; color: var(--warm-gray); }
+
+  /* QUICK TIPS */
+  .tips-card { background: var(--ink); border-radius: 16px; padding: 1.5rem; }
+  .tips-title { font-size: 0.9rem; font-weight: 500; color: var(--white); margin-bottom: 1rem; }
+  .tip-item { display: flex; gap: 10px; margin-bottom: 0.85rem; }
+  .tip-item:last-child { margin-bottom: 0; }
+  .tip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); margin-top: 7px; flex-shrink: 0; }
+  .tip-text { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* EMPTY STATE */
+  .empty-row td { text-align: center; padding: 2rem 1.25rem; color: var(--warm-gray); font-size: 0.875rem; }
+
+  /* LOADING */
+  .skeleton { background: linear-gradient(90deg, var(--cream) 25%, var(--paper) 50%, var(--cream) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 8px; height: 20px; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 1.5rem; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="/" class="sidebar-logo"><span class="sidebar-logo-dot"></span>ThingShare</a>
+    <span class="sidebar-section-label">Main</span>
+    <a class="nav-item active" href="#" onclick="showAllPanels(); return false;"><span class="nav-item-icon">🏠</span> Dashboard</a>
+    <a class="nav-item" href="thingshare-list-item.html"><span class="nav-item-icon">➕</span> List new item</a>
+    <a class="nav-item" href="thingshare-browse.html"><span class="nav-item-icon">🔍</span> Browse listings</a>
+    <span class="sidebar-section-label">Manage</span>
+    <a class="nav-item" href="#" onclick="showPanel('panel-listings'); return false;"><span class="nav-item-icon">📦</span> My listings</a>
+    <a class="nav-item" href="#" onclick="showPanel('panel-bookings'); return false;"><span class="nav-item-icon">📅</span> Bookings</a>
+    <a class="nav-item" href="#" onclick="showPanel('panel-earnings'); return false;"><span class="nav-item-icon">💰</span> Earnings</a>
+    <span class="sidebar-section-label">Account</span>
+    <a class="nav-item" href="thingshare-list-item.html"><span class="nav-item-icon">👤</span> My profile</a>
+    <a class="nav-item" href="thingshare-support.html"><span class="nav-item-icon">⚙️</span> Support</a>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebar-avatar">?</div>
+      <div>
+        <div class="user-name" id="sidebar-name">Loading...</div>
+        <div class="user-role">Owner</div>
+        <button class="sign-out-btn" onclick="signOut()">Sign out</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-greeting" id="greeting">Good morning 👋</h1>
+        <p class="page-date" id="today-date"></p>
+      </div>
+      <a href="thingshare-list-item.html" class="btn-primary">+ List new item</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Active listings</div>
+        <div class="stat-value" id="stat-listings">—</div>
+        <div class="stat-change neutral" id="stat-listings-sub">Loading...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total bookings</div>
+        <div class="stat-value" id="stat-bookings">—</div>
+        <div class="stat-change neutral" id="stat-bookings-sub">Loading...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">This month earnings</div>
+        <div class="stat-value" id="stat-earnings">—</div>
+        <div class="stat-change up" id="stat-earnings-sub">Loading...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg. rating</div>
+        <div class="stat-value" id="stat-rating">—</div>
+        <div class="stat-change neutral">From renters</div>
+      </div>
+    </div>
+
+    <!-- MY LISTINGS panel -->
+    <div class="dash-panel" id="panel-listings">
+      <div class="section-header">
+        <span class="section-title">My listings</span>
+        <a href="thingshare-list-item.html" class="section-link">+ Add new</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Daily rate</th>
+              <th>Status</th>
+              <th>Bookings</th>
+              <th>Earned</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="listings-tbody">
+            <tr class="empty-row"><td colspan="6" style="padding:1.5rem; color:var(--warm-gray); font-size:0.875rem;">Loading your listings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BOOKINGS panel -->
+    <div class="dash-panel" id="panel-bookings" style="display:none;">
+      <div class="section-header">
+        <span class="section-title">Booking requests</span>
+        <span class="badge badge-pending" id="pending-count">Loading</span>
+      </div>
+      <div class="bookings-list" id="bookings-list">
+        <div style="padding:2rem; text-align:center; color:var(--warm-gray); font-size:0.875rem;">Loading...</div>
+      </div>
+    </div>
+
+    <!-- EARNINGS panel -->
+    <div class="dash-panel" id="panel-earnings" style="display:none;">
+      <div class="section-header"><span class="section-title">Earnings (last 6 months)</span></div>
+      <div class="chart-card" style="margin-bottom:1rem;">
+        <div class="chart-total" id="chart-total">$0</div>
+        <div class="chart-sub">Total earned this year</div>
+        <div class="bar-chart" id="bar-chart"></div>
+      </div>
+      <div class="tips-card">
+        <div class="tips-title">Tips to earn more</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Add multiple clear photos — items with good photos rent faster.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Respond to booking requests quickly to build trust with renters.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Offer a weekly rate to attract longer, higher-value rentals.</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // -------------------------------------------------------
+  const SUPABASE_URL  = 'https://bhwvuukvnnolpenachjv.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJod3Z1dWt2bm5vbHBlbmFjaGp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxOTc2MTMsImV4cCI6MjA5MTc3MzYxM30.9veooJ0318mjomqOiMqPFOLsBAfD2ezJXFU49GattZI';
+  // -------------------------------------------------------
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  const catEmojis = { Photography:'📷', Outdoors:'🏕️', Tools:'🔨', Music:'🎵', Sports:'🚲', Gaming:'🎮', Events:'🎪', Other:'📦' };
+
+  let currentUser = null;
+
+  async function init() {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) { window.location.href = 'thingshare-login.html'; return; }
+    currentUser = session.user;
+
+    // Greet user — handle Google OAuth (full_name) and email/password (first_name or email)
+    const fullName = currentUser.user_metadata?.full_name
+                  || currentUser.user_metadata?.name
+                  || '';
+    const firstName = currentUser.user_metadata?.first_name
+                   || (fullName ? fullName.split(' ')[0] : '')
+                   || currentUser.email.split('@')[0];
+    const displayName = fullName || firstName;
+    const initials = firstName.slice(0, 2).toUpperCase();
+    document.getElementById('sidebar-avatar').textContent = initials;
+    document.getElementById('sidebar-name').textContent = displayName;
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+    document.getElementById('greeting').textContent = greeting + ', ' + firstName + ' 👋';
+    document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+    await Promise.all([loadListings(), loadBookings()]);
+    renderEarningsChart(null); // starts with zeros; real data wired up when bookings table is ready
+  }
+
+  async function loadListings() {
+    const { data, error } = await db.from('listings')
+      .select('*')
+      .eq('user_id', currentUser.id)
+      .order('created_at', { ascending: false });
+
+    const tbody = document.getElementById('listings-tbody');
+
+    if (error || !data || data.length === 0) {
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="6">No listings yet. <a href="thingshare-list-item.html" style="color:var(--sage-dark);">Add your first item →</a></td></tr>`;
+      document.getElementById('stat-listings').textContent = '0';
+      document.getElementById('stat-listings-sub').textContent = 'No active listings';
+      document.getElementById('stat-bookings').textContent = '0';
+      document.getElementById('stat-bookings-sub').textContent = 'No bookings yet';
+      document.getElementById('stat-earnings').textContent = '$0';
+      document.getElementById('stat-earnings-sub').textContent = 'Start listing to earn';
+      document.getElementById('stat-rating').textContent = '—';
+      return;
+    }
+
+    document.getElementById('stat-listings').textContent = data.length;
+    document.getElementById('stat-listings-sub').textContent = data.length + ' item' + (data.length !== 1 ? 's' : '') + ' listed';
+
+    let totalBookings = 0, totalEarned = 0;
+    tbody.innerHTML = '';
+
+    data.forEach(item => {
+      const bookings = item.booking_count || 0;
+      const earned = item.total_earned || 0;
+      totalBookings += bookings;
+      totalEarned += earned;
+      const emoji = catEmojis[item.category] || '📦';
+      const hasPhoto = item.photos && item.photos.length > 0;
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>
+          <div class="item-cell">
+            <div class="item-thumb">${hasPhoto ? '<img src="' + item.photos[0] + '" />' : emoji}</div>
+            <div><div class="item-name">${escHtml(item.title)}</div><div class="item-cat">${escHtml(item.category)}</div></div>
+          </div>
+        </td>
+        <td>$${item.price_day || 0}/day</td>
+        <td><span class="badge badge-active">Active</span></td>
+        <td>${bookings}</td>
+        <td>$${earned.toLocaleString()}</td>
+        <td>
+          <div class="action-btns">
+            <button class="btn-sm" onclick="editListing('${item.id}')">Edit</button>
+            <button class="btn-sm danger" onclick="deleteListing('${item.id}', this)">Delete</button>
+          </div>
+        </td>`;
+      tbody.appendChild(row);
+    });
+
+    document.getElementById('stat-bookings').textContent = totalBookings;
+    document.getElementById('stat-bookings-sub').textContent = 'Across all listings';
+    document.getElementById('stat-earnings').textContent = '$' + totalEarned.toLocaleString();
+    document.getElementById('stat-earnings-sub').textContent = 'Total earned';
+    document.getElementById('stat-rating').textContent = totalBookings > 0 ? '—' : '—';
+    document.getElementById('chart-total').textContent = '$' + totalEarned.toLocaleString() + ' CAD';
+  }
+
+  async function loadBookings() {
+    const { data, error } = await db.from('bookings')
+      .select('*, listings(title)')
+      .eq('owner_id', currentUser.id)
+      .eq('status', 'pending')
+      .order('created_at', { ascending: false })
+      .limit(5);
+
+    const list = document.getElementById('bookings-list');
+    const pendingCount = document.getElementById('pending-count');
+
+    if (error || !data || data.length === 0) {
+      list.innerHTML = `<div style="padding:2rem; text-align:center; color:var(--warm-gray); font-size:0.875rem;">No pending booking requests.</div>`;
+      pendingCount.textContent = '0 pending';
+      pendingCount.className = 'badge badge-paused';
+      return;
+    }
+
+    pendingCount.textContent = data.length + ' pending';
+    pendingCount.className = 'badge badge-pending';
+    list.innerHTML = '';
+
+    const avatarColors = ['av-blue', 'av-purple', 'av-orange'];
+    data.forEach((booking, i) => {
+      const initials = (booking.renter_name || 'U').slice(0,2).toUpperCase();
+      const item = document.createElement('div');
+      item.className = 'booking-item';
+      item.innerHTML = `
+        <div class="booking-avatar ${avatarColors[i % 3]}">${initials}</div>
+        <div class="booking-info">
+          <div class="booking-renter">${escHtml(booking.renter_name || 'Renter')}</div>
+          <div class="booking-detail">${escHtml(booking.listings?.title || 'Item')} · ${booking.days || 1} day${booking.days !== 1 ? 's' : ''}</div>
+        </div>
+        <div class="booking-right">
+          <div class="booking-amount">$${booking.total || 0}</div>
+          <div class="booking-dates">${formatDate(booking.start_date)} – ${formatDate(booking.end_date)}</div>
+          <div class="booking-actions">
+            <button class="btn-sm" style="background:var(--sage);color:white;border-color:var(--sage);" onclick="respondBooking('${booking.id}','approved', this)">Accept</button>
+            <button class="btn-sm danger" onclick="respondBooking('${booking.id}','declined', this)">Decline</button>
+          </div>
+        </div>`;
+      list.appendChild(item);
+    });
+  }
+
+  function renderEarningsChart(monthlyData) {
+    // Build last 6 months labels
+    const now = new Date();
+    const months = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      months.push({ label: d.toLocaleString('en-US', { month: 'short' }), key: `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}` });
+    }
+    const values = months.map(m => (monthlyData && monthlyData[m.key]) || 0);
+    const max = Math.max(...values, 1); // avoid div by zero
+    const chart = document.getElementById('bar-chart');
+    chart.innerHTML = '';
+    months.forEach((m, i) => {
+      const pct = Math.max(Math.round((values[i] / max) * 90), values[i] > 0 ? 4 : 4);
+      const wrap = document.createElement('div');
+      wrap.className = 'bar-wrap';
+      wrap.innerHTML = `<div class="bar${i === months.length - 1 ? ' current' : ''}" style="height:${pct}px; opacity:${values[i] > 0 ? 1 : 0.2};"></div><div class="bar-label">${m.label}</div>`;
+      chart.appendChild(wrap);
+    });
+  }
+
+  async function respondBooking(id, status, btn) {
+    btn.disabled = true;
+    btn.textContent = status === 'approved' ? 'Accepting...' : 'Declining...';
+    const { error } = await db.from('bookings').update({ status }).eq('id', id);
+    if (!error) {
+      btn.closest('.booking-item').style.opacity = '0.4';
+      setTimeout(() => { btn.closest('.booking-item').remove(); loadBookings(); }, 600);
+    }
+  }
+
+  async function deleteListing(id, btn) {
+    if (!confirm('Are you sure you want to delete this listing?')) return;
+    btn.textContent = 'Deleting...';
+    const { error } = await db.from('listings').delete().eq('id', id);
+    if (!error) { btn.closest('tr').style.opacity = '0.4'; setTimeout(() => loadListings(), 400); }
+  }
+
+  function editListing(id) {
+    window.location.href = 'thingshare-list-item.html?edit=' + id;
+  }
+
+  function formatDate(d) {
+    if (!d) return '—';
+    return new Date(d).toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  }
+
+  function escHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  async function signOut() {
+    await db.auth.signOut();
+    window.location.href = 'thingshare-login.html';
+  }
+
+  function showPanel(id) {
+    // Update active nav highlight
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const navEl = document.querySelector(`.nav-item[onclick*="${id}"]`);
+    if (navEl) navEl.classList.add('active');
+
+    // Show the requested panel, hide the others
+    document.querySelectorAll('.dash-panel').forEach(p => {
+      p.style.display = p.id === id ? '' : 'none';
+    });
+
+    // Jump to top so the section header is always visible
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showAllPanels() {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const dashEl = document.querySelector('.nav-item[onclick*="showAllPanels"]');
+    if (dashEl) dashEl.classList.add('active');
+    document.querySelectorAll('.dash-panel').forEach(p => { p.style.display = ''; });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  init();
+</script>
+</body>
+</html>

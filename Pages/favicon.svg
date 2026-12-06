@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <\!-- Background: rounded square, sage-dark -->
+  <rect width="32" height="32" rx="6" fill="#2f5239"/>
+  <\!-- Serif T (drawn as paths for crisp rendering at any size) -->
+  <\!-- Crossbar -->
+  <rect x="5" y="8" width="22" height="4" rx="1" fill="#ffffff"/>
+  <\!-- Stem -->
+  <rect x="13" y="11" width="6" height="13" rx="1" fill="#ffffff"/>
+  <\!-- Orange accent underline -->
+  <rect x="9" y="25.5" width="14" height="2.5" rx="1.25" fill="#e8611a"/>
+</svg>

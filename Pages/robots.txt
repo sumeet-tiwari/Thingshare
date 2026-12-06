@@ -1,0 +1,42 @@
+# robots.txt for thingshare.ca
+# Served at https://thingshare.ca/robots.txt
+
+User-agent: *
+Allow: /
+
+# Block auth / user-only pages from being crawled and indexed.
+# These are also tagged noindex in their HTML <head> as a belt-and-suspenders measure.
+Disallow: /thingshare-login.html
+Disallow: /thingshare-dashboard.html
+Disallow: /thingshare-booking.html
+
+# Block common query-string permutations that create duplicate URLs
+Disallow: /*?sort=
+Disallow: /*?filter=
+Disallow: /*?page=
+Disallow: /*&sort=
+Disallow: /*&filter=
+Disallow: /*&page=
+
+# Let image bots find item photos
+User-agent: Googlebot-Image
+Allow: /
+
+# AI crawlers: allow those that can drive referral traffic, block scrapers that don't
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Disallow: /
+
+# Sitemap
+Sitemap: https://thingshare.ca/sitemap.xml

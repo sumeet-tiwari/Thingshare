@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service | ThingShare</title>
+<meta name="description" content="The terms that govern your use of ThingShare, Toronto's peer-to-peer item-sharing and rental marketplace.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thingshare.ca/thingshare-terms.html">
+
+<meta property="og:site_name" content="ThingShare">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="Terms of Service — ThingShare">
+<meta property="og:description" content="The terms that govern your use of ThingShare.">
+<meta property="og:url" content="https://thingshare.ca/thingshare-terms.html">
+
+<meta name="theme-color" content="#4a7c59">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --paper: #f7f5f0;
+    --cream: #ede9e0;
+    --sage: #4a7c59;
+    --sage-light: #d4e8da;
+    --sage-dark: #2f5239;
+    --warm-gray: #8a8780;
+    --accent: #e8611a;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(26,26,24,0.08);
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .logo-dot { width: 8px; height: 8px; background: var(--sage); border-radius: 50%; display: inline-block; }
+
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 0.9rem; font-weight: 400; color: var(--warm-gray); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  .btn-primary {
+    background: var(--ink); color: var(--white);
+    padding: 0.55rem 1.25rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 500; text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-outline {
+    border: 1.5px solid rgba(26,26,24,0.2); color: var(--ink);
+    padding: 0.5rem 1.2rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 400; text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* PAGE */
+  .page-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 9rem 2rem 6rem;
+  }
+
+  .page-label {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+
+  .page-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem; line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-updated {
+    font-size: 0.85rem; color: var(--warm-gray);
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(26,26,24,0.1);
+  }
+
+  .policy-section { margin-bottom: 2.5rem; }
+
+  .policy-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+
+  .policy-section p { color: #3a3a38; margin-bottom: 0.75rem; }
+
+  .policy-section ul {
+    margin: 0.5rem 0 0.75rem 1.25rem;
+    color: #3a3a38;
+  }
+
+  .policy-section ul li { margin-bottom: 0.4rem; }
+
+  .policy-section a { color: var(--sage-dark); }
+
+  .highlight-box {
+    background: var(--sage-light);
+    border-left: 3px solid var(--sage);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--sage-dark);
+  }
+
+  .warning-box {
+    background: #fff4ee;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: #7a3010;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(26,26,24,0.08);
+    padding: 2.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.85rem; color: var(--warm-gray); text-decoration: none; }
+  .footer-links a:hover { color: var(--ink); }
+  .footer-copy { font-size: 0.8rem; color: var(--warm-gray); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .page-title { font-size: 2rem; }
+    footer { padding: 2rem; flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+
+  /* HAMBURGER */
+  .nav-hamburger { display:none; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:40px; height:40px; background:transparent; border:none; cursor:pointer; padding:4px; border-radius:8px; }
+  .nav-hamburger span { display:block; width:22px; height:2px; background:var(--ink); border-radius:2px; transition:all 0.25s ease; }
+  .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-hamburger { display: flex; }
+    .nav-links { display:none; position:fixed; top:60px; left:0; right:0; background:rgba(247,245,240,0.98); backdrop-filter:blur(16px); flex-direction:column; align-items:stretch; padding:1.25rem 1.5rem 1.75rem; border-bottom:1px solid rgba(26,26,24,0.1); gap:0; z-index:99; box-shadow:0 8px 24px rgba(26,26,24,0.1); }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding:0.75rem 0; border-bottom:1px solid rgba(26,26,24,0.06); font-size:1rem; }
+    .nav-links a:last-child { border-bottom:none; }
+    .nav-links .btn-primary { margin-top:0.75rem; text-align:center; padding:0.75rem; border-radius:100px; }
+    .page-title { font-size: 2rem; }
+    footer { padding: 2rem; flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo"><span class="logo-dot"></span>ThingShare</a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html#how">How it works</a>
+    <a href="thingshare-browse.html">Browse</a>
+    <a href="index.html#lenders">List your things</a>
+    <a href="index.html#founding">Early access</a>
+    <a href="/blog/">Blog</a>
+    <a href="thingshare-login.html" class="btn-outline">Sign in</a>
+    <a href="thingshare-list-item.html" class="btn-primary">Get started</a>
+  </div>
+
+  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleNav()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- CONTENT -->
+<div class="page-wrap">
+  <p class="page-label">Legal</p>
+  <h1 class="page-title">Terms of Service</h1>
+  <p class="page-updated">Last updated: April 15, 2026</p>
+
+  <div class="highlight-box">
+    By using ThingShare, you agree to these Terms of Service. Please read them carefully. These terms govern your use of the ThingShare platform, whether you are listing items or renting them.
+  </div>
+
+  <div class="policy-section">
+    <h2>1. About ThingShare</h2>
+    <p>ThingShare is a peer-to-peer rental marketplace operated as a personal project based in Toronto, Ontario, Canada. We provide the platform that connects item owners ("Owners") with people who want to rent items ("Renters"). ThingShare is not a party to any rental agreement between users — we are the platform that facilitates those agreements.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>2. Eligibility</h2>
+    <p>To use ThingShare, you must:</p>
+    <ul>
+      <li>Be at least 18 years of age</li>
+      <li>Be located in Toronto or the Greater Toronto Area (GTA)</li>
+      <li>Complete our identity verification process</li>
+      <li>Have the legal right to list any items you post on the platform</li>
+    </ul>
+    <p>By creating an account, you confirm that you meet these requirements.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>3. User accounts</h2>
+    <p>You are responsible for maintaining the confidentiality of your account credentials and for all activity that occurs under your account. You agree to notify us immediately at <a href="mailto:hello@thingshare.ca">hello@thingshare.ca</a> if you suspect unauthorized use of your account.</p>
+    <p>We reserve the right to suspend or terminate accounts that violate these Terms.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>4. Listing items (Owners)</h2>
+    <p>As an Owner, you agree that:</p>
+    <ul>
+      <li>You own or have the legal right to rent out any item you list</li>
+      <li>All item descriptions, photos, and pricing are accurate and not misleading</li>
+      <li>You will honour confirmed rental bookings except in genuine emergencies</li>
+      <li>You are responsible for ensuring your item is safe and fit for the purpose described</li>
+      <li>You will not list stolen, counterfeit, illegal, or hazardous items</li>
+    </ul>
+    <p><strong>Prohibited items include but are not limited to:</strong> weapons, illegal substances, items that require a professional licence to operate, and items under active insurance claims.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>5. Renting items (Renters)</h2>
+    <p>As a Renter, you agree that:</p>
+    <ul>
+      <li>You will use rented items only for their intended purpose and as described in the listing</li>
+      <li>You will return items on time and in the same condition they were received</li>
+      <li>You are responsible for any damage caused beyond normal wear and tear</li>
+      <li>You will not sub-rent or lend items to third parties without the Owner's written consent</li>
+    </ul>
+  </div>
+
+  <div class="policy-section">
+    <h2>6. Fees</h2>
+    <p>ThingShare charges a service fee on completed rentals:</p>
+    <ul>
+      <li><strong>Standard members:</strong> 15% of the gross rental amount</li>
+      <li><strong>Founding Listers:</strong> 8% of the gross rental amount, permanently</li>
+    </ul>
+    <p>There is no fee to list an item. Fees are deducted automatically when a rental payment is processed. The fee structure may change for new members in the future, but locked-in rates for Founding Listers will never change.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>7. Payments</h2>
+    <p>Payments on ThingShare are planned to be processed through Stripe, a third-party payment provider. By using our platform, you agree to Stripe's terms of service in addition to ours. Payment details are handled directly by Stripe — ThingShare does not store your card information.</p>
+    <p>Payouts to Owners are released within 24 hours of the item being returned and confirmed by both parties.</p>
+    <div class="warning-box">
+      Payment functionality is currently in development. Full payment processing will be available at launch. The founding lister reservation does not require any payment.
+    </div>
+  </div>
+
+  <div class="policy-section">
+    <h2>8. Security deposits</h2>
+    <p>To protect Owners from damage without exposing ThingShare to uncapped liability, all rentals require a refundable security deposit paid by the Renter at the time of booking.</p>
+    <ul>
+      <li><strong>Deposit amount:</strong> Set by the Owner when listing the item, based on their declared item value. ThingShare recommends 30–50% of the item's replacement value, capped at $500 CAD per rental.</li>
+      <li><strong>How it works:</strong> The deposit is held by ThingShare's payment processor at the time of booking and is not transferred to the Owner.</li>
+      <li><strong>Release:</strong> The deposit is automatically refunded to the Renter within 48 hours of the item being returned and confirmed in good condition by the Owner.</li>
+      <li><strong>Damage claims:</strong> If the Owner reports damage at return, the deposit (or a portion of it) may be retained and transferred to the Owner to offset repair or replacement costs. The Owner must provide photo evidence of damage within 24 hours of return.</li>
+      <li><strong>Disputes:</strong> If the Renter disputes a damage claim, both parties agree to contact ThingShare at <a href="mailto:hello@thingshare.ca">hello@thingshare.ca</a> for mediation. ThingShare's decision is final and binding within the platform.</li>
+    </ul>
+    <p>ThingShare is not an insurer and does not guarantee full compensation for lost or damaged items beyond the deposit amount held. Owners are encouraged to maintain their own insurance for high-value items.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>9. Prohibited conduct</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>Use ThingShare for any unlawful purpose</li>
+      <li>Harass, threaten, or deceive other users</li>
+      <li>Attempt to circumvent our platform by arranging payments outside of ThingShare</li>
+      <li>Post false, misleading, or fraudulent listings</li>
+      <li>Scrape, copy, or misuse data from the platform</li>
+      <li>Attempt to gain unauthorized access to our systems</li>
+    </ul>
+    <p>Violations may result in immediate account suspension and, where applicable, reporting to law enforcement.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>10. Limitation of liability</h2>
+    <p>ThingShare is a marketplace platform. We are not responsible for the actions, listings, or conduct of any user. To the fullest extent permitted by law, ThingShare's total liability for any claim arising out of or related to these Terms or the platform shall not exceed the total fees paid by you to ThingShare in the 3 months preceding the claim.</p>
+    <p>We are not liable for any indirect, incidental, special, or consequential damages, including loss of data, revenue, or profits.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>11. Intellectual property</h2>
+    <p>The ThingShare name, logo, and platform design are the property of ThingShare. You may not use them without our written permission. Content you post (listings, photos, reviews) remains yours — by posting it, you grant ThingShare a non-exclusive licence to display it on the platform.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>12. Changes to these terms</h2>
+    <p>We may update these Terms from time to time. We will notify you of material changes by email and by updating the "Last updated" date above. Continued use of the platform after changes take effect constitutes your acceptance of the revised Terms.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>13. Governing law</h2>
+    <p>These Terms are governed by and construed in accordance with the laws of the Province of Ontario and the federal laws of Canada applicable therein. Any disputes arising from these Terms shall be resolved exclusively in the courts of Ontario.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>14. Contact us</h2>
+    <p>If you have any questions about these Terms of Service, please contact us:</p>
+    <p><strong>ThingShare</strong><br>
+    Toronto, Ontario, Canada<br>
+    <a href="mailto:hello@thingshare.ca">hello@thingshare.ca</a></p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ThingShare</div>
+  <div class="footer-links">
+    <a href="index.html#how">How it works</a>
+    <a href="thingshare-browse.html">Browse items</a>
+    <a href="thingshare-list-item.html">List an item</a>
+    <a href="/blog/">Blog</a>
+    <a href="mailto:hello@thingshare.ca">Contact us</a>
+    <a href="thingshare-privacy.html">Privacy Policy</a>
+    <a href="thingshare-terms.html">Terms of Service</a>
+  </div>
+  <div class="footer-copy">© 2026 ThingShare. All rights reserved.</div>
+</footer>
+
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); width:calc(100% - 3rem); max-width:720px; z-index:9999; background:#1a1a18; color:#ffffff; border-radius:16px; padding:1.25rem 1.5rem; align-items:center; justify-content:space-between; gap:1.5rem; box-shadow:0 8px 40px rgba(26,26,24,0.25); flex-wrap:wrap; animation:slideUp 0.4s ease both;">
+  <div style="flex:1; min-width:220px;">
+    <p style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.85); margin:0;">
+      🍪 We use cookies to keep you signed in and understand how ThingShare is used.
+      See our <a href="thingshare-privacy.html" style="color:#ffffff; text-decoration:underline;">Privacy Policy</a> for details.
+    </p>
+  </div>
+  <div style="display:flex; gap:0.75rem; flex-shrink:0;">
+    <button onclick="declineCookies()" style="background:transparent; color:rgba(255,255,255,0.6); border:1.5px solid rgba(255,255,255,0.2); border-radius:100px; padding:0.5rem 1.1rem; font-size:0.82rem; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s;">Essential only</button>
+    <button onclick="acceptCookies()" style="background:#4a7c59; color:#ffffff; border:none; border-radius:100px; padding:0.5rem 1.25rem; font-size:0.82rem; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:opacity 0.2s;">Accept all</button>
+  </div>
+</div>
+<style>
+  @keyframes slideUp { from { opacity:0; transform:translateX(-50%) translateY(20px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+</style>
+<script>
+  (function() {
+    if (!localStorage.getItem("ts_cookie_consent")) {
+      document.getElementById("cookie-banner").style.display = "flex";
+    }
+  })();
+  function acceptCookies() { localStorage.setItem("ts_cookie_consent","all"); hideBanner(); }
+  function declineCookies() { localStorage.setItem("ts_cookie_consent","essential"); hideBanner(); }
+  function hideBanner() {
+    var b = document.getElementById("cookie-banner");
+    b.style.opacity = "0"; b.style.transition = "opacity 0.3s";
+    setTimeout(function(){ b.style.display = "none"; }, 300);
+  }
+</script>
+
+
+<script>
+  function toggleNav() {
+    document.getElementById('nav-links').classList.toggle('open');
+    document.getElementById('nav-hamburger').classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!document.querySelector('nav').contains(e.target)) {
+      document.getElementById('nav-links').classList.remove('open');
+      document.getElementById('nav-hamburger').classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

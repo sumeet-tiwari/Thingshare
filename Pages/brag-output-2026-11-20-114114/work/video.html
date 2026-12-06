@@ -1,0 +1,280 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="globals.css">
+<style>
+  html, body { width:1080px; height:1920px; overflow:hidden; margin:0; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+  .layer { position:absolute; inset:0; display:none; }
+  .navy { background:linear-gradient(160deg, var(--hero-bg), var(--hero-bg-deep)); }
+  .big { position:absolute; left:80px; right:80px; font-weight:800; letter-spacing:-0.02em; line-height:1.08; }
+  .word { display:inline-block; }
+  .ccard { position:absolute; width:380px; height:240px; border-radius:26px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .ccard::after { content:''; position:absolute; left:34px; top:80px; width:64px; height:48px; border-radius:9px; background:linear-gradient(135deg,#F4D58D,#C9A04A); }
+  .caption { position:absolute; left:80px; right:80px; top:250px; font-size:62px; font-weight:800; letter-spacing:-0.02em; line-height:1.1; color:var(--ink); }
+  .caption em { font-style:normal; color:var(--purple-deep); }
+  #phone { position:absolute; left:110px; top:470px; width:860px; height:1080px; border-radius:84px; background:#14122A; padding:16px; box-shadow:0 40px 90px rgba(26,24,54,.28); }
+  #screen { width:828px; height:1048px; border-radius:70px; overflow:hidden; background:var(--bg); position:relative; }
+  #ui { width:376px; transform:scale(2.2); transform-origin:0 0; position:absolute; left:0; top:0; }
+  #uiInner { padding:0 20px; }
+  .topbar { position:relative; margin:0 -20px; padding:22px 20px 12px; }
+  .avatar { width:36px; height:36px; border-radius:50%; background:var(--purple-soft); color:var(--purple-deep); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .page-subtitle { color:var(--text-muted); font-size:13px; margin:0 0 14px; line-height:1.4; }
+  .typed-caret { display:inline-block; width:1.5px; height:18px; background:var(--purple); vertical-align:-3px; margin-left:1px; }
+  .fake-input { font-size:16px; padding:11px 13px; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:10px; min-height:44px; }
+  .fake-input.ph { color:#A9A8BD; }
+  .tap { position:absolute; width:46px; height:46px; border-radius:50%; background:rgba(108,92,231,.25); border:2px solid rgba(108,92,231,.6); pointer-events:none; }
+  .section-header { display:flex; align-items:baseline; justify-content:space-between; }
+  .section-header h2 { font-size:18px; }
+  .section-header .count { font-size:13px; color:var(--text-muted); }
+</style></head>
+<body>
+<div id="stage">
+
+  <!-- 1 Hook -->
+  <div class="layer navy" id="s1">
+    <div class="big" id="h1a" style="top:330px; font-size:118px; color:#fff;">
+      <span class="word">Buying</span> <span class="word">a</span> <span class="word">new</span> <span class="word" style="color:var(--gold)">laptop?</span>
+    </div>
+    <div class="big" id="h1b" style="top:640px; font-size:82px; color:var(--hero-label);">Which card do you&nbsp;tap?</div>
+    <div class="ccard" id="c1" style="background:linear-gradient(135deg,#6C5CE7,#4834D4)"></div>
+    <div class="ccard" id="c2" style="background:linear-gradient(135deg,#E8A33D,#A86B12)"></div>
+    <div class="ccard" id="c3" style="background:linear-gradient(135deg,#2E2B55,#4B4785); border:2px solid #5B57A0"></div>
+  </div>
+
+  <!-- 2 Reveal -->
+  <div class="layer" id="s2">
+    <img src="logo.png" id="logo2" style="position:absolute; left:390px; top:400px; width:300px; height:300px; border-radius:66px;">
+    <div id="name2" style="position:absolute; left:0; right:0; top:760px; text-align:center; font-size:120px; font-weight:800; letter-spacing:-0.03em; color:var(--ink);">TapNorth</div>
+    <div id="pill2" style="position:absolute; left:0; right:0; top:930px; text-align:center;">
+      <span class="badge" style="font-size:40px; padding:12px 30px; letter-spacing:.06em;">New · Deals</span>
+    </div>
+    <div id="sub2" style="position:absolute; left:110px; right:110px; top:1070px; text-align:center; font-size:54px; line-height:1.25; color:var(--ink); font-weight:600;">
+      Hand-checked Canadian deals, matched to the cards you carry.
+    </div>
+  </div>
+
+  <!-- 3–5 Phone -->
+  <div class="layer" id="sP">
+    <div class="caption" id="capA">Type what you're <em>buying.</em></div>
+    <div class="caption" id="capB">Get the deal, and the <em>card to pay with.</em></div>
+    <div class="caption" id="capC">Hand-checked, with the source and <em>when it ends.</em></div>
+    <div id="phone"><div id="screen">
+      <div id="ui"><div id="uiInner">
+        <div class="topbar">
+          <div class="brand"><img class="brand-icon-img" src="logo.png" width="34" height="34"><span class="brand-name">TapNorth</span></div>
+          <div class="avatar">AB</div>
+        </div>
+
+        <div id="partA">
+          <h1 style="font-size:22px; margin-bottom:2px;">Deals</h1>
+          <p class="page-subtitle">Hand-checked Canadian deals, matched to the cards you carry.</p>
+          <div class="panel">
+            <div class="field-row">
+              <label>What are you buying?</label>
+              <div class="fake-input" id="q"></div>
+            </div>
+            <div class="field-row">
+              <label>Price you expect to pay (optional, CAD)</label>
+              <div class="fake-input ph" style="white-space:nowrap; overflow:hidden;">Uses each shop's reference price if blank</div>
+            </div>
+            <button id="btn" type="button">Find deals</button>
+            <p class="hint" style="margin-top:10px;">Never type a card number here.</p>
+          </div>
+          <p class="hint" id="readAs" style="margin-bottom:20px;">Read as: <strong>Electronics</strong></p>
+          <section class="deal-list" id="list1">
+            <div class="section-header"><h2>Best deals with your cards</h2><span class="count">Top 3</span></div>
+            <div class="deal-card" id="dc1">
+              <div class="deal-card-head">
+                <div class="deal-card-title">Best Buy: Lenovo IdeaPad Slim 3 Laptop</div>
+                <div class="deal-card-saving"><div class="label">You save</div><div class="amount" id="amt1">$613.07 CAD</div></div>
+              </div>
+              <div class="deal-card-meta">
+                <span class="chip" id="chip1">Pay with American Express® Aeroplan® Reserve Card</span>
+                <span>$700.04 after discount</span>
+              </div>
+              <div class="deal-card-footer" id="foot1" style="position:relative;"><span id="hl1" style="position:absolute; left:-8px; right:-8px; top:4px; bottom:-6px; border-radius:10px; background:var(--purple-soft); border:1.5px solid var(--purple); opacity:0;"></span><span style="position:relative;"><a>dailyhive.com</a> · checked Nov 20, 2026 · <strong id="ends1">ends Nov 27, 2026</strong></span></div>
+            </div>
+          </section>
+        </div>
+
+        <div id="partB" style="position:absolute; left:20px; right:20px; top:72px;">
+          <section class="deal-list">
+            <div class="section-header" style="justify-content:flex-start;"><h2>If you could wait<span class="badge">Estimate</span></h2></div>
+            <p class="hint" style="margin:-4px 0 12px 0;">Cards you don't have yet that could save more on this purchase in their first year. Approval isn't guaranteed and applying takes time.</p>
+            <div class="deal-card estimate" id="dc2">
+              <div class="deal-card-head">
+                <div class="deal-card-title">Best Buy: Lenovo ThinkPad E14 Gen 7 Copilot+ PC</div>
+                <div class="deal-card-saving"><div class="label">You could save</div><div class="amount" id="amt2">$1,029.63 CAD</div><div class="note" id="note2">$73.47 more</div></div>
+              </div>
+              <div class="deal-card-meta">
+                <span class="chip">Pay with Tangerine Money-Back Credit Card</span>
+                <span>$1,930.01 after discount</span>
+              </div>
+              <div class="deal-breakdown">
+                <div class="bd"><div class="label">Discount</div><div class="value">$919.98</div></div>
+                <div class="bd"><div class="label">Rewards</div><div class="value">$9.65</div></div>
+                <div class="bd"><div class="label">Welcome bonus</div><div class="value">$100.00</div></div>
+                <div class="bd"><div class="label">Annual fee</div><div class="value">$0.00</div></div>
+              </div>
+              <ul class="deal-caveats"><li>Estimate, not a guarantee. Subject to approval.</li><li>Welcome bonus needs CAD 1000 spend within 60 days.</li></ul>
+              <div class="deal-card-footer"><a>bestbuy.ca</a> · checked Nov 4, 2026 · ends Nov 11, 2026<br>Bonus: <a>tangerine.ca</a> · checked Nov 3, 2026</div>
+            </div>
+          </section>
+        </div>
+      </div></div>
+      <div class="tap" id="tap"></div>
+    </div></div>
+  </div>
+
+  <!-- 6 Trust -->
+  <div class="layer navy" id="s6">
+    <div class="big" id="t1" style="top:700px; font-size:104px; color:#fff;">No card numbers.</div>
+    <div class="big" id="t2" style="top:850px; font-size:104px; color:var(--gold);">No bank login.</div>
+  </div>
+
+  <!-- 7 Outro -->
+  <div class="layer" id="s7">
+    <img src="logo.png" id="logo7" style="position:absolute; left:420px; top:520px; width:240px; height:240px; border-radius:54px;">
+    <div id="name7" style="position:absolute; left:0; right:0; top:800px; text-align:center; font-size:110px; font-weight:800; letter-spacing:-0.03em; color:var(--ink);">TapNorth</div>
+    <div id="tag7" style="position:absolute; left:0; right:0; top:960px; text-align:center; font-size:64px; font-weight:700; color:var(--purple-deep);">Know which card to tap.</div>
+    <div id="url7" style="position:absolute; left:0; right:0; top:1100px; text-align:center;"><span style="display:inline-block; font-size:48px; font-weight:700; color:#fff; background:var(--purple); padding:20px 48px; border-radius:24px;">tapnorth.ca</span></div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+const backOut = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); };
+function show(id, on) { $(id).style.display = on ? 'block' : 'none'; }
+// Fade+rise in from `a` over `d` seconds, and out from `o` over `od`.
+function inOut(el, t, a, d=0.3, o=1e9, od=0.2, rise=40) {
+  const pi = easeOut(prog(t, a, a + d));
+  const po = prog(t, o, o + od);
+  el.style.opacity = pi * (1 - po);
+  el.style.transform = `translateY(${(1 - pi) * rise - po * 20}px)`;
+}
+function money(n) { return '$' + n.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' CAD'; }
+
+window.render = function (t) {
+  // Scene visibility (cuts on the 0.5s beat grid)
+  show('s1', t < 3.0);
+  show('s2', t >= 3.0 && t < 6.5);
+  show('sP', t >= 6.5 && t < 16.0);
+  show('s6', t >= 16.0 && t < 18.0);
+  show('s7', t >= 18.0);
+
+  // 1 Hook
+  if (t < 3.0) {
+    [...document.querySelectorAll('#h1a .word')].forEach((w, i) => {
+      const p = backOut(prog(t, 0.0 + i * 0.25, 0.3 + i * 0.25));
+      w.style.opacity = clamp(p * 1.5); w.style.transform = `translateY(${(1 - p) * 60}px) scale(${0.85 + 0.15 * p})`;
+    });
+    inOut($('h1b'), t, 1.5, 0.3, 2.75, 0.25);
+    $('h1a').style.opacity = 1 - prog(t, 2.75, 3.0);
+    // Three cards fan out, then shuffle on the beat
+    const fan = easeOut(prog(t, 0.5, 1.0));
+    const sh = t - 1.5;
+    ['c1','c2','c3'].forEach((id, i) => {
+      const base = (i - 1);
+      let x = 350 + base * 230 * fan, y = 1080 + Math.abs(base) * 30 * fan, r = base * 12 * fan;
+      if (sh > 0) {
+        const beat = Math.floor(sh / 0.5), f = easeInOut((sh % 0.5) / 0.5);
+        const order = [[0,1,2],[2,0,1],[1,2,0],[0,1,2]];
+        const from = order[beat % 3].indexOf(i) - 1, to = order[(beat + 1) % 3].indexOf(i) - 1;
+        const pos = from + (to - from) * f;
+        x = 350 + pos * 230; y = 1080 + Math.abs(pos) * 30 - Math.sin(f * Math.PI) * 60 * (i === 1 ? 1 : 0.4); r = pos * 12;
+      }
+      const el = $(id);
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.transform = `rotate(${r}deg)`;
+      el.style.zIndex = i === 1 ? 3 : 2;
+      el.style.opacity = clamp(prog(t, 0.4, 0.7)) * (1 - prog(t, 2.75, 3.0));
+    });
+  }
+
+  // 2 Reveal
+  if (t >= 3.0 && t < 6.5) {
+    const p = backOut(prog(t, 3.0, 3.35));
+    $('logo2').style.transform = `scale(${0.4 + 0.6 * p})`; $('logo2').style.opacity = clamp(prog(t, 3.0, 3.15));
+    inOut($('name2'), t, 3.25, 0.3, 6.25, 0.25);
+    inOut($('pill2'), t, 3.5, 0.3, 6.25, 0.25);
+    inOut($('sub2'), t, 3.75, 0.35, 6.25, 0.25);
+    $('logo2').style.opacity = Math.min(+$('logo2').style.opacity, 1 - prog(t, 6.25, 6.5));
+  }
+
+  // 3–5 Phone
+  if (t >= 6.5 && t < 16.0) {
+    const pin = easeOut(prog(t, 6.5, 7.0)), pout = easeInOut(prog(t, 15.7, 16.0));
+    $('phone').style.transform = `translateY(${(1 - pin) * 500 + pout * 700}px)`;
+    $('phone').style.opacity = pin * (1 - pout);
+    inOut($('capA'), t, 6.6, 0.3, 9.25, 0.2);
+    inOut($('capB'), t, 9.5, 0.3, 12.75, 0.2);
+    inOut($('capC'), t, 13.0, 0.3, 15.6, 0.2);
+
+    // Typing "laptop" on 16ths from 7.0
+    const word = 'laptop', n = clamp(Math.floor((t - 7.0) / 0.125) + 1, 0, word.length);
+    const caretOn = t < 8.0 && (Math.floor(t * 4) % 2 === 0 || n < word.length);
+    $('q').innerHTML = (t < 7.0 ? '' : word.slice(0, n)) + (t >= 6.9 && caretOn ? '<span class="typed-caret"></span>' : '');
+    // Button press at 8.0
+    const press = prog(t, 8.0, 8.15) * (1 - prog(t, 8.15, 8.35));
+    $('btn').style.transform = `scale(${1 - 0.06 * press})`;
+    $('btn').textContent = (t >= 8.0 && t < 8.5) ? 'Searching...' : 'Find deals';
+    $('btn').style.background = press > 0 ? 'var(--purple-deep)' : '';
+    const tap = $('tap'), tp = prog(t, 7.85, 8.35);
+    tap.style.display = (tp > 0 && tp < 1) ? 'block' : 'none';
+    { const b = $('btn').getBoundingClientRect(), ph = $('phone').getBoundingClientRect();
+      tap.style.left = (b.left - ph.left + b.width / 2 - 23) + 'px'; tap.style.top = (b.top - ph.top + b.height / 2 - 23) + 'px'; }
+    tap.style.transform = `scale(${0.6 + tp * 1.6})`; tap.style.opacity = 1 - tp;
+
+    inOut($('readAs'), t, 8.5, 0.25, 1e9, 0, 12);
+    // Scroll the content so the result sits under the caption
+    const scroll = easeInOut(prog(t, 9.5, 10.0)) * 240;
+    $('partA').style.transform = `translateY(${-scroll}px)`;
+    inOut($('list1'), t, 10.0, 0.35, 1e9, 0, 60);
+    const c = easeOut(prog(t, 10.0, 10.8));
+    $('amt1').textContent = money(Math.round(613.07 * c * 100) / 100);
+    const chipP = backOut(prog(t, 11.0, 11.3));
+    $('chip1').style.transform = `scale(${0.7 + 0.3 * chipP})`; $('chip1').style.opacity = clamp(chipP * 2);
+    $('chip1').style.transformOrigin = 'left center';
+    // Scene 5: scroll a little further and spotlight the source + end date line
+    const scroll2 = easeInOut(prog(t, 13.0, 13.5)) * 60;
+    $('partA').style.transform = `translateY(${-scroll - scroll2}px)`;
+    const hl = backOut(prog(t, 13.5, 13.85));
+    $('hl1').style.opacity = clamp(hl * 1.5);
+    $('hl1').style.transform = `scale(${0.9 + 0.1 * hl})`;
+    $('ends1').style.color = t >= 13.5 ? 'var(--purple-deep)' : '';
+    // Dim everything else in the card so the eye goes to the footer
+    const dim = 1 - 0.55 * easeOut(prog(t, 13.5, 13.85));
+    ['readAs'].forEach((id) => { $(id).style.opacity = Math.min(+$(id).style.opacity || 1, dim); });
+    document.querySelectorAll('#dc1 .deal-card-head, #dc1 .deal-card-meta, #list1 .section-header, #partA .panel').forEach((el) => { el.style.opacity = dim; });
+    $('partB').style.display = 'none';
+    const c2 = easeOut(prog(t, 13.5, 14.0));
+    $('amt2').textContent = money(Math.round(1029.63 * c2 * 100) / 100);
+    $('note2').style.opacity = prog(t, 14.0, 14.2);
+    [...document.querySelectorAll('.bd')].forEach((el, i) => {
+      const p = backOut(prog(t, 14.0 + i * 0.25, 14.3 + i * 0.25));
+      el.style.opacity = clamp(p * 1.5); el.style.transform = `scale(${0.8 + 0.2 * p})`;
+    });
+  }
+
+  // 6 Trust
+  if (t >= 16.0 && t < 18.0) {
+    inOut($('t1'), t, 16.25, 0.3, 17.75, 0.25, 50);
+    inOut($('t2'), t, 16.75, 0.3, 17.75, 0.25, 50);
+  }
+
+  // 7 Outro
+  if (t >= 18.0) {
+    const p = backOut(prog(t, 18.0, 18.35));
+    $('logo7').style.transform = `scale(${0.4 + 0.6 * p})`; $('logo7').style.opacity = clamp(prog(t, 18.0, 18.15));
+    inOut($('name7'), t, 18.15, 0.3);
+    inOut($('tag7'), t, 18.3, 0.3);
+    inOut($('url7'), t, 18.5, 0.3);
+  }
+};
+window.render(0);
+</script>
+</body></html>

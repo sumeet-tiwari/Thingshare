@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | ThingShare</title>
+<meta name="description" content="How ThingShare collects, uses, and protects your personal information when you use our peer-to-peer rental marketplace.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thingshare.ca/thingshare-privacy.html">
+
+<meta property="og:site_name" content="ThingShare">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="Privacy Policy — ThingShare">
+<meta property="og:description" content="How ThingShare collects, uses, and protects your personal information.">
+<meta property="og:url" content="https://thingshare.ca/thingshare-privacy.html">
+
+<meta name="theme-color" content="#4a7c59">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --paper: #f7f5f0;
+    --cream: #ede9e0;
+    --sage: #4a7c59;
+    --sage-light: #d4e8da;
+    --sage-dark: #2f5239;
+    --warm-gray: #8a8780;
+    --accent: #e8611a;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(26,26,24,0.08);
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .logo-dot { width: 8px; height: 8px; background: var(--sage); border-radius: 50%; display: inline-block; }
+
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 0.9rem; font-weight: 400; color: var(--warm-gray); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  .btn-primary {
+    background: var(--ink); color: var(--white);
+    padding: 0.55rem 1.25rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 500; text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-outline {
+    border: 1.5px solid rgba(26,26,24,0.2); color: var(--ink);
+    padding: 0.5rem 1.2rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 400; text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* PAGE */
+  .page-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 9rem 2rem 6rem;
+  }
+
+  .page-label {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+
+  .page-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem; line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-updated {
+    font-size: 0.85rem; color: var(--warm-gray);
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(26,26,24,0.1);
+  }
+
+  .policy-section { margin-bottom: 2.5rem; }
+
+  .policy-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+
+  .policy-section p { color: #3a3a38; margin-bottom: 0.75rem; }
+
+  .policy-section ul {
+    margin: 0.5rem 0 0.75rem 1.25rem;
+    color: #3a3a38;
+  }
+
+  .policy-section ul li { margin-bottom: 0.4rem; }
+
+  .policy-section a { color: var(--sage-dark); }
+
+  .highlight-box {
+    background: var(--sage-light);
+    border-left: 3px solid var(--sage);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--sage-dark);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(26,26,24,0.08);
+    padding: 2.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.85rem; color: var(--warm-gray); text-decoration: none; }
+  .footer-links a:hover { color: var(--ink); }
+  .footer-copy { font-size: 0.8rem; color: var(--warm-gray); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .page-title { font-size: 2rem; }
+    footer { padding: 2rem; flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+
+  /* HAMBURGER */
+  .nav-hamburger { display:none; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:40px; height:40px; background:transparent; border:none; cursor:pointer; padding:4px; border-radius:8px; }
+  .nav-hamburger span { display:block; width:22px; height:2px; background:var(--ink); border-radius:2px; transition:all 0.25s ease; }
+  .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-hamburger { display: flex; }
+    .nav-links { display:none; position:fixed; top:60px; left:0; right:0; background:rgba(247,245,240,0.98); backdrop-filter:blur(16px); flex-direction:column; align-items:stretch; padding:1.25rem 1.5rem 1.75rem; border-bottom:1px solid rgba(26,26,24,0.1); gap:0; z-index:99; box-shadow:0 8px 24px rgba(26,26,24,0.1); }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding:0.75rem 0; border-bottom:1px solid rgba(26,26,24,0.06); font-size:1rem; }
+    .nav-links a:last-child { border-bottom:none; }
+    .nav-links .btn-primary { margin-top:0.75rem; text-align:center; padding:0.75rem; border-radius:100px; }
+    .page-title { font-size: 2rem; }
+    footer { padding: 2rem; flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo"><span class="logo-dot"></span>ThingShare</a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html#how">How it works</a>
+    <a href="thingshare-browse.html">Browse</a>
+    <a href="index.html#lenders">List your things</a>
+    <a href="index.html#founding">Early access</a>
+    <a href="/blog/">Blog</a>
+    <a href="thingshare-login.html" class="btn-outline">Sign in</a>
+    <a href="thingshare-list-item.html" class="btn-primary">Get started</a>
+  </div>
+
+  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleNav()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- CONTENT -->
+<div class="page-wrap">
+  <p class="page-label">Legal</p>
+  <h1 class="page-title">Privacy Policy</h1>
+  <p class="page-updated">Last updated: April 15, 2026</p>
+
+  <div class="highlight-box">
+    This policy explains how ThingShare collects, uses, and protects your personal information in accordance with Canada's Personal Information Protection and Electronic Documents Act (PIPEDA) and applicable Ontario privacy law.
+  </div>
+
+  <div class="policy-section">
+    <h2>1. Who we are</h2>
+    <p>ThingShare is a peer-to-peer rental marketplace operated as a personal project based in Toronto, Ontario, Canada. We connect people who have items to lend with people who need them temporarily.</p>
+    <p>You can reach us at: <a href="mailto:hello@thingshare.ca">hello@thingshare.ca</a></p>
+  </div>
+
+  <div class="policy-section">
+    <h2>2. Information we collect</h2>
+    <p>We collect information in two ways — what you give us directly, and what we collect automatically.</p>
+    <p><strong>Information you provide:</strong></p>
+    <ul>
+      <li>Your name and email address when you reserve a founding lister spot or create an account</li>
+      <li>Your item listings, including descriptions, photos, and pricing</li>
+      <li>Messages sent between users through our platform</li>
+      <li>Identity verification documents (when required at account creation)</li>
+      <li>Payment information — processed securely by our payment provider; we do not store card details directly</li>
+    </ul>
+    <p><strong>Information collected automatically:</strong></p>
+    <ul>
+      <li>Browser type, device, and operating system</li>
+      <li>Pages visited and time spent on the site</li>
+      <li>General location (city/region level, not precise GPS)</li>
+      <li>Cookies and similar tracking technologies (see Section 6)</li>
+    </ul>
+  </div>
+
+  <div class="policy-section">
+    <h2>3. How we use your information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li>Operate the ThingShare platform and facilitate rentals between users</li>
+      <li>Send you updates about your account, bookings, and the platform launch</li>
+      <li>Process payments and payouts (via Stripe, our planned payment processor)</li>
+      <li>Verify user identities to maintain a safe community</li>
+      <li>Improve our service through usage analytics</li>
+      <li>Respond to your questions or support requests</li>
+      <li>Comply with legal obligations</li>
+    </ul>
+    <p>We do not sell your personal information to third parties.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>4. Sharing your information</h2>
+    <p>We only share your information in limited circumstances:</p>
+    <ul>
+      <li><strong>With other users:</strong> Your public profile, listing details, and reviews are visible to other ThingShare users. Your contact details are shared only when a rental is confirmed.</li>
+      <li><strong>With service providers:</strong> We work with trusted third parties to operate our platform, including Stripe for payment processing. These providers are contractually required to protect your data.</li>
+      <li><strong>For legal compliance:</strong> We may disclose information if required by law, court order, or to protect the rights and safety of our users.</li>
+    </ul>
+  </div>
+
+  <div class="policy-section">
+    <h2>5. Data retention</h2>
+    <p>We retain your personal information for as long as your account is active or as needed to provide services. If you close your account, we will delete or anonymize your data within 90 days, except where we are legally required to retain it (for example, transaction records for tax purposes).</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>6. Cookies</h2>
+    <p>We use cookies to keep you signed in, remember your preferences, and understand how people use our site. You can disable cookies in your browser settings, though some features may not work properly as a result.</p>
+    <p>We do not use third-party advertising cookies.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>7. Your rights under PIPEDA</h2>
+    <p>As a Canadian resident, you have the right to:</p>
+    <ul>
+      <li>Know what personal information we hold about you</li>
+      <li>Request a copy of your data</li>
+      <li>Correct inaccurate information</li>
+      <li>Withdraw consent for non-essential uses of your data</li>
+      <li>Request deletion of your account and associated data</li>
+    </ul>
+    <p>To exercise any of these rights, email us at <a href="mailto:hello@thingshare.ca">hello@thingshare.ca</a>. We will respond within 30 days.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>8. Security</h2>
+    <p>We take reasonable steps to protect your information from unauthorized access, including using encrypted connections (HTTPS) across the platform. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>9. Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page and, where appropriate, notify you by email. Continued use of ThingShare after changes are posted constitutes your acceptance of the updated policy.</p>
+  </div>
+
+  <div class="policy-section">
+    <h2>10. Contact us</h2>
+    <p>If you have any questions or concerns about this Privacy Policy or how your data is handled, please contact us:</p>
+    <p><strong>ThingShare</strong><br>
+    Toronto, Ontario, Canada<br>
+    <a href="mailto:hello@thingshare.ca">hello@thingshare.ca</a></p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ThingShare</div>
+  <div class="footer-links">
+    <a href="index.html#how">How it works</a>
+    <a href="thingshare-browse.html">Browse items</a>
+    <a href="thingshare-list-item.html">List an item</a>
+    <a href="/blog/">Blog</a>
+    <a href="mailto:hello@thingshare.ca">Contact us</a>
+    <a href="thingshare-privacy.html">Privacy Policy</a>
+    <a href="thingshare-terms.html">Terms of Service</a>
+  </div>
+  <div class="footer-copy">© 2026 ThingShare. All rights reserved.</div>
+</footer>
+
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner" style="display:none; position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); width:calc(100% - 3rem); max-width:720px; z-index:9999; background:#1a1a18; color:#ffffff; border-radius:16px; padding:1.25rem 1.5rem; align-items:center; justify-content:space-between; gap:1.5rem; box-shadow:0 8px 40px rgba(26,26,24,0.25); flex-wrap:wrap; animation:slideUp 0.4s ease both;">
+  <div style="flex:1; min-width:220px;">
+    <p style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.85); margin:0;">
+      🍪 We use cookies to keep you signed in and understand how ThingShare is used.
+      See our <a href="thingshare-privacy.html" style="color:#ffffff; text-decoration:underline;">Privacy Policy</a> for details.
+    </p>
+  </div>
+  <div style="display:flex; gap:0.75rem; flex-shrink:0;">
+    <button onclick="declineCookies()" style="background:transparent; color:rgba(255,255,255,0.6); border:1.5px solid rgba(255,255,255,0.2); border-radius:100px; padding:0.5rem 1.1rem; font-size:0.82rem; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s;">Essential only</button>
+    <button onclick="acceptCookies()" style="background:#4a7c59; color:#ffffff; border:none; border-radius:100px; padding:0.5rem 1.25rem; font-size:0.82rem; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:opacity 0.2s;">Accept all</button>
+  </div>
+</div>
+<style>
+  @keyframes slideUp { from { opacity:0; transform:translateX(-50%) translateY(20px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+</style>
+<script>
+  (function() {
+    if (!localStorage.getItem("ts_cookie_consent")) {
+      document.getElementById("cookie-banner").style.display = "flex";
+    }
+  })();
+  function acceptCookies() { localStorage.setItem("ts_cookie_consent","all"); hideBanner(); }
+  function declineCookies() { localStorage.setItem("ts_cookie_consent","essential"); hideBanner(); }
+  function hideBanner() {
+    var b = document.getElementById("cookie-banner");
+    b.style.opacity = "0"; b.style.transition = "opacity 0.3s";
+    setTimeout(function(){ b.style.display = "none"; }, 300);
+  }
+</script>
+
+
+<script>
+  function toggleNav() {
+    document.getElementById('nav-links').classList.toggle('open');
+    document.getElementById('nav-hamburger').classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!document.querySelector('nav').contains(e.target)) {
+      document.getElementById('nav-links').classList.remove('open');
+      document.getElementById('nav-hamburger').classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
