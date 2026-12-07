@@ -33,13 +33,24 @@ build/
 .nuxt/
 .turbo/
 
-# Local tool output folders (brag.ai, etc.) — not meant for the live site
+# Local tool output folders (brag.ai, archify, etc.) — not meant for the live site
 brag-output/
 brag-output-*/
 Pages/brag-output/
 Pages/brag-output-*/
 **/brag-output/
 **/brag-output-*/
+.archify/
+**/.archify/
+Pages/.archify/
+
+# TapNorth / tapsmart content leaking into ThingShare Pages folder
+Pages/TapNorth-*
+Pages/TapNorth-*.md
+Pages/tapnorth-*
+Pages/tapnorth-*.md
+Pages/tapsmart-*
+Pages/TAPNORTH*
 
 # OS cruft
 Thumbs.db
