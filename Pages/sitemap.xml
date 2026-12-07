@@ -82,4 +82,11 @@
     individual item listings), append one <url> entry per page below.
   -->
 
+  <url>
+    <loc>https://thingshare.ca/blog/rent-camera-toronto-guide.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>
