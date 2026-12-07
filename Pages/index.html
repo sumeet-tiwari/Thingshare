@@ -85,6 +85,64 @@
   }
 }
 </script>
+
+<!-- Structured data: FAQPage (wins "People Also Ask" slots in search results) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is ThingShare free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, listing is free. We only take a small service fee when a rental is successfully completed. Browsing listings and creating an account cost nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the deposit work on ThingShare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every renter leaves a refundable deposit before picking up your item. ThingShare holds the deposit until the rental is returned in the same condition, then releases it back to the renter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my item is damaged during a rental?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "File a claim within 48 hours of the rental ending. ThingShare mediates between you and the renter and applies the held deposit toward repair or replacement based on the agreed listing condition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How and when do I get paid for my rentals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Earnings are deposited directly to your bank account within 24 hours of a successfully completed rental. There are no monthly minimums or payout schedules to wait for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does pickup and drop-off work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You and the renter agree on a time and location when the booking is confirmed. Most ThingShare pickups happen at the lister's home or a nearby public meeting point. No office drop-offs or storage locker required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does ThingShare operate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ThingShare is focused on the Greater Toronto Area, including Toronto, Mississauga, Brampton, Markham, Vaughan, and surrounding communities. We're expanding across Ontario and Canada over time."
+      }
+    }
+  ]
+}
+</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 

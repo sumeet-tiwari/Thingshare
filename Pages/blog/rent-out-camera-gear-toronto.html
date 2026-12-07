@@ -77,6 +77,31 @@
   ]
 }
 </script>
+
+<!-- FAQPage schema for the on-page FAQ section -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How much can I realistically earn renting out my camera in Toronto?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A single prosumer body and one lens, rented 6 to 10 days a month, typically earns $400 to $700 in gross rental income in Toronto, with net around 85 to 92% depending on whether you're on the standard or Founding Lister fee. A fuller kit can net $800 to $1,200 a month." } },
+    { "@type": "Question", "name": "What's the deposit, and who holds it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Every renter leaves a refundable deposit before pickup. ThingShare holds the deposit and releases it back to the renter once the gear is returned in the same condition. If there's damage, the deposit is applied toward repair based on the listing condition photos." } },
+    { "@type": "Question", "name": "What happens if my camera comes back broken or doesn't come back at all?",
+      "acceptedAnswer": { "@type": "Answer", "text": "File a damage or non-return claim within 48 hours of the rental ending. ThingShare mediates between you and the renter and applies the held deposit toward repair or replacement. For non-returns, we pursue the renter directly using verified ID on file." } },
+    { "@type": "Question", "name": "Do I need my own camera insurance to list?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not required. The deposit plus ThingShare's claims process covers most damage scenarios. Many pro shooters still carry a separate rider on their home policy for high-value kits." } },
+    { "@type": "Question", "name": "How do I set a daily rate my gear will actually book at?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Start at 3% of replacement cost per day and adjust based on how fast you book. Camera rental houses in Toronto typically charge 4 to 6% of replacement for pro gear; peer-to-peer platforms like ThingShare price around 3 to 4% because pickup is less convenient than a storefront." } },
+    { "@type": "Question", "name": "Can I block off dates I need my camera myself?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, you control your availability calendar. Block dates for your own shoots, trips, or whenever you need the gear." } },
+    { "@type": "Question", "name": "Do I need to meet the renter in person?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, for high-value camera gear, in-person pickup is the norm. You verify the renter's ID, walk them through any quirks of the gear, and both of you sign off on a short condition report." } }
+  ]
+}
+</script>
+
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -145,6 +170,10 @@
   .article strong { color: var(--ink); font-weight: 500; }
   .callout { background: var(--sage-light); border-left: 3px solid var(--sage); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin: 1.5rem 0; color: var(--sage-dark); font-size: 0.95rem; }
   .callout p { color: var(--sage-dark); margin: 0; }
+  .faq { margin: 1.5rem 0 2rem; }
+  .faq h3 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--ink); margin: 1.5rem 0 0.4rem; font-weight: 400; }
+  .faq h3:first-of-type { margin-top: 0.5rem; }
+  .faq p { color: #3a3a38; margin: 0 0 0.75rem; }
   .table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
   .article table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--white); border-radius: 12px; overflow: hidden; }
   .article th, .article td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid rgba(26,26,24,0.07); }
@@ -245,6 +274,42 @@
 
 <h2>What you keep</h2>
 <p>Listing is free. ThingShare takes a 15% service fee on completed rentals, and Founding Listers keep a permanent 8% rate. Payouts are released within 24 hours of the item being returned and confirmed.</p>
+
+<h2>Real earnings math for Toronto camera gear</h2>
+<p>Here's what listing three common setups looks like in dollars, based on the 3 to 5% of replacement cost rule and typical Toronto demand:</p>
+<ul>
+  <li><strong>Sony A7 III body (replacement ~$2,200):</strong> listed at $65/day. 8 rental days/month = $520. After the 8% Founding Lister fee, you keep roughly $478/month.</li>
+  <li><strong>Canon 24-70mm f/2.8 II (replacement ~$2,400):</strong> listed at $75/day. 6 rental days/month = $450. You keep about $414 after fees.</li>
+  <li><strong>DJI Ronin-S gimbal (replacement ~$700):</strong> listed at $35/day. 5 rental days/month = $175. You keep roughly $161.</li>
+</ul>
+<p>Combined, a photographer with a body, one fast zoom and a gimbal can net around $1,050 a month in Toronto, mostly on weekends when their gear would otherwise sit idle. The GTA has a thick base of wedding shooters, content creators, students at TMU and George Brown, and indie filmmakers — all of whom hit demand spikes the main rental houses in Liberty Village and Leslieville can't always cover on short notice.</p>
+
+<h2>Where demand is strongest in the GTA</h2>
+<p>If you live in Toronto proper, Mississauga, Brampton, Markham, or North York, you're in the densest renter catchment. Pickup within a 15-minute drive is a strong selling point — shooters book last-minute for weekend gigs and often can't afford to drive across the city. Listers in the suburbs sometimes offer meet-ups at a TTC or GO station, which opens them to a wider pool. Being responsive to booking requests within an hour is the single biggest factor in whether your listing gets chosen over a neighbour's.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <h3>How much can I realistically earn renting out my camera in Toronto?</h3>
+  <p>A single prosumer body and one lens, rented 6 to 10 days a month, typically earns $400 to $700 in gross rental income in Toronto, with net around 85 to 92% depending on whether you're on the standard or Founding Lister fee. A fuller kit (body plus multiple lenses plus a gimbal) can net $800 to $1,200 a month.</p>
+
+  <h3>What's the deposit, and who holds it?</h3>
+  <p>Every renter leaves a refundable deposit before pickup. ThingShare holds the deposit and releases it back to the renter once the gear is returned in the same condition. If there's damage, the deposit is applied toward repair based on your original listing condition photos.</p>
+
+  <h3>What happens if my camera comes back broken or doesn't come back at all?</h3>
+  <p>File a damage or non-return claim within 48 hours of the rental ending. ThingShare mediates between you and the renter and applies the held deposit toward repair or replacement. For non-returns, we pursue the renter directly using verified ID on file.</p>
+
+  <h3>Do I need my own camera insurance to list?</h3>
+  <p>Not required. The deposit plus ThingShare's claims process covers most damage scenarios. Many pro shooters still carry a separate rider on their home policy for high-value kits — if your gear is worth over $10,000, it's worth the $100 to $200 a year.</p>
+
+  <h3>How do I set a daily rate my gear will actually book at?</h3>
+  <p>Start at 3% of replacement cost per day and adjust based on how fast you book. Camera rental houses in Toronto typically charge 4 to 6% of replacement for pro gear; peer-to-peer platforms like ThingShare price around 3 to 4% because pickup is less convenient than a storefront. Factor in your gear's condition, included accessories (batteries, cards, bags), and whether you're in a central or suburban neighbourhood.</p>
+
+  <h3>Can I block off dates I need my camera myself?</h3>
+  <p>Yes — you control your availability calendar. Block dates for your own shoots, trips, or whenever you need the gear. Renters see only available dates when they go to book.</p>
+
+  <h3>Do I need to meet the renter in person?</h3>
+  <p>Yes, for high-value camera gear, in-person pickup is the norm. You verify the renter's ID, walk them through any quirks of the gear, and both of you sign off on a short condition report. This also builds the trust that gets you a repeat rental and a five-star review.</p>
+</div>
 
 <div class="cta-box">
   <h2 class="serif">Got something sitting idle?</h2>
