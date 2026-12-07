@@ -69,3 +69,24 @@ $RECYCLE.BIN/
 __pycache__/
 *.pyc
 *.pyo
+
+# Claude-made working files, not part of the website (anchored to the repo root)
+/Ads/
+/Blog/
+/Logo/
+/backup-2026-10-01-pre-blog/
+/mobile-app/
+/thingshare-mobile/
+/CLAUDE-WORK-README.md
+/Lister-Acquisition-Content.md
+/SEO-Handoff.md
+/SEO-Strategy.md
+/ThingShare-AI-OS-Assessment.md
+/scheduled-task-setup.md
+/meta-tags-template.html
+/og-image.png
+/robots.txt
+/sitemap.xml
+
+# Android Studio / IDE settings
+/.idea/
