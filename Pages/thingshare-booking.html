@@ -160,7 +160,7 @@
       <div class="step-connector"></div>
       <div class="step-pill pending" id="pill-2">2. Details</div>
       <div class="step-connector"></div>
-      <div class="step-pill pending" id="pill-3">3. Payment</div>
+      <div class="step-pill pending" id="pill-3">3. Review</div>
     </div>
 
     <div class="alert" id="alert"></div>
@@ -224,54 +224,25 @@
 
       <div class="form-nav">
         <button class="btn-back" onclick="goStep(1)">← Back</button>
-        <button class="btn-next" onclick="goStep(3)">Continue to payment →</button>
+        <button class="btn-next" onclick="goStep(3)">Review request →</button>
       </div>
     </div>
 
-    <!-- STEP 3: PAYMENT -->
+    <!-- STEP 3: REVIEW AND SEND REQUEST -->
     <div class="panel" id="panel-3">
-      <h1 class="panel-title">Payment</h1>
-      <p class="panel-sub">Secure payment powered by Stripe. Your card details are never stored on ThingShare.</p>
-
-      <div class="payment-icons">
-        <span class="payment-icon">VISA</span>
-        <span class="payment-icon">MC</span>
-        <span class="payment-icon">AMEX</span>
-        <span class="payment-icon">Apple Pay</span>
-      </div>
-
-      <div class="field">
-        <span class="stripe-label">Card number</span>
-        <div class="stripe-wrap" id="card-number-el">
-          <!-- Stripe card element mounts here -->
-          <input type="text" placeholder="1234 5678 9012 3456" style="border:none;outline:none;font-size:0.95rem;font-family:'DM Sans',sans-serif;width:100%;background:transparent;" id="mock-card" />
-        </div>
-      </div>
-      <div class="stripe-row">
-        <div class="field">
-          <span class="stripe-label">Expiry date</span>
-          <div class="stripe-wrap">
-            <input type="text" placeholder="MM / YY" style="border:none;outline:none;font-size:0.95rem;font-family:'DM Sans',sans-serif;width:100%;background:transparent;" />
-          </div>
-        </div>
-        <div class="field">
-          <span class="stripe-label">CVC</span>
-          <div class="stripe-wrap">
-            <input type="text" placeholder="123" style="border:none;outline:none;font-size:0.95rem;font-family:'DM Sans',sans-serif;width:100%;background:transparent;" />
-          </div>
-        </div>
-      </div>
+      <h1 class="panel-title">Review your request</h1>
+      <p class="panel-sub">The owner will review your request and contact you using the details you gave. No payment is taken on this page.</p>
 
       <div style="background:var(--sage-light); border-radius:10px; padding:0.75rem 1rem; font-size:0.82rem; color:var(--sage-dark); margin-bottom:1.25rem; line-height:1.6;">
-        🔒 Your payment is held securely by Stripe and only released to the owner after you receive the item.
+        Estimated rental total: <strong><span id="pay-amount">$0</span></strong>. Payment, deposit and handover are arranged with the owner after they accept.
       </div>
 
-      <button class="btn-pay" id="pay-btn" onclick="processPayment()">
-        Pay <span id="pay-amount">$0</span> · Confirm booking
+      <button class="btn-pay" id="pay-btn" onclick="submitRequest()">
+        Send booking request
       </button>
 
       <p style="font-size:0.75rem; color:var(--warm-gray); text-align:center; margin-top:0.75rem; line-height:1.6;">
-        By confirming you agree to ThingShare's <a href="thingshare-terms.html" style="color:var(--sage-dark);">terms</a> and <a href="thingshare-terms.html#cancellation" style="color:var(--sage-dark);">cancellation policy</a>.
+        By sending this request you agree to ThingShare's <a href="thingshare-terms.html" style="color:var(--sage-dark);">terms</a>.
       </p>
 
       <div class="form-nav" style="border-top:none; padding-top:0; margin-top:0;">
@@ -284,9 +255,9 @@
     <div class="panel" id="panel-success">
       <div class="success-wrap">
         <div class="success-icon">🎉</div>
-        <h2 class="success-title">Booking confirmed!</h2>
-        <p class="success-sub">Your request has been sent to the owner. You'll get an email confirmation and the owner will be in touch shortly.</p>
-        <div class="success-ref" id="booking-ref">Booking #TS-000000</div>
+        <h2 class="success-title">Request sent!</h2>
+        <p class="success-sub">Your request has been sent to the owner. They will review it and contact you using the email or phone number you provided. No payment has been taken.</p>
+        <div class="success-ref" id="booking-ref">Request #TS-000000</div>
         <div class="success-actions">
           <a href="thingshare-browse.html" class="btn-next" style="text-decoration:none; display:inline-block;">Browse more items</a>
           <a href="thingshare-dashboard.html" class="btn-outline">View dashboard</a>
@@ -308,14 +279,11 @@
           <div class="price-row"><span id="sb-rate-label">Daily rate</span><span id="sb-rate">$—</span></div>
           <div class="price-row"><span>Duration</span><span id="sb-days">— days</span></div>
           <div class="price-row"><span>Subtotal</span><span id="sb-subtotal">$—</span></div>
-          <div class="price-row"><span>Service fee (5%)</span><span id="sb-fee">$—</span></div>
-          <div class="price-row total"><span>Total</span><span id="sb-total">$—</span></div>
+          <div class="price-row total"><span>Estimated total</span><span id="sb-total">$—</span></div>
         </div>
       </div>
       <div class="trust-strip">
-        <div class="trust-item">🛡️ Deposit protected</div>
-        <div class="trust-item">🔐 Secure pay</div>
-        <div class="trust-item">⭐ Mutual reviews</div>
+        <div class="trust-item">No payment taken yet</div>
       </div>
     </div>
   </div>
@@ -327,8 +295,6 @@
   // -------------------------------------------------------
   const SUPABASE_URL  = 'https://bhwvuukvnnolpenachjv.supabase.co';
   const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJod3Z1dWt2bm5vbHBlbmFjaGp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxOTc2MTMsImV4cCI6MjA5MTc3MzYxM30.9veooJ0318mjomqOiMqPFOLsBAfD2ezJXFU49GattZI';
-  // Stripe publishable key — get from stripe.com/dashboard
-  const STRIPE_KEY    = 'YOUR_STRIPE_PUBLISHABLE_KEY';
   // -------------------------------------------------------
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
@@ -378,12 +344,10 @@
     if (!listing) return;
     const days = startDate && endDate ? Math.round((endDate - startDate) / 86400000) : 0;
     const subtotal = listing.price_day * days;
-    const fee = Math.round(subtotal * 0.05);
-    const total = subtotal + fee;
+    const total = subtotal;
     document.getElementById('sb-rate-label').textContent = '$' + listing.price_day + ' CAD × ' + days + (days === 1 ? ' day' : ' days');
     document.getElementById('sb-days').textContent = days + (days === 1 ? ' day' : ' days');
     document.getElementById('sb-subtotal').textContent = '$' + subtotal + ' CAD';
-    document.getElementById('sb-fee').textContent = '$' + fee + ' CAD';
     document.getElementById('sb-total').textContent = '$' + total + ' CAD';
     document.getElementById('pay-amount').textContent = '$' + total + ' CAD';
     document.getElementById('days-display').textContent = days > 0 ? days + (days === 1 ? ' day' : ' days') : '— days';
@@ -467,46 +431,27 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  async function processPayment() {
+  async function submitRequest() {
     const btn = document.getElementById('pay-btn');
-    btn.disabled = true; btn.textContent = 'Processing payment...';
+    btn.disabled = true; btn.textContent = 'Sending request...';
+    clearAlert();
 
-    // In production: create a Stripe PaymentIntent server-side,
-    // use stripe.confirmCardPayment() with the client secret.
-    // Below is the integration pattern:
-    //
-    // const stripe = Stripe(STRIPE_KEY);
-    // const { clientSecret } = await fetch('/api/create-payment-intent', {
-    //   method: 'POST',
-    //   body: JSON.stringify({ amount: totalInCents, currency: 'cad' })
-    // }).then(r => r.json());
-    // const { error } = await stripe.confirmCardPayment(clientSecret, {
-    //   payment_method: { card: cardElement }
-    // });
-
-    // Save booking to Supabase
-    const days = Math.round((endDate - startDate) / 86400000);
-    const subtotal = listing ? listing.price_day * days : 0;
-    const fee = Math.round(subtotal * 0.05);
-    const total = subtotal + fee;
-
+    const iso = d => d.toISOString().split('T')[0];
     try {
-      const { data, error } = await db.from('bookings').insert([{
-        listing_id:   listing?.id,
-        owner_id:     listing?.user_id,
-        renter_name:  document.getElementById('renter-name').value.trim(),
-        renter_email: document.getElementById('renter-email').value.trim(),
-        renter_phone: document.getElementById('renter-phone').value.trim(),
-        message:      document.getElementById('renter-message').value.trim(),
-        start_date:   startDate.toISOString().split('T')[0],
-        end_date:     endDate.toISOString().split('T')[0],
-        days, total, status: 'pending'
-      }]).select().single();
-
+      // Server validates dates and availability and computes the price.
+      const { data, error } = await db.rpc('create_booking_request', {
+        p_listing_id:   listing?.id,
+        p_renter_name:  document.getElementById('renter-name').value.trim(),
+        p_renter_email: document.getElementById('renter-email').value.trim(),
+        p_renter_phone: document.getElementById('renter-phone').value.trim(),
+        p_message:      document.getElementById('renter-message').value.trim(),
+        p_start:        iso(startDate),
+        p_end:          iso(endDate)
+      });
       if (error) throw error;
 
-      const ref = 'TS-' + (data?.id || Math.random().toString(36).slice(2,8).toUpperCase());
-      document.getElementById('booking-ref').textContent = 'Booking #' + ref;
+      const ref = 'TS-' + String(data || '').slice(0, 8).toUpperCase();
+      document.getElementById('booking-ref').textContent = 'Request #' + ref;
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById('panel-success').classList.add('active');
       document.querySelector('.step-pills').style.display = 'none';
@@ -515,13 +460,8 @@
     } catch (err) {
       console.error(err);
       btn.disabled = false;
-      const days2 = Math.round((endDate - startDate) / 86400000);
-      btn.textContent = 'Pay $' + (listing ? (listing.price_day * days2 * 1.05).toFixed(0) : 0) + ' CAD · Confirm booking';
-      if (SUPABASE_URL === 'YOUR_SUPABASE_URL') {
-        showAlert('Supabase not connected — paste your credentials to enable real bookings.');
-      } else {
-        showAlert('Payment failed. Please check your details and try again.');
-      }
+      btn.textContent = 'Send booking request';
+      showAlert((err && err.message) ? err.message : 'We could not send your request. Please try again.');
     }
   }
 
