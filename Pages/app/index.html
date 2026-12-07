@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ThingShare</title>
+<meta name="theme-color" content="#2f5239">
+<meta name="robots" content="noindex">
+<meta name="description" content="Rent things from neighbours across Canada, or make money from what you already own.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ThingShare">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn" id="back" aria-label="Back" hidden>&#8592;</button>
+  <h1 id="title">ThingShare</h1>
+  <span class="spacer"></span>
+</header>
+<main id="view" aria-live="polite"></main>
+<nav class="tabs" aria-label="Main">
+  <a href="#/" data-tab="browse"><span class="ti">&#9906;</span>Browse</a>
+  <a href="#/requests" data-tab="requests"><span class="ti">&#9993;</span>Requests<b id="badge" hidden></b></a>
+  <a href="#/account" data-tab="account"><span class="ti">&#9786;</span>Account</a>
+</nav>
+<div id="toast" role="status"></div>
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
