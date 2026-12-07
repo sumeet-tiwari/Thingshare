@@ -16,7 +16,7 @@ The cloud scheduled task `ThingShare blog post scheduler` reads this file (at re
 | # | Status | Slug | Title | Primary keyword |
 |---|--------|------|-------|-----------------|
 | 1 | done 2026-12-07 | rent-camera-toronto-guide | Rent a Camera in Toronto — Full Guide to Peer-to-Peer Camera Rentals | rent a camera toronto |
-| 2 | pending | earn-renting-camera-toronto | How Much Can You Earn Renting Out Your Camera in Toronto? (Real Numbers) | earn renting out camera toronto |
+| 2 | done 2026-12-07 | earn-renting-camera-toronto | How Much Can You Earn Renting Out Your Camera in Toronto? (Real Numbers) | earn renting out camera toronto |
 | 3 | pending | rent-out-power-tools-gta-earnings | Rent Out Your Power Tools in the GTA: What Drills, Saws, and Mixers Actually Earn | rent out power tools gta |
 | 4 | pending | rent-out-camping-gear-ontario-earnings | Rent Out Your Camping Gear in Ontario — Weekend Earnings Breakdown | rent out camping gear ontario |
 | 5 | pending | rent-or-buy-pressure-washer-canada | Rent or Buy a Pressure Washer? The Honest Math for Canadian Homeowners | rent or buy pressure washer |
