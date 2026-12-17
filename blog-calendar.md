@@ -20,7 +20,7 @@ The cloud scheduled task `ThingShare blog post scheduler` reads this file (at re
 | 3 | pending | rent-out-power-tools-gta-earnings | Rent Out Your Power Tools in the GTA: What Drills, Saws, and Mixers Actually Earn | rent out power tools gta |
 | 4 | pending | rent-out-camping-gear-ontario-earnings | Rent Out Your Camping Gear in Ontario — Weekend Earnings Breakdown | rent out camping gear ontario |
 | 5 | pending | rent-or-buy-pressure-washer-canada | Rent or Buy a Pressure Washer? The Honest Math for Canadian Homeowners | rent or buy pressure washer |
-| 6 | pending | best-items-rent-out-canada | The Best Items to Rent Out in Canada (Ranked by Monthly Earnings Potential) | best items to rent out canada |
+| 6 | done 2026-12-17 | best-items-rent-out-canada | The Best Items to Rent Out in Canada (Ranked by Monthly Earnings Potential) | best items to rent out canada |
 | 7 | pending | how-to-price-rental-listing | How to Price Your Rental Listing — The Formula GTA Listers Use | how to price rental listing |
 | 8 | pending | pressure-washer-rental-mississauga | Pressure Washer Rentals in Mississauga: Prices, Pickup, Best Options | pressure washer rental mississauga |
 | 9 | pending | camping-gear-rental-gta | Camping Gear Rentals in the GTA — Where to Rent a Tent, Stove, or Sleeping Bag | camping gear rental gta |
